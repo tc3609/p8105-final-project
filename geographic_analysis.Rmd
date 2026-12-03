@@ -1,0 +1,404 @@
+---
+title: "Geographic Distribution and Rodent Hotspots"
+author: "Joanna Chuang"
+date: "2026-12-03"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+---
+
+# Introduction
+This section examines the geographic distribution of rodent activity across Manhattan in 2025 using NYC rodent inspection records, 311 rodent complaints, and Neighborhood Tabulation Area (NTA) boundaries. We aim to identify neighborhoods with high and low rodent activity, explore spatial patterns, and compare publicly reported rodent problems with rat activity detected through official inspections.
+
+# Data Preparation
+
+## Data Import
+```{r setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(lubridate)
+library(janitor)
+library(sf)
+library(leaflet)
+library(leaflet.extras)
+library(viridis)
+library(spdep)
+
+knitr::opts_chunk$set(
+  fig.width = 8,
+  fig.height = 7,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+```{r import_data}
+inspection_df =
+  read_csv("data/rodent_inspection_2025.csv") |>
+  clean_names()
+
+complaints_df =
+  read_csv("data/rodent_complaints_2025.csv") |>
+  clean_names()
+
+nta_df =
+  st_read("data/manhattan_nta.geojson", quiet = TRUE) |>
+  clean_names()
+```
+
+## Rodent Inspection Data
+
+```{r inspection_explore}
+inspection_df |>
+  count(inspection_type, sort = TRUE)
+
+inspection_df |>
+  count(result, sort = TRUE)
+```
+
+```{r inspection_clean}
+inspection_clean =
+  inspection_df |>
+  mutate(
+    inspection_date = as_date(
+      mdy_hms(inspection_date)
+    )
+  ) |>
+  filter(
+    borough == "Manhattan",
+    year(inspection_date) == 2025,
+    inspection_type == "Initial"
+  ) |>
+  select(
+    job_id_case_id,
+    inspection_date,
+    inspection_type,
+    result,
+    bbl,
+    nta,
+    latitude,
+    longitude
+  ) |>
+  mutate(
+    rat_activity = case_when(
+      result %in% c(
+        "Failed for Rat Activity",
+        "Failed for Rat Activity and Other Reason"
+      ) ~ TRUE,
+      result %in% c(
+        "Passed",
+        "Failed for Other Reason"
+      ) ~ FALSE,
+      TRUE ~ NA
+    )
+  )
+
+inspection_clean
+```
+
+```{r inspection_summary}
+inspection_clean |>
+  count(rat_activity) |>
+  mutate(
+    rat_activity = if_else(
+      rat_activity,
+      "Rat Activity Detected",
+      "No Rat Activity Detected"
+    ),
+    percentage = round(n / sum(n) * 100, 2)
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Inspection Outcome",
+      "Number of Inspections",
+      "Percentage (%)"
+    ),
+    caption = "Initial Rodent Inspection Results in Manhattan, 2025"
+  )
+```
+
+A total of 47,603 initial rodent inspections were conducted in Manhattan in 2025, of which 7,726 (16.23%) detected rat activity. We focused on initial inspections to reduce the influence of repeated follow-up inspections and treatments at properties with known rodent problems. The inspection failure rate due to rat activity will be used to compare rodent activity across Manhattan neighborhoods.
+
+## Rodent Complaint Data
+
+```{r complaints_clean}
+complaints_clean =
+  complaints_df |>
+  rename(
+    problem = problem_formerly_complaint_type,
+    problem_detail = problem_detail_formerly_descriptor
+  ) |>
+  mutate(
+    created_date = as_date(
+      parse_date_time(
+        created_date,
+        orders = "Y b d I:M:S p"
+      )
+    )
+  ) |>
+  filter(
+    borough == "MANHATTAN",
+    year(created_date) == 2025,
+    problem == "Rodent"
+  ) |>
+  select(
+    unique_key,
+    created_date,
+    problem,
+    problem_detail,
+    incident_zip,
+    latitude,
+    longitude
+  ) |>
+  distinct(unique_key, .keep_all = TRUE)
+
+complaints_clean
+```
+
+```{r complaints_summary}
+complaints_summary =
+  complaints_clean |>
+  count(problem_detail, sort = TRUE) |>
+  mutate(
+    percentage = round(n / sum(n) * 100, 2)
+  )
+
+complaints_summary |>
+  knitr::kable(
+    col.names = c(
+      "Complaint Type",
+      "Number of Complaints",
+      "Percentage (%)"
+    ),
+    caption = "Rodent Complaints in Manhattan, 2025"
+  )
+```
+
+```{r complaints_distribution, fig.width=8, fig.height=4}
+complaints_summary |>
+  ggplot(
+    aes(
+      x = n,
+      y = fct_reorder(problem_detail, n)
+    )
+  ) +
+  geom_col(fill = "steelblue", width = 0.65) +
+  geom_text(
+    aes(label = paste0(percentage, "%")),
+    hjust = -0.15,
+    size = 3.8
+  ) +
+  scale_x_continuous(
+    expand = expansion(mult = c(0, 0.2))
+  ) +
+  labs(
+    title = "Distribution of Rodent Complaints",
+    subtitle = "Manhattan, 2025",
+    x = "Number of Complaints",
+    y = NULL,
+    caption = "Source: NYC 311 Service Requests"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+In 2025, Manhattan recorded 8,631 rodent-related complaints through the NYC 311 system. Rat sightings accounted for the majority of complaints (61.07%), followed by signs of rodents (21.96%) and conditions attracting rodents (13.76%). Mouse sightings accounted for only 3.21% of complaints. Since rat sightings make up the largest category, we will examine their geographic distribution separately when comparing reported complaints with official inspection results.
+
+## Geographic Data Cleaning
+
+```{r check_coordinates}
+complaints_clean |>
+  summarize(
+    total_complaints = n(),
+    missing_coordinates = sum(
+      is.na(latitude) | is.na(longitude)
+    ),
+    missing_percentage = round(
+      missing_coordinates / total_complaints * 100, 2
+    )
+  )
+
+inspection_clean |>
+  summarize(
+    total_inspections = n(),
+    missing_coordinates = sum(
+      is.na(latitude) | is.na(longitude)
+    ),
+    missing_percentage = round(
+      missing_coordinates / total_inspections * 100, 2
+    )
+  )
+```
+
+Among the 47,603 initial rodent inspections, 857 (1.80%) were missing geographic coordinates. Only 23 (0.27%) of the 8,631 rodent complaints had missing coordinates. Observations without latitude or longitude were excluded from the spatial analysis but retained for overall descriptive summaries.
+
+```{r nta_explore}
+names(nta_df)
+```
+
+```{r nta_clean}
+manhattan_nta =
+  nta_df |>
+  filter(boroname == "Manhattan") |>
+  select(
+    nta2020,
+    ntaname,
+    ntatype,
+    geometry
+  ) |>
+  st_make_valid() |>
+  st_transform(crs = 4326)
+
+manhattan_nta
+```
+
+# Exploratory Geographic Analysis
+
+## Manhattan Neighborhood Boundaries
+
+```{r map_boundaries, fig.width=7, fig.height=9}
+manhattan_nta |>
+  ggplot() +
+  geom_sf(
+    fill = "aliceblue",
+    color = "gray50",
+    linewidth = 0.3
+  ) +
+  labs(
+    title = "Manhattan Neighborhood Boundaries",
+    subtitle = "2020 Neighborhood Tabulation Areas",
+    caption = "Source: NYC Department of City Planning"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    )
+  )
+```
+
+```{r complaints_spatial}
+complaints_sf =
+  complaints_clean |>
+  drop_na(latitude, longitude) |>
+  st_as_sf(
+    coords = c("longitude", "latitude"),
+    crs = 4326,
+    remove = FALSE
+  )
+
+complaints_sf
+```
+
+```{r inspection_spatial}
+inspection_sf =
+  inspection_clean |>
+  drop_na(latitude, longitude) |>
+  filter(
+    between(latitude, 40.68, 40.89),
+    between(longitude, -74.03, -73.90)
+  ) |>
+  st_as_sf(
+    coords = c("longitude", "latitude"),
+    crs = 4326,
+    remove = FALSE
+  )
+
+positive_inspection_sf =
+  inspection_sf |>
+  filter(rat_activity == TRUE)
+
+inspection_sf
+```
+
+## Reported Rodent Activity
+
+```{r map_complaints, fig.width=7, fig.height=9}
+ggplot() +
+  geom_sf(
+    data = manhattan_nta,
+    fill = "gray95",
+    color = "gray65",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    data = complaints_sf,
+    color = "firebrick",
+    alpha = 0.35,
+    size = 0.6
+  ) +
+  labs(
+    title = "Reported Rodent Activity in Manhattan",
+    subtitle = "January–December 2025",
+    caption = "Source: NYC 311 Service Requests"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    )
+  )
+```
+
+## Confirmed Rat Activity
+
+```{r map_inspection, fig.width=7, fig.height=9}
+ggplot() +
+  geom_sf(
+    data = manhattan_nta,
+    fill = "gray95",
+    color = "gray65",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    data = positive_inspection_sf,
+    color = "steelblue",
+    alpha = 0.35,
+    size = 0.6
+  ) +
+  labs(
+    title = "Confirmed Rat Activity in Manhattan",
+    subtitle = "Initial inspections, January–December 2025",
+    caption = "Source: NYC DOHMH Rodent Inspection"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    )
+  )
+```
+
+
+```{r coordinate_cleaning_summary}
+inspection_clean |>
+  summarize(
+    total_inspections = n(),
+    missing_coordinates = sum(
+      is.na(latitude) | is.na(longitude)
+    ),
+    invalid_coordinates = sum(
+      !is.na(latitude) & !is.na(longitude) &
+        (latitude == 0 | longitude == 0)
+    ),
+    retained_inspections = nrow(inspection_sf),
+    retained_percentage = round(
+      retained_inspections / total_inspections * 100, 2
+    )
+  ) |>
+  knitr::kable()
+```
+Of the 47,603 initial inspections, 857 had missing geographic coordinates and 397 had invalid zero coordinates. After excluding these records, 46,349 inspections (97.37%) were retained for spatial analysis. All initial inspection records were retained for the overall descriptive analysis.
