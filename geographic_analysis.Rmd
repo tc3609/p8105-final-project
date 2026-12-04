@@ -256,34 +256,6 @@ manhattan_nta =
 manhattan_nta
 ```
 
-# Exploratory Geographic Analysis
-
-## Manhattan Neighborhood Boundaries
-
-```{r map_boundaries, fig.width=7, fig.height=9}
-manhattan_nta |>
-  ggplot() +
-  geom_sf(
-    fill = "aliceblue",
-    color = "gray50",
-    linewidth = 0.3
-  ) +
-  labs(
-    title = "Manhattan Neighborhood Boundaries",
-    subtitle = "2020 Neighborhood Tabulation Areas",
-    caption = "Source: NYC Department of City Planning"
-  ) +
-  theme_void() +
-  theme(
-    plot.title = element_text(
-      face = "bold", size = 16
-    ),
-    plot.subtitle = element_text(
-      color = "gray40", size = 11
-    )
-  )
-```
-
 ```{r complaints_spatial}
 complaints_sf =
   complaints_clean |>
@@ -316,6 +288,55 @@ positive_inspection_sf =
   filter(rat_activity == TRUE)
 
 inspection_sf
+```
+
+```{r coordinate_cleaning_summary}
+inspection_clean |>
+  summarize(
+    total_inspections = n(),
+    missing_coordinates = sum(
+      is.na(latitude) | is.na(longitude)
+    ),
+    invalid_coordinates = sum(
+      !is.na(latitude) & !is.na(longitude) &
+        (latitude == 0 | longitude == 0)
+    ),
+    retained_inspections = nrow(inspection_sf),
+    retained_percentage = round(
+      retained_inspections / total_inspections * 100, 2
+    )
+  ) |>
+  knitr::kable()
+```
+
+Of the 47,603 initial inspections, 857 had missing geographic coordinates and 397 had invalid zero coordinates. After excluding these records, 46,349 inspections (97.37%) were retained for spatial analysis. All initial inspection records were retained for the overall descriptive analysis.
+
+# Exploratory Geographic Analysis
+
+## Manhattan Neighborhood Boundaries
+
+```{r map_boundaries, fig.width=7, fig.height=9}
+manhattan_nta |>
+  ggplot() +
+  geom_sf(
+    fill = "aliceblue",
+    color = "gray50",
+    linewidth = 0.3
+  ) +
+  labs(
+    title = "Manhattan Neighborhood Boundaries",
+    subtitle = "2020 Neighborhood Tabulation Areas",
+    caption = "Source: NYC Department of City Planning"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    )
+  )
 ```
 
 ## Reported Rodent Activity
@@ -382,23 +403,210 @@ ggplot() +
   )
 ```
 
+# Neighborhood-Level Analysis
 
-```{r coordinate_cleaning_summary}
-inspection_clean |>
-  summarize(
-    total_inspections = n(),
-    missing_coordinates = sum(
-      is.na(latitude) | is.na(longitude)
+## Spatial Joins
+
+```{r complaints_spatial_join}
+complaints_nta =
+  complaints_sf |>
+  st_join(
+    manhattan_nta,
+    join = st_within
+  )
+
+complaints_nta |>
+  st_drop_geometry() |>
+  select(
+    unique_key,
+    problem_detail,
+    nta2020,
+    ntaname
+  ) |>
+  head(10)
+```
+
+```{r inspection_spatial_join}
+inspection_nta =
+  inspection_sf |>
+  st_join(
+    manhattan_nta,
+    join = st_within
+  )
+
+inspection_nta |>
+  st_drop_geometry() |>
+  select(
+    rat_activity,
+    nta2020,
+    ntaname
+  ) |>
+  head(10)
+```
+
+## Spatial Join Validation
+
+```{r spatial_join_summary}
+bind_rows(
+  complaints_nta |>
+    st_drop_geometry() |>
+    summarize(
+      dataset = "Rodent Complaints",
+      total = n(),
+      matched = sum(!is.na(nta2020)),
+      unmatched = sum(is.na(nta2020))
     ),
-    invalid_coordinates = sum(
-      !is.na(latitude) & !is.na(longitude) &
-        (latitude == 0 | longitude == 0)
-    ),
-    retained_inspections = nrow(inspection_sf),
-    retained_percentage = round(
-      retained_inspections / total_inspections * 100, 2
+  
+  inspection_nta |>
+    st_drop_geometry() |>
+    summarize(
+      dataset = "Rodent Inspections",
+      total = n(),
+      matched = sum(!is.na(nta2020)),
+      unmatched = sum(is.na(nta2020))
+    )
+) |>
+  mutate(
+    matched_percentage = round(
+      matched / total * 100, 2
     )
   ) |>
   knitr::kable()
 ```
-Of the 47,603 initial inspections, 857 had missing geographic coordinates and 397 had invalid zero coordinates. After excluding these records, 46,349 inspections (97.37%) were retained for spatial analysis. All initial inspection records were retained for the overall descriptive analysis.
+
+Spatial joins were performed to assign rodent complaints and inspection records to Manhattan's 2020 Neighborhood Tabulation Areas. Of the records with valid geographic coordinates, 99.91% of rodent complaints and 99.97% of inspections were successfully matched to an NTA. The remaining unmatched observations were excluded from the neighborhood-level analysis.
+
+## Neighborhood-Level Summary Statistics
+
+```{r neighborhood_complaints}
+complaints_by_nta =
+  complaints_nta |>
+  st_drop_geometry() |>
+  filter(!is.na(nta2020)) |>
+  group_by(nta2020, ntaname) |>
+  summarize(
+    total_complaints = n(),
+    rat_sightings = sum(
+      problem_detail == "Rat Sighting",
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  ) |>
+  arrange(desc(total_complaints))
+
+complaints_by_nta
+```
+
+```{r neighborhood_inspections}
+inspection_by_nta =
+  inspection_nta |>
+  st_drop_geometry() |>
+  filter(
+    !is.na(nta2020),
+    !is.na(rat_activity)
+  ) |>
+  group_by(nta2020, ntaname) |>
+  summarize(
+    total_inspections = n(),
+    positive_inspections = sum(rat_activity),
+    rat_activity_rate =
+      positive_inspections / total_inspections,
+    .groups = "drop"
+  ) |>
+  arrange(desc(rat_activity_rate))
+
+inspection_by_nta
+```
+
+```{r neighborhood_summary}
+neighborhood_summary =
+  manhattan_nta |>
+  left_join(
+    complaints_by_nta |>
+      select(-ntaname),
+    by = "nta2020"
+  ) |>
+  left_join(
+    inspection_by_nta |>
+      select(-ntaname),
+    by = "nta2020"
+  ) |>
+  mutate(
+    total_complaints = replace_na(total_complaints, 0),
+    rat_sightings = replace_na(rat_sightings, 0),
+    total_inspections = replace_na(total_inspections, 0),
+    positive_inspections = replace_na(positive_inspections, 0)
+  )
+
+neighborhood_summary
+```
+
+## Geographic Distribution of Rodent Complaints
+
+```{r complaint_choropleth, fig.width=7, fig.height=9}
+neighborhood_summary |>
+  ggplot() +
+  geom_sf(
+    aes(fill = total_complaints),
+    color = "white",
+    linewidth = 0.3
+  ) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    name = "Complaints"
+  ) +
+  labs(
+    title = "Rodent Complaints by Neighborhood",
+    subtitle = "Manhattan, 2025",
+    caption = "Source: NYC 311 Service Requests"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    ),
+    legend.position = "right"
+  )
+```
+
+Rodent complaints were unevenly distributed across Manhattan in 2025. East Harlem (North) recorded the highest number of complaints (1,539), followed by Upper West Side (Central) and Harlem (North). Higher complaint counts may reflect greater rodent activity, differences in population size, or reporting behavior across neighborhoods.
+
+## Geographic Distribution of Confirmed Rat Activity
+
+```{r inspection_choropleth, fig.width=7, fig.height=9}
+neighborhood_summary |>
+  ggplot() +
+  geom_sf(
+    aes(fill = rat_activity_rate),
+    color = "white",
+    linewidth = 0.3
+  ) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    labels = scales::label_percent(),
+    name = "Rat Activity Rate",
+    na.value = "gray85"
+  ) +
+  labs(
+    title = "Confirmed Rat Activity by Neighborhood",
+    subtitle = "Initial inspections in Manhattan, 2025",
+    caption = "Source: NYC DOHMH Rodent Inspection"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "gray40", size = 11
+    ),
+    legend.position = "right"
+  )
+```
+
+Inspection failure rates due to rat activity varied considerably across Manhattan. The geographic distribution of confirmed rat activity differed from that of reported rodent complaints, suggesting that complaint frequency may not fully reflect rat activity detected through inspections. Some areas with high inspection failure rates had relatively few inspections, so these results should be interpreted with caution.
