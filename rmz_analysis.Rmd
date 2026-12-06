@@ -64,3 +64,117 @@ problem_detail_formerly_descriptor != "Condition Attracting Rodents") |>
 rodents_one
 ```
 In this data set there were `r nrow(dup_cases)` instances of duplicated cases. This could be due to the surveyor not finding rats on the first time around and coming back and finding rats. There were also several cases where dates were filed incorrectly displaying values in 2049 and 2036. I have removed those by filtering to equal and lower values of 2026. Additionally, there are counts previous to 2020, I similarly have removed these to ensure only the designated 2020-2026 dataset is accounted for. The data has been updated to include November of 2026. While I will use this year in the analysis to get a more comprehensive view of the trends, it must be accounted for that rat counts will be smaller for 2026 since there is still 1 month left in the year. 
+
+
+## RMZ Zones
+As there is no immediately available district listing of these zones I had to create a datatable containing all zones.
+
+```{r rmz}
+
+rmz_dist_names = c("Chinatown", "East Village", "Lower East Side", 
+                   "Morningside Heights", "Hamilton Heights", "West Harlem",
+                   "Central Harlem",
+                   "East Harlem"
+                   )
+rmz_district = c(3, 3, 3, 
+                      9, 9, 9,
+                      10,
+                      11)
+
+
+rmz_zip_codes = list(c(10002, 100038), 10009, 10013, 
+                  c(10025,10032), 10027, c(10031, 10115),
+                  c(10026, 10027, 10030, 10037, 10039),
+                  c(10029, 10035))
+rmz = tibble(rmz_dist_names, rmz_district, rmz_zip_codes) |> 
+  unnest(rmz_zip_codes) |> 
+  rename(zip_code = rmz_zip_codes)
+
+```
+
+
+## Comparing rodent activity in and outside the RMZ areas post creation (July 2023)
+
+```{r error = FALSE}
+#Rodent reports in RMZ
+rmz_comp_in = 
+  rodents_one |> 
+  filter(
+    monthyear >= 202301,
+    dist_id %in% pull(rmz, rmz_district)
+    ) |> 
+  group_by(year) |> 
+  summarize(
+    rat_counts_in = n(),
+    n_dist_id = n_distinct(dist_id)
+  )
+
+#Rodent report outside of RMZ  
+rmz_comp_out = 
+  rodents_one |> 
+  filter(
+    monthyear >= 202301,,
+    !(dist_id %in% pull(rmz, rmz_district))
+    ) |> 
+  group_by(year) |> 
+  summarize(
+    rat_counts_out = n(),
+    n_dist_id = n_distinct(dist_id)) 
+
+# rodents within and without the RMZ
+rmz_compared = 
+  bind_rows(rmz_comp_in, rmz_comp_out) |> 
+  pivot_longer(c(rat_counts_in, rat_counts_out),
+               names_to = "rmz_status",
+               values_to = "count"
+               ) |> 
+  filter(!is.na(count)) |> 
+  group_by(rmz_status) |> 
+  mutate(
+    rat_per_zip = count/ mean(n_dist_id),
+    year = as.numeric(year)
+  ) |> 
+  ungroup() |> 
+  group_by(rmz_status)
+
+#Counts of zip codes
+dist_id_in = 
+  rmz_compared |> 
+  filter(rmz_status == "rat_counts_in") |> 
+  pull(n_dist_id) |> 
+  mean() 
+
+dist_id_out = 
+  rmz_compared |> 
+  filter(rmz_status != "rat_counts_in") |> 
+  pull(n_dist_id) |> 
+  mean() |> 
+  round()
+
+## Plot of rat reports over the years between rat mitigation zones and non rat mitigation zones
+rmz_compared |>       
+ggplot(aes(x = year, y =rat_per_zip)) +
+  geom_point(aes(color = rmz_status)) +
+  geom_smooth(aes(color = rmz_status), se= FALSE) +
+  labs(
+    title = "Rat Reports per Zip Code vs RMZ-Status over The Years",
+    x = "Year",
+    y = "Number of Rat Reports / Zip code",
+    color= "RMZ Satus") +
+  viridis::scale_color_viridis(
+    name = "count",
+    discrete = TRUE)+
+  theme_bw() +
+  theme(legend.position = "bottom")
+
+```
+From this plot it is obvious that from 2023 onward there is a difference in scale in rat reports within and outside of the rat mitigation zone. It can be seen that while the number of reports of rats in the RMZ zones are clearly decreasing after 2024, this same metric seems to be only slightly decreasing in non RMZ areas. It can also be seen that in 2024 there was a spike in the rat population in RMZ zones. This could be due to several factors including calibrations in RMZ techniques, reintroduction of stores and restaurants and Covid-19 measures eased, an unseasonably cold year in 2023 killing off members in these districts, or concerned citizens increasing reporting in the communal spirit of rat management. It is similarly noted that this spike was not replicated in non-RMZ areas.
+
+Initially the zip code count was not accounted for, however as there are over `r dist_id_out` zip codes outside of the RMZ while only  `r dist_id_in` zip codes, this difference must be accounted for. In order to do this, I averaged the number of reports over the number of zones for these two categories with the following formula:
+
+*Average Rat Count = [ # of Rats Reports] / Number of Community Districts*
+
+
+Additionally to account for the rat reports preceding the introduction of the RMZ (July 2023), and not show a disproportionately small amount of reports for the year of 2023, the counts were initiated in January of 2023.
+
+From this it can be seen that while both are decreasing a regression line will be created to compare these rates and see which one is decreasing at a steeper rate. To have a better account for this, I will be taking a linear regression of the counts per month/year.
