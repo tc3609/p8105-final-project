@@ -12,3 +12,55 @@ output: github_document
 library(tidyverse)
 library(plotly)
 ```
+
+## Data Load in
+
+```{r load in data}
+# Original data initial processing
+rodents_o = 
+  read_csv(file = "./data/rodent_complaints.csv",
+  na = c(".", "NA", "")) |> 
+  janitor::clean_names() |> 
+  filter(!(borough %in% c("BROOKLYN", "BRONX", "STATEN ISLAND", "QUEENS"))) |> 
+  select(!c("closed_date", "agency_name", "agency", "location_type", "incident_address", "street_name", "cross_street_1", "cross_street_2", "intersection_street_1", "intersection_street_2", "address_type", "landmark", "facility_type", "due_date", "resolution_description", "resolution_action_updated_date", "open_data_channel_type", "park_facility_name", "vehicle_type", "park_borough", "taxi_company_borough", "taxi_pick_up_location", "bridge_highway_name", "bridge_highway_direction", "road_ramp", "bridge_highway_segment", "city", "status", "x_coordinate_state_plane", "y_coordinate_state_plane", "location"))
+  
+#Further filter and cleaning
+rodents_one = 
+  rodents_o |> 
+  separate(created_date, into = c("date", "time"), sep = " ") |> 
+  mutate(date_scrap = date) |> 
+  separate(date_scrap, into = c("month", "day", "year"), sep = "\\/") |> 
+  separate(community_board, into = c("dist_id", "borough_2"), sep = " ") |> 
+  select(!c("day", "time")) |> 
+  mutate(
+    zip_code = as.numeric(incident_zip),
+  month = recode(month,
+         `1` = "01",
+         `2` = "02",
+         `3` = "03",
+         `4` = "04",
+         `5` = "05",
+         `6` = "06",
+         `7` = "07",
+         `8` = "08",
+         `9` = "09"),
+      month_year = paste(year, month, sep ="-"),
+      monthyear = paste(year, month, sep="")) |> 
+  mutate(
+    monthyear = as.numeric(monthyear)
+  ) |> 
+  filter(incident_zip != 0, !is.na(incident_zip)) |> 
+  filter(year <= 2026,
+         year >=2020)|> 
+  arrange(monthyear) |> 
+  mutate(
+    monthly_up = (as.numeric(year) - 2020) * 12 + as.numeric(month) -1,
+    dist_id = as.numeric(dist_id)
+  ) |> 
+  filter(
+problem_detail_formerly_descriptor != "Condition Attracting Rodents") |> 
+  select(!borough_2)
+
+rodents_one
+```
+In this data set there were `r nrow(dup_cases)` instances of duplicated cases. This could be due to the surveyor not finding rats on the first time around and coming back and finding rats. There were also several cases where dates were filed incorrectly displaying values in 2049 and 2036. I have removed those by filtering to equal and lower values of 2026. Additionally, there are counts previous to 2020, I similarly have removed these to ensure only the designated 2020-2026 dataset is accounted for. The data has been updated to include November of 2026. While I will use this year in the analysis to get a more comprehensive view of the trends, it must be accounted for that rat counts will be smaller for 2026 since there is still 1 month left in the year. 
