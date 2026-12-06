@@ -178,3 +178,56 @@ Initially the zip code count was not accounted for, however as there are over `r
 Additionally to account for the rat reports preceding the introduction of the RMZ (July 2023), and not show a disproportionately small amount of reports for the year of 2023, the counts were initiated in January of 2023.
 
 From this it can be seen that while both are decreasing a regression line will be created to compare these rates and see which one is decreasing at a steeper rate. To have a better account for this, I will be taking a linear regression of the counts per month/year.
+
+
+# Linear Regression RMZ in and out
+```{r rmz in/out comparison }
+#Rat observations within the rat mitigation zone
+rmz_comp_in_lm = 
+  rodents_one |> 
+  filter(
+    monthyear >= 202301,
+    dist_id %in% pull(rmz, rmz_district)
+    ) |> 
+  mutate(
+    n_zip = n_distinct(dist_id)
+    ) |> 
+  group_by(monthly_up) |> 
+  summarize(
+    rat_counts_in = n()/mean(n_zip),
+    n_zip = n_distinct(rmz_district)
+  ) |> 
+  drop_na()
+
+fit_rmz_in = lm(rat_counts_in ~ monthly_up, data =rmz_comp_in_lm ) |> 
+  broom::tidy()
+
+#Rat observations outside the rat mitigation zone
+rmz_comp_out_lm = 
+  rodents_one |> 
+  filter(
+    monthyear >= 202301,
+    !(dist_id %in% pull(rmz, rmz_district))
+    ) |> 
+  mutate(
+    n_dist_id = n_distinct(dist_id)
+    ) |> 
+  group_by(monthly_up) |> 
+  summarize(
+    rat_counts_out = n()/mean(n_dist_id),
+    n_zip = n_distinct(rmz_district)
+  )
+
+fit_rmz_out = lm(rat_counts_out ~ monthly_up, data =rmz_comp_out_lm ) |> 
+  broom::tidy()
+
+
+fit_rmz_in |> 
+  knitr::kable()
+fit_rmz_out |> 
+  knitr::kable()
+```
+
+From this regression analysis it is clear there is a steep difference in the decrease of rat populations over time. While the rat mitigation zone had a decrease of `r round(fit_rmz_in[2,2],3)`, areas outside the RMZ had only a `r round(fit_rmz_out[2,2],3)`. This analysis alongside the graphical rendering illustrates the steepness of this effect and how rat mitigation zones are much more effective at decreasing the rat population from unhealthy heights to more manageable populations than their control areas. While this effect can mostly be attributed to the RMZ efforts by the government, there are some important factors to keep in mind. This difference in rates might be de to the poverty in the area, geographic factors that might make non RMZ areas less amenable to rats (e.g., no access to the waterfront, sparse parks for buroughing), amount of restaurants, etc. 
+
+To fully evaluate whether RMZs are truly impacting the rat population, we will compare rat population counts previous to and post the introduction of these measures. To ensure that a fair measure of rodent activity is made (with many more years before the RMZ creation than after), the counts will be grouped by year and averaged over 12 months.
