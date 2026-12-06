@@ -1,0 +1,14 @@
+---
+title: "rmz_analysis"
+author: "Risa Dickerman"
+date: "2026-12-06"
+output: github_document
+---
+# RMZ Analysis for Impact on Rat and Rodent Populations
+
+## Libraries
+
+```{r libraries}
+library(tidyverse)
+library(plotly)
+```
