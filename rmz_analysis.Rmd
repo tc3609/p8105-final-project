@@ -231,3 +231,100 @@ fit_rmz_out |>
 From this regression analysis it is clear there is a steep difference in the decrease of rat populations over time. While the rat mitigation zone had a decrease of `r round(fit_rmz_in[2,2],3)`, areas outside the RMZ had only a `r round(fit_rmz_out[2,2],3)`. This analysis alongside the graphical rendering illustrates the steepness of this effect and how rat mitigation zones are much more effective at decreasing the rat population from unhealthy heights to more manageable populations than their control areas. While this effect can mostly be attributed to the RMZ efforts by the government, there are some important factors to keep in mind. This difference in rates might be de to the poverty in the area, geographic factors that might make non RMZ areas less amenable to rats (e.g., no access to the waterfront, sparse parks for buroughing), amount of restaurants, etc. 
 
 To fully evaluate whether RMZs are truly impacting the rat population, we will compare rat population counts previous to and post the introduction of these measures. To ensure that a fair measure of rodent activity is made (with many more years before the RMZ creation than after), the counts will be grouped by year and averaged over 12 months.
+
+## Examine before-and-after rodent activity. 
+
+```{r rmz before and after plot}
+#Before Plot
+
+prev_p=
+  rodents_one |> 
+  filter(
+    dist_id %in% pull(rmz, rmz_district),
+    (incident_zip %in% pull(rmz, zip_code)),
+    monthyear<=202307
+  ) |> 
+  mutate(
+    incident_zip = as.character(incident_zip),
+    neighborhood = recode(incident_zip,
+      `10002` = "Chinatown",
+      `10003` = "Chinatown",
+      `10009` = "East Village",
+      `10013` = "Lower East Side",
+      `10025` = "Morningside Heights",
+      `10027` = "Hamilton Heights",
+      `10031` = "West Harlem",
+      `10115` = "West Harlem",
+      `10026` = "Central Harlem",
+      `10030` = "Central Harlem",
+      `10037` = "Central Harlem",
+      `10039` = "Central Harlem",
+      `10029` = "East Harlem",
+      `10035` = "East Harlem",
+      .default = "Other"
+    ))  |> 
+  group_by(year) |> 
+  count(neighborhood) |> 
+  mutate(
+    year = as.numeric(year),
+    n_months = case_when(
+      year %in% 2020:2022 ~ 12,
+      year %in% 2023 ~7),
+   n = n/ n_months,
+    neighborhood = fct_reorder(neighborhood, n, .desc = FALSE)
+  ) |> 
+  plot_ly(x = ~year, y = ~n, color = ~neighborhood, type = "bar", colors = "viridis") |> 
+  layout(xaxis = list(title = "Neighborhood"),
+         yaxis = list(title = "Rat Sitings"),
+         legend = list(title = list(text = "Number Gradient")),
+         title = "Rodent Sightings per Neighborhood Before RMZ")
+  
+
+# After Plot
+aft_p=
+  rodents_one |> 
+  filter(
+    dist_id %in% pull(rmz, rmz_district),
+    (incident_zip %in% pull(rmz, zip_code)),
+    monthyear>=202308
+  ) |> 
+  mutate(
+    incident_zip = as.character(incident_zip),
+    neighborhood = recode(incident_zip,
+      `10002` = "Chinatown",
+      `10003` = "Chinatown",
+      `10009` = "East Village",
+      `10013` = "Lower East Side",
+      `10025` = "Morningside Heights",
+      `10027` = "Hamilton Heights",
+      `10031` = "West Harlem",
+      `10115` = "West Harlem",
+      `10026` = "Central Harlem",
+      `10030` = "Central Harlem",
+      `10037` = "Central Harlem",
+      `10039` = "Central Harlem",
+      `10029` = "East Harlem",
+      `10035` = "East Harlem",
+      .default = "Other"
+    ))  |> 
+  group_by(year) |> 
+  count(neighborhood) |> 
+  mutate(
+    year = as.numeric(year),
+    n_months = case_when(
+      year %in% 2023 ~5,
+      year %in% 2024:2025 ~ 12,
+      year %in% 2026 ~ 11),
+   n = n/ n_months,
+    neighborhood = fct_reorder(neighborhood, n, .desc = FALSE)
+  ) |> 
+  plot_ly(x = ~year, y = ~n, color = ~neighborhood, type = "bar", colors = "viridis") |> 
+  layout(xaxis = list(title = "Neighborhood"),
+         yaxis = list(title = "Rat Sitings"),
+         legend = list(title = list(text = "Number Gradient")),
+         title = "Rodent Sightings per Neighborhood After RMZ")
+  
+prev_p
+aft_p
+```
+
