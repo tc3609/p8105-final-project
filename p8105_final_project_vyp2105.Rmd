@@ -339,3 +339,174 @@ write_csv(
 )
 ```
 
+# 5. Census Tract Land Area
+
+## 5.1, Inspect Gazetteer File
+
+## 5.1, Inspect Gazetteer File
+
+```{r}
+gazetteer_zip <- "data/2024_Gaz_tracts_national.zip"
+
+print(unzip(gazetteer_zip, list = TRUE))
+```
+
+## 5.2, Extract and Read Gazetteer File
+
+```{r}
+unzip(
+  gazetteer_zip,
+  exdir = "data"
+)
+
+gazetteer_raw <- readr::read_tsv(
+  "data/2024_Gaz_tracts_national.txt",
+  show_col_types = FALSE
+)
+
+names(gazetteer_raw)
+```
+
+## 5.3, Filter Manhattan Census Tracts and Calculate Land Area
+
+```{r}
+gazetteer_clean <- gazetteer_raw %>%
+  filter(str_starts(GEOID, "36061")) %>%
+  transmute(
+    GEOID = GEOID,
+    land_area_sqmi = ALAND_SQMI,
+    land_area_km2 = ALAND / 1000000
+  )
+
+# Check the cleaned data
+glimpse(gazetteer_clean)
+
+# Check number of Manhattan census tracts
+nrow(gazetteer_clean)
+
+# Check for missing land area
+sum(is.na(gazetteer_clean$land_area_km2))
+```
+
+## 5.4, Calculate Population Density
+
+```{r}
+population_density_clean <- population_clean %>%
+  left_join(gazetteer_clean, by = "GEOID") %>%
+  mutate(
+    population_density = total_population / land_area_km2
+  )
+
+# Check the resulting dataset
+glimpse(population_density_clean)
+
+# Check number of tracts
+nrow(population_density_clean)
+
+# Check missing population density
+sum(is.na(population_density_clean$population_density))
+
+# Summary of population density
+summary(population_density_clean$population_density)
+```
+
+## 5.5, Save Population Density Dataset
+
+```{r}
+write_csv(
+  population_density_clean,
+  "data/population_density_vyp2105.csv"
+)
+```
+
+
+# 6. Combine Socioeconomic Variables
+
+## 6.1, Merge All Socioeconomic Datasets
+
+```{r}
+socioeconomic_clean <- population_density_clean %>%
+  select(
+    GEOID,
+    tract_name,
+    total_population,
+    land_area_km2,
+    population_density
+  ) %>%
+  left_join(
+    poverty_clean %>%
+      select(GEOID, poverty_total, below_poverty, poverty_rate),
+    by = "GEOID"
+  ) %>%
+  left_join(
+    income_clean %>%
+      select(GEOID, median_income, income_250k_plus),
+    by = "GEOID"
+  ) %>%
+  left_join(
+    crowding_clean %>%
+      select(GEOID, total_occupied, overcrowded_households, crowding_rate),
+    by = "GEOID"
+  )
+
+# Inspect the combined dataset
+glimpse(socioeconomic_clean)
+
+# Check number of census tracts
+nrow(socioeconomic_clean)
+
+# Check for duplicate GEOIDs
+sum(duplicated(socioeconomic_clean$GEOID))
+```
+
+## 6.2, Save Combined Socioeconomic Dataset
+
+```{r}
+write_csv(
+  socioeconomic_clean,
+  "data/socioeconomic_clean_vyp2105.csv"
+)
+```
+
+## 6.3, Check Missing Values
+
+```{r}
+socioeconomic_clean %>%
+  summarise(
+    across(
+      c(
+        population_density,
+        poverty_rate,
+        median_income,
+        crowding_rate
+      ),
+      ~ sum(is.na(.x))
+    )
+  )
+```
+
+## 6.2, Save Combined Socioeconomic Dataset
+
+```{r}
+write_csv(
+  socioeconomic_clean,
+  "data/socioeconomic_clean_vyp2105.csv"
+)
+```
+
+## 6.3, Check Missing Values
+
+```{r}
+socioeconomic_clean %>%
+  summarise(
+    across(
+      c(
+        population_density,
+        poverty_rate,
+        median_income,
+        crowding_rate
+      ),
+      ~ sum(is.na(.x))
+    )
+  )
+```
