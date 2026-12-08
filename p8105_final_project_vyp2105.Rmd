@@ -510,3 +510,47 @@ socioeconomic_clean %>%
     )
   )
 ```
+
+# 7. Census Tract Geographic Data
+
+## 7.1, Import and Prepare Census Tract Boundaries
+
+```{r}
+library(sf)
+
+tract_boundaries_raw <- st_read(
+  "data/2020_Census_Tracts_20261207.geojson"
+)
+
+tract_boundaries_clean <- tract_boundaries_raw %>%
+  filter(boroname == "Manhattan") %>%
+  mutate(
+    GEOID = as.character(geoid)
+  ) %>%
+  select(
+    GEOID,
+    ctlabel,
+    nta2020,
+    ntaname,
+    cdta2020,
+    cdtaname,
+    geometry
+  )
+
+# Check the dataset
+nrow(tract_boundaries_clean)
+sum(duplicated(tract_boundaries_clean$GEOID))
+```
+
+## 7.2, Check Geographic Identifiers
+
+```{r}
+tract_boundaries_clean %>%
+  summarise(
+    total_tracts = n(),
+    missing_nta = sum(is.na(nta2020)),
+    missing_cdta = sum(is.na(cdta2020)),
+    unique_nta = n_distinct(nta2020),
+    unique_cdta = n_distinct(cdta2020)
+  )
+```
