@@ -377,8 +377,7 @@ display: none;
 ## The following objects are masked from &#39;package:stats&#39;:
 ## 
 ##     chisq.test, fisher.test</code></pre>
-<pre class="r"><code>library(lubridate)
-library(sf)</code></pre>
+<pre class="r"><code>library(sf)</code></pre>
 <pre><code>## Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</code></pre>
 <pre class="r"><code>library(broom)</code></pre>
 </div>
@@ -458,9 +457,12 @@ glimpse(population_clean)</code></pre>
   population_clean,
   &quot;data/population_clean_vyp2105.csv&quot;
 )</code></pre>
-<p>## 2. Poverty Data Import and Cleaning</p>
+</div>
+</div>
+<div id="poverty-data-import-and-cleaning" class="section level1">
+<h1>2. Poverty Data Import and Cleaning</h1>
 <div id="import-poverty-data" class="section level3">
-<h3>2.1, Import Poverty Data</h3>
+<h3>2.1 Import Poverty Data</h3>
 <pre class="r"><code>poverty_raw &lt;- read_csv(
   &quot;data/ACSDT5Y2024.B17001-Data.csv&quot;,
   show_col_types = FALSE
@@ -469,7 +471,7 @@ glimpse(population_clean)</code></pre>
 ## • `` -&gt; `...121`</code></pre>
 </div>
 <div id="inspect-poverty-variables" class="section level3">
-<h3>2.2, Inspect Poverty Variables</h3>
+<h3>2.2 Inspect Poverty Variables</h3>
 <pre class="r"><code>names(poverty_raw)</code></pre>
 <pre><code>##   [1] &quot;GEO_ID&quot;      &quot;NAME&quot;        &quot;B17001_001E&quot; &quot;B17001_001M&quot; &quot;B17001_002E&quot;
 ##   [6] &quot;B17001_002M&quot; &quot;B17001_003E&quot; &quot;B17001_003M&quot; &quot;B17001_004E&quot; &quot;B17001_004M&quot;
@@ -516,7 +518,7 @@ glimpse(population_clean)</code></pre>
 ## 5 1400000US36061000202 Census T… 6601        711         1892        514</code></pre>
 </div>
 <div id="clean-poverty-data" class="section level3">
-<h3>2.3, Clean Poverty Data</h3>
+<h3>2.3 Clean Poverty Data</h3>
 <pre class="r"><code>poverty_clean &lt;- poverty_raw %&gt;%
   filter(str_detect(GEO_ID, &quot;^1400000US36061&quot;)) %&gt;%
   transmute(
@@ -578,12 +580,11 @@ glimpse(poverty_clean)</code></pre>
 ## # ℹ 1 more variable: maximum_poverty_rate &lt;dbl&gt;</code></pre>
 </div>
 <div id="save-clean-poverty-data" class="section level3">
-<h3>2.5, Save Clean Poverty Data</h3>
+<h3>2.5 Save Clean Poverty Data</h3>
 <pre class="r"><code>write_csv(
   poverty_clean,
   &quot;data/poverty_clean_vyp2105.csv&quot;
 )</code></pre>
-</div>
 </div>
 </div>
 <div id="median-household-income-data-import-and-cleaning" class="section level1">
@@ -819,6 +820,797 @@ glimpse(crowding_clean)</code></pre>
   &quot;data/crowding_clean_vyp2105.csv&quot;
 )</code></pre>
 </div>
+</div>
+</div>
+<div id="census-tract-land-area" class="section level1">
+<h1>5. Census Tract Land Area</h1>
+<div id="inspect-gazetteer-file" class="section level2">
+<h2>5.1 Inspect Gazetteer File</h2>
+<pre class="r"><code>gazetteer_zip &lt;- &quot;data/2024_Gaz_tracts_national.zip&quot;
+
+print(unzip(gazetteer_zip, list = TRUE))</code></pre>
+<pre><code>##                           Name   Length                Date
+## 1 2024_Gaz_tracts_national.txt 17164787 2024-08-21 14:24:00</code></pre>
+</div>
+<div id="extract-and-read-gazetteer-file" class="section level2">
+<h2>5.2 Extract and Read Gazetteer File</h2>
+<pre class="r"><code>unzip(
+  gazetteer_zip,
+  exdir = &quot;data&quot;
+)
+
+gazetteer_raw &lt;- readr::read_tsv(
+  &quot;data/2024_Gaz_tracts_national.txt&quot;,
+  show_col_types = FALSE
+)
+
+names(gazetteer_raw)</code></pre>
+<pre><code>## [1] &quot;USPS&quot;        &quot;GEOID&quot;       &quot;ALAND&quot;       &quot;AWATER&quot;      &quot;ALAND_SQMI&quot; 
+## [6] &quot;AWATER_SQMI&quot; &quot;INTPTLAT&quot;    &quot;INTPTLONG&quot;</code></pre>
+</div>
+<div id="filter-manhattan-census-tracts-and-calculate-land-area" class="section level2">
+<h2>5.3 Filter Manhattan Census Tracts and Calculate Land Area</h2>
+<pre class="r"><code>gazetteer_clean &lt;- gazetteer_raw %&gt;%
+  filter(str_starts(GEOID, &quot;36061&quot;)) %&gt;%
+  transmute(
+    GEOID = GEOID,
+    land_area_sqmi = ALAND_SQMI,
+    land_area_km2 = ALAND / 1000000
+  )
+
+# Check the cleaned data
+glimpse(gazetteer_clean)</code></pre>
+<pre><code>## Rows: 310
+## Columns: 3
+## $ GEOID          &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;360610005…
+## $ land_area_sqmi &lt;dbl&gt; 0.029, 0.035, 0.120, 0.326, 0.093, 0.098, 0.085, 0.115,…
+## $ land_area_km2  &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.240406, 0.253…</code></pre>
+<pre class="r"><code># Check number of Manhattan census tracts
+nrow(gazetteer_clean)</code></pre>
+<pre><code>## [1] 310</code></pre>
+<pre class="r"><code># Check for missing land area
+sum(is.na(gazetteer_clean$land_area_km2))</code></pre>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="calculate-population-density" class="section level2">
+<h2>5.4 Calculate Population Density</h2>
+<pre class="r"><code>population_density_clean &lt;- population_clean %&gt;%
+  left_join(gazetteer_clean, by = &quot;GEOID&quot;) %&gt;%
+  mutate(
+    population_density = total_population / land_area_km2
+  )
+
+# Check the resulting dataset
+glimpse(population_density_clean)</code></pre>
+<pre><code>## Rows: 310
+## Columns: 7
+## $ GEOID              &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;36061…
+## $ tract_name         &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;Censu…
+## $ total_population   &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, 1966, 1745, 65…
+## $ population_moe     &lt;dbl&gt; 14, 1277, 777, 14, 1393, 1087, 1467, 288, 211, 862,…
+## $ land_area_sqmi     &lt;dbl&gt; 0.029, 0.035, 0.120, 0.326, 0.093, 0.098, 0.085, 0.…
+## $ land_area_km2      &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.240406, 0…
+## $ population_density &lt;dbl&gt; 0.000, 29545.732, 21813.314, 0.000, 42852.508, 3607…</code></pre>
+<pre class="r"><code># Check number of tracts
+nrow(population_density_clean)</code></pre>
+<pre><code>## [1] 310</code></pre>
+<pre class="r"><code># Check missing population density
+sum(is.na(population_density_clean$population_density))</code></pre>
+<pre><code>## [1] 0</code></pre>
+<pre class="r"><code># Summary of population density
+summary(population_density_clean$population_density)</code></pre>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##       0   21992   35483   34925   44812  112956</code></pre>
+</div>
+<div id="save-population-density-dataset" class="section level2">
+<h2>5.5 Save Population Density Dataset</h2>
+<pre class="r"><code>write_csv(
+  population_density_clean,
+  &quot;data/population_density_vyp2105.csv&quot;
+)</code></pre>
+</div>
+</div>
+<div id="combine-socioeconomic-variables" class="section level1">
+<h1>6. Combine Socioeconomic Variables</h1>
+<div id="merge-all-socioeconomic-datasets" class="section level2">
+<h2>6.1 Merge All Socioeconomic Datasets</h2>
+<pre class="r"><code>socioeconomic_clean &lt;- population_density_clean %&gt;%
+  select(
+    GEOID,
+    tract_name,
+    total_population,
+    land_area_km2,
+    population_density
+  ) %&gt;%
+  left_join(
+    poverty_clean %&gt;%
+      select(GEOID, poverty_total, below_poverty, poverty_rate),
+    by = &quot;GEOID&quot;
+  ) %&gt;%
+  left_join(
+    income_clean %&gt;%
+      select(GEOID, median_income, income_250k_plus),
+    by = &quot;GEOID&quot;
+  ) %&gt;%
+  left_join(
+    crowding_clean %&gt;%
+      select(GEOID, total_occupied, overcrowded_households, crowding_rate),
+    by = &quot;GEOID&quot;
+  )
+
+# Inspect the combined dataset
+glimpse(socioeconomic_clean)</code></pre>
+<pre><code>## Rows: 310
+## Columns: 13
+## $ GEOID                  &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;3…
+## $ tract_name             &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;C…
+## $ total_population       &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, 1966, 1745…
+## $ land_area_km2          &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.24040…
+## $ population_density     &lt;dbl&gt; 0.000, 29545.732, 21813.314, 0.000, 42852.508, …
+## $ poverty_total          &lt;dbl&gt; 0, 2642, 6601, 0, 10068, 9134, 8729, 1938, 1745…
+## $ below_poverty          &lt;dbl&gt; 0, 1357, 1892, 0, 3492, 344, 3460, 128, 69, 309…
+## $ poverty_rate           &lt;dbl&gt; NA, 51.3626041, 28.6623239, NA, 34.6841478, 3.7…
+## $ median_income          &lt;dbl&gt; NA, 37353, 36688, NA, 36893, 190388, 31262, 250…
+## $ income_250k_plus       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE…
+## $ total_occupied         &lt;dbl&gt; 0, 852, 3163, 0, 5393, 5224, 4355, 893, 812, 25…
+## $ overcrowded_households &lt;dbl&gt; 0, 129, 215, 0, 448, 341, 436, 90, 17, 177, 31,…
+## $ crowding_rate          &lt;dbl&gt; NA, 15.1408451, 6.7973443, NA, 8.3070647, 6.527…</code></pre>
+<pre class="r"><code># Check number of census tracts
+nrow(socioeconomic_clean)</code></pre>
+<pre><code>## [1] 310</code></pre>
+<pre class="r"><code># Check for duplicate GEOIDs
+sum(duplicated(socioeconomic_clean$GEOID))</code></pre>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="save-combined-socioeconomic-dataset" class="section level2">
+<h2>6.2 Save Combined Socioeconomic Dataset</h2>
+<pre class="r"><code>write_csv(
+  socioeconomic_clean,
+  &quot;data/socioeconomic_clean_vyp2105.csv&quot;
+)</code></pre>
+</div>
+<div id="check-missing-values" class="section level2">
+<h2>6.3 Check Missing Values</h2>
+<pre class="r"><code>socioeconomic_clean %&gt;%
+  summarise(
+    across(
+      c(
+        population_density,
+        poverty_rate,
+        median_income,
+        crowding_rate
+      ),
+      ~ sum(is.na(.x))
+    )
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 4
+##   population_density poverty_rate median_income crowding_rate
+##                &lt;int&gt;        &lt;int&gt;         &lt;int&gt;         &lt;int&gt;
+## 1                  0            8            12             9</code></pre>
+</div>
+</div>
+<div id="census-tract-geographic-data" class="section level1">
+<h1>7. Census Tract Geographic Data</h1>
+<div id="import-and-prepare-census-tract-boundaries" class="section level2">
+<h2>7.1 Import and Prepare Census Tract Boundaries</h2>
+<pre class="r"><code>tract_boundaries_raw &lt;- st_read(
+  &quot;data/2020_Census_Tracts_20261207.geojson&quot;
+)</code></pre>
+<pre><code>## Reading layer `2020_Census_Tracts_20261207&#39; from data source 
+##   `/Users/vidhipatel/Desktop/p8105-final-project/data/2020_Census_Tracts_20261207.geojson&#39; 
+##   using driver `GeoJSON&#39;
+## Simple feature collection with 2325 features and 17 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -74.25559 ymin: 40.49613 xmax: -73.70001 ymax: 40.91553
+## Geodetic CRS:  WGS 84</code></pre>
+<pre class="r"><code>tract_boundaries_clean &lt;- tract_boundaries_raw %&gt;%
+  filter(boroname == &quot;Manhattan&quot;) %&gt;%
+  mutate(
+    GEOID = as.character(geoid)
+  ) %&gt;%
+  select(
+    GEOID,
+    ctlabel,
+    nta2020,
+    ntaname,
+    cdta2020,
+    cdtaname,
+    geometry
+  )
+
+# Check the dataset
+nrow(tract_boundaries_clean)</code></pre>
+<pre><code>## [1] 310</code></pre>
+<pre class="r"><code>sum(duplicated(tract_boundaries_clean$GEOID))</code></pre>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="check-geographic-identifiers" class="section level2">
+<h2>7.2 Check Geographic Identifiers</h2>
+<pre class="r"><code>tract_boundaries_clean %&gt;%
+  summarise(
+    total_tracts = n(),
+    missing_nta = sum(is.na(nta2020)),
+    missing_cdta = sum(is.na(cdta2020)),
+    unique_nta = n_distinct(nta2020),
+    unique_cdta = n_distinct(cdta2020)
+  )</code></pre>
+<pre><code>## Simple feature collection with 1 feature and 5 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -74.04773 ymin: 40.68292 xmax: -73.90665 ymax: 40.87904
+## Geodetic CRS:  WGS 84
+##   total_tracts missing_nta missing_cdta unique_nta unique_cdta
+## 1          310           0            0         39          14
+##                         geometry
+## 1 MULTIPOLYGON (((-73.96421 4...</code></pre>
+</div>
+</div>
+<div id="rodent-inspection-data" class="section level1">
+<h1>8. Rodent Inspection Data</h1>
+<div id="import-rodent-inspection-dataset" class="section level2">
+<h2>8.1 Import Rodent Inspection Dataset</h2>
+<pre class="r"><code>rodent_raw &lt;- read_csv(
+  &quot;data/Rodent_Inspection_20261207.csv&quot;,
+  show_col_types = FALSE
+) %&gt;%
+  clean_names()
+
+# Check dimensions
+dim(rodent_raw)</code></pre>
+<pre><code>## [1] 285321     24</code></pre>
+<pre class="r"><code># Inspect variables
+glimpse(rodent_raw)</code></pre>
+<pre><code>## Rows: 285,321
+## Columns: 24
+## $ job_id_case_id   &lt;chr&gt; &quot;PC7614429&quot;, &quot;PC7814696&quot;, &quot;PC7705978&quot;, &quot;PC8239745&quot;, &quot;…
+## $ inspection_date  &lt;chr&gt; &quot;07/06/2020 08:05:51 AM&quot;, &quot;03/04/2022 03:40:00 PM&quot;, &quot;…
+## $ inspection_type  &lt;chr&gt; &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;…
+## $ house_number     &lt;chr&gt; &quot;AVENUE&quot;, &quot;ISHAM&quot;, &quot;EAST&quot;, &quot;WEST&quot;, &quot;AVENUE&quot;, &quot;WEST&quot;, …
+## $ street_name      &lt;chr&gt; &quot;C&quot;, &quot;STREET&quot;, &quot;8 STREET&quot;, &quot;143 STREET&quot;, &quot;C&quot;, &quot;180 ST…
+## $ zip_code         &lt;dbl&gt; 10009, 10034, 10009, 10031, 10009, 10033, NA, 10034, …
+## $ borough          &lt;chr&gt; &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;…
+## $ result           &lt;chr&gt; &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Pa…
+## $ letter_type      &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ observations     &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ bbl              &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ boro_code        &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
+## $ block            &lt;dbl&gt; 379, 2243, 377, 2089, 379, 2177, 1201, 2199, 346, 375…
+## $ lot              &lt;dbl&gt; 1, 20, 18, 39, 2, 168, 6, 18, 75, 35, 79, 15, 30, 44,…
+## $ x_coord          &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ y_coord          &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ latitude         &lt;dbl&gt; NA, NA, NA, NA, NA, NA, 0, NA, NA, NA, NA, NA, NA, NA…
+## $ longitude        &lt;dbl&gt; NA, NA, NA, NA, NA, NA, 0, NA, NA, NA, NA, NA, NA, NA…
+## $ location         &lt;chr&gt; NA, NA, NA, NA, NA, NA, &quot;(0.0, 0.0)&quot;, NA, NA, NA, NA,…
+## $ community_board  &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 3, NA…
+## $ council_district &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 1, NA…
+## $ census_tract     &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 16, N…
+## $ bin              &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ nta              &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, &quot;Chin…</code></pre>
+</div>
+<div id="explore-rodent-inspection-data" class="section level2">
+<h2>8.2 Explore Rodent Inspection Data</h2>
+<pre class="r"><code># Check inspection years
+rodent_raw %&gt;%
+  mutate(inspection_date = mdy_hms(inspection_date)) %&gt;%
+  count(year = year(inspection_date))</code></pre>
+<pre><code>## # A tibble: 5 × 2
+##    year     n
+##   &lt;dbl&gt; &lt;int&gt;
+## 1  2020 19277
+## 2  2021 32000
+## 3  2022 73714
+## 4  2023 84148
+## 5  2024 76182</code></pre>
+<pre class="r"><code># Check inspection results
+rodent_raw %&gt;%
+  count(result, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 7 × 2
+##   result                                        n
+##   &lt;chr&gt;                                     &lt;int&gt;
+## 1 Passed                                   150459
+## 2 Failed for Rat Activity                   52143
+## 3 Bait applied                              44705
+## 4 Failed for Rat Activity and Other Reason  16407
+## 5 Failed for Other Reason                   12117
+## 6 Stoppage done                              5070
+## 7 Monitoring visit                           4420</code></pre>
+<pre class="r"><code># Check inspection types
+rodent_raw %&gt;%
+  count(inspection_type, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 4 × 2
+##   inspection_type      n
+##   &lt;chr&gt;            &lt;int&gt;
+## 1 Initial         188591
+## 2 Treatments       49125
+## 3 Compliance       42535
+## 4 Stoppage          5070</code></pre>
+<pre class="r"><code># Check census tract information
+rodent_raw %&gt;%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract)),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 3
+##   total_records missing_census_tract unique_census_tracts
+##           &lt;int&gt;                &lt;int&gt;                &lt;int&gt;
+## 1        285321                 5679                  311</code></pre>
+</div>
+<div id="check-boroughs-and-census-tract-identifiers" class="section level2">
+<h2>8.3 Check Boroughs and Census Tract Identifiers</h2>
+<pre class="r"><code># Check how many records belong to each borough
+rodent_raw %&gt;%
+  count(borough, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 1 × 2
+##   borough        n
+##   &lt;chr&gt;      &lt;int&gt;
+## 1 Manhattan 285321</code></pre>
+<pre class="r"><code># Keep Manhattan records only
+rodent_manhattan &lt;- rodent_raw %&gt;%
+  filter(str_to_upper(borough) == &quot;MANHATTAN&quot;)
+
+# Check the Manhattan dataset
+nrow(rodent_manhattan)</code></pre>
+<pre><code>## [1] 285321</code></pre>
+<pre class="r"><code># Check missing and unique census tract values
+rodent_manhattan %&gt;%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract) | census_tract == &quot;&quot;),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 3
+##   total_records missing_census_tract unique_census_tracts
+##           &lt;int&gt;                &lt;int&gt;                &lt;int&gt;
+## 1        285321                 5679                  311</code></pre>
+<pre class="r"><code># Inspect census tract values
+rodent_manhattan %&gt;%
+  distinct(census_tract) %&gt;%
+  arrange(census_tract) %&gt;%
+  print(n = 20)</code></pre>
+<pre><code>## # A tibble: 312 × 1
+##    census_tract
+##           &lt;dbl&gt;
+##  1            6
+##  2            7
+##  3            8
+##  4            9
+##  5           12
+##  6           13
+##  7           16
+##  8           18
+##  9           20
+## 10           21
+## 11           24
+## 12           25
+## 13           27
+## 14           28
+## 15           31
+## 16           32
+## 17           33
+## 18           34
+## 19           37
+## 20           38
+## # ℹ 292 more rows</code></pre>
+</div>
+<div id="create-census-tract-geoids" class="section level2">
+<h2>8.4 Create Census Tract GEOIDs</h2>
+<pre class="r"><code>rodent_manhattan_clean &lt;- rodent_manhattan %&gt;%
+  filter(!is.na(census_tract)) %&gt;%
+  mutate(
+    GEOID = paste0(
+      &quot;36061&quot;,
+      sprintf(&quot;%06d&quot;, as.integer(round(census_tract * 100)))
+    )
+  )
+
+# Check number of unique GEOIDs
+n_distinct(rodent_manhattan_clean$GEOID)</code></pre>
+<pre><code>## [1] 311</code></pre>
+<pre class="r"><code># Identify GEOIDs that do not match Manhattan boundaries
+unmatched_tracts &lt;- rodent_manhattan_clean %&gt;%
+  distinct(GEOID, census_tract) %&gt;%
+  anti_join(
+    tract_boundaries_clean %&gt;% st_drop_geometry() %&gt;% select(GEOID),
+    by = &quot;GEOID&quot;
+  )
+
+unmatched_tracts</code></pre>
+<pre><code>## # A tibble: 104 × 2
+##    GEOID        census_tract
+##    &lt;chr&gt;               &lt;dbl&gt;
+##  1 360611850100        18501
+##  2 360612070200        20702
+##  3 360612210200        22102
+##  4 36061860300          8603
+##  5 36061550200          5502
+##  6 36061360200          3602
+##  7 360612350100        23501
+##  8 360612130300        21303
+##  9 360611360400        13604
+## 10 36061400100          4001
+## # ℹ 94 more rows</code></pre>
+</div>
+</div>
+<div id="verify-census-tract-matching" class="section level1">
+<h1>8.5 Verify Census Tract Matching</h1>
+<pre class="r"><code>unmatched_tracts &lt;- rodent_manhattan_clean %&gt;%
+  distinct(GEOID, census_tract) %&gt;%
+  anti_join(
+    tract_boundaries_clean %&gt;% 
+      st_drop_geometry() %&gt;% 
+      distinct(GEOID),
+    by = &quot;GEOID&quot;
+  )
+
+unmatched_tracts</code></pre>
+<pre><code>## # A tibble: 104 × 2
+##    GEOID        census_tract
+##    &lt;chr&gt;               &lt;dbl&gt;
+##  1 360611850100        18501
+##  2 360612070200        20702
+##  3 360612210200        22102
+##  4 36061860300          8603
+##  5 36061550200          5502
+##  6 36061360200          3602
+##  7 360612350100        23501
+##  8 360612130300        21303
+##  9 360611360400        13604
+## 10 36061400100          4001
+## # ℹ 94 more rows</code></pre>
+</div>
+<div id="correct-census-tract-geoids" class="section level1">
+<h1>8.6, Correct Census Tract GEOIDs</h1>
+<pre class="r"><code>rodent_manhattan_clean &lt;- rodent_manhattan_clean %&gt;%
+  mutate(
+    GEOID = paste0(
+      &quot;36061&quot;,
+      sprintf(&quot;%06d&quot;, as.integer(census_tract))
+    )
+  )
+
+# Check matching again
+unmatched_tracts &lt;- rodent_manhattan_clean %&gt;%
+  distinct(GEOID) %&gt;%
+  anti_join(
+    tract_boundaries_clean %&gt;%
+      st_drop_geometry() %&gt;%
+      distinct(GEOID),
+    by = &quot;GEOID&quot;
+  )
+
+nrow(unmatched_tracts)</code></pre>
+<pre><code>## [1] 210</code></pre>
+</div>
+<div id="match-rodent-inspections-to-census-boundaries" class="section level1">
+<h1>8.7, Match Rodent Inspections to Census Boundaries</h1>
+<pre class="r"><code>boundary_geoids &lt;- tract_boundaries_clean %&gt;%
+  st_drop_geometry() %&gt;%
+  distinct(GEOID) %&gt;%
+  pull(GEOID)
+
+rodent_manhattan_clean &lt;- rodent_manhattan_clean %&gt;%
+  mutate(
+    candidate_1 = paste0(
+      &quot;36061&quot;,
+      sprintf(&quot;%06d&quot;, as.integer(census_tract))
+    ),
+    candidate_2 = paste0(
+      &quot;36061&quot;,
+      sprintf(&quot;%06d&quot;, as.integer(census_tract * 100))
+    ),
+    GEOID = case_when(
+      candidate_1 %in% boundary_geoids ~ candidate_1,
+      candidate_2 %in% boundary_geoids ~ candidate_2,
+      TRUE ~ NA_character_
+    )
+  ) %&gt;%
+  select(-candidate_1, -candidate_2)
+
+# Check matching
+rodent_manhattan_clean %&gt;%
+  summarise(
+    total_records = n(),
+    matched_records = sum(!is.na(GEOID)),
+    unmatched_records = sum(is.na(GEOID))
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 3
+##   total_records matched_records unmatched_records
+##           &lt;int&gt;           &lt;int&gt;             &lt;int&gt;
+## 1        279642          279205               437</code></pre>
+</div>
+<div id="inspect-unmatched-rodent-inspection-records" class="section level1">
+<h1>8.8, Inspect Unmatched Rodent Inspection Records</h1>
+<pre class="r"><code>unmatched_records &lt;- rodent_manhattan_clean %&gt;%
+  filter(is.na(GEOID))
+
+nrow(unmatched_records)</code></pre>
+<pre><code>## [1] 437</code></pre>
+<pre class="r"><code>unmatched_records %&gt;%
+  select(census_tract, everything()) %&gt;%
+  head(10)</code></pre>
+<pre><code>## # A tibble: 10 × 25
+##    census_tract job_id_case_id inspection_date      inspection_type house_number
+##           &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;                &lt;chr&gt;           &lt;chr&gt;       
+##  1        18501 PC8132940      06/15/2023 03:39:10… Initial         112         
+##  2        20702 PC8223373      11/03/2023 03:00:15… Initial         5           
+##  3        20702 PC8395066      08/23/2024 02:10:24… Initial         12          
+##  4        20702 PC7754230      08/17/2021 11:59:00… Initial         7           
+##  5        20702 PC7798358      01/24/2022 10:50:05… Initial         6           
+##  6        20702 PC8113678      05/22/2023 03:58:33… Initial         10          
+##  7        20702 PC8240204      12/14/2023 02:22:39… Initial         &lt;NA&gt;        
+##  8        20702 PC7578667      03/12/2020 04:10:19… Initial         1           
+##  9        20702 PC8065283      03/14/2023 02:00:59… Initial         5           
+## 10        20702 PC7842599      04/13/2022 04:15:47… Initial         12          
+## # ℹ 20 more variables: street_name &lt;chr&gt;, zip_code &lt;dbl&gt;, borough &lt;chr&gt;,
+## #   result &lt;chr&gt;, letter_type &lt;chr&gt;, observations &lt;chr&gt;, bbl &lt;dbl&gt;,
+## #   boro_code &lt;dbl&gt;, block &lt;dbl&gt;, lot &lt;dbl&gt;, x_coord &lt;dbl&gt;, y_coord &lt;dbl&gt;,
+## #   latitude &lt;dbl&gt;, longitude &lt;dbl&gt;, location &lt;chr&gt;, community_board &lt;dbl&gt;,
+## #   council_district &lt;dbl&gt;, bin &lt;dbl&gt;, nta &lt;chr&gt;, GEOID &lt;chr&gt;</code></pre>
+</div>
+<div id="check-whether-expected-geoids-exist-in-census-boundaries" class="section level1">
+<h1>Check whether expected GEOIDs exist in census boundaries</h1>
+<pre class="r"><code>unmatched_records %&gt;%
+  mutate(
+    expected_GEOID = paste0(
+      &quot;36061&quot;,
+      sprintf(&quot;%06d&quot;, as.integer(census_tract))
+    )
+  ) %&gt;%
+  summarise(
+    total_unmatched = n(),
+    expected_GEOID_matches = sum(
+      expected_GEOID %in% tract_boundaries_clean$GEOID
+    ),
+    expected_GEOID_not_found = sum(
+      !expected_GEOID %in% tract_boundaries_clean$GEOID
+    )
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 3
+##   total_unmatched expected_GEOID_matches expected_GEOID_not_found
+##             &lt;int&gt;                  &lt;int&gt;                    &lt;int&gt;
+## 1             437                      0                      437</code></pre>
+<pre class="r"><code>&quot;36061018501&quot; %in% tract_boundaries_clean$GEOID</code></pre>
+<pre><code>## [1] FALSE</code></pre>
+</div>
+<div id="inspect-all-available-columns-in-the-rodent-dataset" class="section level1">
+<h1>Inspect all available columns in the rodent dataset</h1>
+<pre class="r"><code>names(rodent_manhattan_clean)</code></pre>
+<pre><code>##  [1] &quot;job_id_case_id&quot;   &quot;inspection_date&quot;  &quot;inspection_type&quot;  &quot;house_number&quot;    
+##  [5] &quot;street_name&quot;      &quot;zip_code&quot;         &quot;borough&quot;          &quot;result&quot;          
+##  [9] &quot;letter_type&quot;      &quot;observations&quot;     &quot;bbl&quot;              &quot;boro_code&quot;       
+## [13] &quot;block&quot;            &quot;lot&quot;              &quot;x_coord&quot;          &quot;y_coord&quot;         
+## [17] &quot;latitude&quot;         &quot;longitude&quot;        &quot;location&quot;         &quot;community_board&quot; 
+## [21] &quot;council_district&quot; &quot;census_tract&quot;     &quot;bin&quot;              &quot;nta&quot;             
+## [25] &quot;GEOID&quot;</code></pre>
+<pre class="r"><code>rodent_manhattan_clean %&gt;%
+  select(contains(&quot;latitude&quot;), contains(&quot;longitude&quot;),
+         contains(&quot;lat&quot;), contains(&quot;long&quot;)) %&gt;%
+  glimpse()</code></pre>
+<pre><code>## Rows: 279,642
+## Columns: 2
+## $ latitude  &lt;dbl&gt; NA, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.…
+## $ longitude &lt;dbl&gt; NA, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.…</code></pre>
+</div>
+<div id="inspect-census-tract-boundary-geoid-structure" class="section level1">
+<h1>Inspect Census tract boundary GEOID structure</h1>
+<pre class="r"><code>tract_boundaries_clean %&gt;%
+  st_drop_geometry() %&gt;%
+  select(GEOID, everything()) %&gt;%
+  slice_head(n = 10)</code></pre>
+<pre><code>##          GEOID ctlabel nta2020
+## 1  36061000100       1  MN0191
+## 2  36061002201   22.01  MN0302
+## 3  36061002602   26.02  MN0303
+## 4  36061002800      28  MN0303
+## 5  36061003400      34  MN0303
+## 6  36061003601   36.01  MN0302
+## 7  36061003602   36.02  MN0303
+## 8  36061004001   40.01  MN0303
+## 9  36061004002   40.02  MN0303
+## 10 36061004100      41  MN0201
+##                                                     ntaname cdta2020
+## 1  The Battery-Governors Island-Ellis Island-Liberty Island     MN01
+## 2                                           Lower East Side     MN03
+## 3                                              East Village     MN03
+## 4                                              East Village     MN03
+## 5                                              East Village     MN03
+## 6                                           Lower East Side     MN03
+## 7                                              East Village     MN03
+## 8                                              East Village     MN03
+## 9                                              East Village     MN03
+## 10                          SoHo-Little Italy-Hudson Square     MN02
+##                                             cdtaname
+## 1  MN01 Financial District-Tribeca (CD 1 Equivalent)
+## 2   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 3   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 4   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 5   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 6   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 7   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 8   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 9   MN03 Lower East Side-Chinatown (CD 3 Equivalent)
+## 10     MN02 Greenwich Village-SoHo (CD 2 Equivalent)</code></pre>
+</div>
+<div id="check-geoid-lengths-in-the-boundary-data" class="section level1">
+<h1>Check GEOID lengths in the boundary data</h1>
+<pre class="r"><code>tract_boundaries_clean %&gt;%
+  st_drop_geometry() %&gt;%
+  mutate(GEOID_length = nchar(GEOID)) %&gt;%
+  count(GEOID_length)</code></pre>
+<pre><code>##   GEOID_length   n
+## 1           11 310</code></pre>
+</div>
+<div id="inspect-the-original-census-tract-values" class="section level1">
+<h1>Inspect the original Census tract values</h1>
+<pre class="r"><code>rodent_manhattan_clean %&gt;%
+  distinct(census_tract) %&gt;%
+  arrange(census_tract) %&gt;%
+  slice_head(n = 20)</code></pre>
+<pre><code>## # A tibble: 20 × 1
+##    census_tract
+##           &lt;dbl&gt;
+##  1            6
+##  2            7
+##  3            8
+##  4            9
+##  5           12
+##  6           13
+##  7           16
+##  8           18
+##  9           20
+## 10           21
+## 11           24
+## 12           25
+## 13           27
+## 14           28
+## 15           31
+## 16           32
+## 17           33
+## 18           34
+## 19           37
+## 20           38</code></pre>
+</div>
+<div id="match-rodent-records-with-census-tract-boundaries" class="section level1">
+<h1>8.9, Match Rodent Records with Census Tract Boundaries</h1>
+<div id="create-corrected-geoid" class="section level2">
+<h2>8.9.1, Create Corrected GEOID</h2>
+<pre class="r"><code>rodent_manhattan_clean &lt;- rodent_manhattan_clean %&gt;%
+  mutate(
+    tract_code = if_else(
+      census_tract &lt; 1000,
+      census_tract * 100,
+      census_tract
+    ),
+    corrected_GEOID = if_else(
+      !is.na(tract_code),
+      paste0(&quot;36061&quot;, sprintf(&quot;%06d&quot;, as.integer(tract_code))),
+      NA_character_
+    )
+  )</code></pre>
+</div>
+<div id="check-geoid-matching-with-census-tracts" class="section level2">
+<h2>8.9.2, Check GEOID Matching with Census Tracts</h2>
+<pre class="r"><code>rodent_manhattan_clean %&gt;%
+  summarise(
+    total_records = n(),
+    missing_GEOID = sum(is.na(corrected_GEOID)),
+    matched_records = sum(
+      corrected_GEOID %in% tract_boundaries_clean$GEOID,
+      na.rm = TRUE
+    ),
+    unmatched_records = sum(
+      !is.na(corrected_GEOID) &amp;
+        !(corrected_GEOID %in% tract_boundaries_clean$GEOID)
+    )
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 4
+##   total_records missing_GEOID matched_records unmatched_records
+##           &lt;int&gt;         &lt;int&gt;           &lt;int&gt;             &lt;int&gt;
+## 1        279642             0          277803              1839</code></pre>
+</div>
+<div id="inspect-geoid-formats" class="section level2">
+<h2>8.9.3, Inspect GEOID Formats</h2>
+<pre class="r"><code># Inspect the original census tract values
+rodent_manhattan_clean %&gt;%
+  summarise(
+    minimum_tract = min(census_tract, na.rm = TRUE),
+    maximum_tract = max(census_tract, na.rm = TRUE),
+    missing_tract = sum(is.na(census_tract))
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 3
+##   minimum_tract maximum_tract missing_tract
+##           &lt;dbl&gt;         &lt;dbl&gt;         &lt;int&gt;
+## 1             6         31704             0</code></pre>
+<pre class="r"><code># Inspect distinct original and corrected tract values
+rodent_manhattan_clean %&gt;%
+  distinct(census_tract, corrected_GEOID) %&gt;%
+  arrange(census_tract)</code></pre>
+<pre><code>## # A tibble: 311 × 2
+##    census_tract corrected_GEOID
+##           &lt;dbl&gt; &lt;chr&gt;          
+##  1            6 36061000600    
+##  2            7 36061000700    
+##  3            8 36061000800    
+##  4            9 36061000900    
+##  5           12 36061001200    
+##  6           13 36061001300    
+##  7           16 36061001600    
+##  8           18 36061001800    
+##  9           20 36061002000    
+## 10           21 36061002100    
+## # ℹ 301 more rows</code></pre>
+</div>
+<div id="keep-records-with-matching-geoids" class="section level2">
+<h2>8.9.4, Keep Records with Matching GEOIDs</h2>
+<pre class="r"><code>rodent_matched &lt;- rodent_manhattan_clean %&gt;%
+  filter(corrected_GEOID %in% tract_boundaries_clean$GEOID)
+
+nrow(rodent_matched)</code></pre>
+<pre><code>## [1] 277803</code></pre>
+</div>
+<div id="identify-unmatched-rodent-records" class="section level2">
+<h2>8.9.5, Identify Unmatched Rodent Records</h2>
+<pre class="r"><code>rodent_unmatched &lt;- rodent_manhattan_clean %&gt;%
+  filter(
+    !is.na(corrected_GEOID),
+    !(corrected_GEOID %in% tract_boundaries_clean$GEOID)
+  )
+
+nrow(rodent_unmatched)</code></pre>
+<pre><code>## [1] 1839</code></pre>
+</div>
+<div id="count-unmatched-records-by-census-tract" class="section level2">
+<h2>8.9.6, Count Unmatched Records by Census Tract</h2>
+<pre class="r"><code>rodent_unmatched %&gt;%
+  count(census_tract, corrected_GEOID, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 6 × 3
+##   census_tract corrected_GEOID     n
+##          &lt;dbl&gt; &lt;chr&gt;           &lt;int&gt;
+## 1          202 36061020200       890
+## 2          201 36061020100       512
+## 3        20702 36061020702       419
+## 4        11702 36061011702        10
+## 5           51 36061005100         5
+## 6        18501 36061018501         3</code></pre>
+</div>
+<div id="inspect-distinct-unmatched-geoids" class="section level2">
+<h2>8.9.7, Inspect Distinct Unmatched GEOIDs</h2>
+<pre class="r"><code>rodent_unmatched %&gt;%
+  distinct(census_tract, corrected_GEOID) %&gt;%
+  arrange(census_tract)</code></pre>
+<pre><code>## # A tibble: 6 × 2
+##   census_tract corrected_GEOID
+##          &lt;dbl&gt; &lt;chr&gt;          
+## 1           51 36061005100    
+## 2          201 36061020100    
+## 3          202 36061020200    
+## 4        11702 36061011702    
+## 5        18501 36061018501    
+## 6        20702 36061020702</code></pre>
+</div>
+<div id="check-final-matching-summary" class="section level2">
+<h2>8.9.8, Check Final Matching Summary</h2>
+<pre class="r"><code>rodent_manhattan_clean %&gt;%
+  summarise(
+    total_records = n(),
+    missing_GEOID = sum(is.na(corrected_GEOID)),
+    matched_records = sum(
+      corrected_GEOID %in% tract_boundaries_clean$GEOID,
+      na.rm = TRUE
+    ),
+    unmatched_records = sum(
+      !is.na(corrected_GEOID) &amp;
+        !(corrected_GEOID %in% tract_boundaries_clean$GEOID)
+    ),
+    matching_percentage = matched_records / total_records * 100
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 5
+##   total_records missing_GEOID matched_records unmatched_records
+##           &lt;int&gt;         &lt;int&gt;           &lt;int&gt;             &lt;int&gt;
+## 1        279642             0          277803              1839
+## # ℹ 1 more variable: matching_percentage &lt;dbl&gt;</code></pre>
 </div>
 </div>
 

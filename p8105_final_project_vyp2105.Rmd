@@ -10,9 +10,9 @@ output: html_document
 ```{r}
 library(tidyverse)
 library(janitor)
-library(lubridate)
 library(sf)
 library(broom)
+library(lubridate)
 ```
 
 # 1. Population Data Import and Cleaning
@@ -72,9 +72,9 @@ write_csv(
 ```
 
 
- ## 2. Poverty Data Import and Cleaning
+# 2. Poverty Data Import and Cleaning
 
-### 2.1, Import Poverty Data
+### 2.1 Import Poverty Data
 
 ```{r}
 poverty_raw <- read_csv(
@@ -83,7 +83,7 @@ poverty_raw <- read_csv(
 )
 ```
 
-### 2.2, Inspect Poverty Variables
+### 2.2 Inspect Poverty Variables
 
 ```{r}
 names(poverty_raw)
@@ -100,7 +100,7 @@ poverty_raw %>%
   slice(1:5)
 ```
 
-### 2.3, Clean Poverty Data
+### 2.3 Clean Poverty Data
 
 ```{r}
 poverty_clean <- poverty_raw %>%
@@ -148,7 +148,7 @@ poverty_clean %>%
   )
 ```
 
-### 2.5, Save Clean Poverty Data
+### 2.5 Save Clean Poverty Data
 
 ```{r}
 write_csv(
@@ -341,9 +341,7 @@ write_csv(
 
 # 5. Census Tract Land Area
 
-## 5.1, Inspect Gazetteer File
-
-## 5.1, Inspect Gazetteer File
+## 5.1 Inspect Gazetteer File
 
 ```{r}
 gazetteer_zip <- "data/2024_Gaz_tracts_national.zip"
@@ -351,7 +349,7 @@ gazetteer_zip <- "data/2024_Gaz_tracts_national.zip"
 print(unzip(gazetteer_zip, list = TRUE))
 ```
 
-## 5.2, Extract and Read Gazetteer File
+## 5.2 Extract and Read Gazetteer File
 
 ```{r}
 unzip(
@@ -367,7 +365,7 @@ gazetteer_raw <- readr::read_tsv(
 names(gazetteer_raw)
 ```
 
-## 5.3, Filter Manhattan Census Tracts and Calculate Land Area
+## 5.3 Filter Manhattan Census Tracts and Calculate Land Area
 
 ```{r}
 gazetteer_clean <- gazetteer_raw %>%
@@ -388,7 +386,7 @@ nrow(gazetteer_clean)
 sum(is.na(gazetteer_clean$land_area_km2))
 ```
 
-## 5.4, Calculate Population Density
+## 5.4 Calculate Population Density
 
 ```{r}
 population_density_clean <- population_clean %>%
@@ -410,7 +408,7 @@ sum(is.na(population_density_clean$population_density))
 summary(population_density_clean$population_density)
 ```
 
-## 5.5, Save Population Density Dataset
+## 5.5 Save Population Density Dataset
 
 ```{r}
 write_csv(
@@ -422,7 +420,7 @@ write_csv(
 
 # 6. Combine Socioeconomic Variables
 
-## 6.1, Merge All Socioeconomic Datasets
+## 6.1 Merge All Socioeconomic Datasets
 
 ```{r}
 socioeconomic_clean <- population_density_clean %>%
@@ -459,7 +457,7 @@ nrow(socioeconomic_clean)
 sum(duplicated(socioeconomic_clean$GEOID))
 ```
 
-## 6.2, Save Combined Socioeconomic Dataset
+## 6.2 Save Combined Socioeconomic Dataset
 
 ```{r}
 write_csv(
@@ -468,33 +466,7 @@ write_csv(
 )
 ```
 
-## 6.3, Check Missing Values
-
-```{r}
-socioeconomic_clean %>%
-  summarise(
-    across(
-      c(
-        population_density,
-        poverty_rate,
-        median_income,
-        crowding_rate
-      ),
-      ~ sum(is.na(.x))
-    )
-  )
-```
-
-## 6.2, Save Combined Socioeconomic Dataset
-
-```{r}
-write_csv(
-  socioeconomic_clean,
-  "data/socioeconomic_clean_vyp2105.csv"
-)
-```
-
-## 6.3, Check Missing Values
+## 6.3 Check Missing Values
 
 ```{r}
 socioeconomic_clean %>%
@@ -513,10 +485,9 @@ socioeconomic_clean %>%
 
 # 7. Census Tract Geographic Data
 
-## 7.1, Import and Prepare Census Tract Boundaries
+## 7.1 Import and Prepare Census Tract Boundaries
 
 ```{r}
-library(sf)
 
 tract_boundaries_raw <- st_read(
   "data/2020_Census_Tracts_20261207.geojson"
@@ -542,7 +513,7 @@ nrow(tract_boundaries_clean)
 sum(duplicated(tract_boundaries_clean$GEOID))
 ```
 
-## 7.2, Check Geographic Identifiers
+## 7.2 Check Geographic Identifiers
 
 ```{r}
 tract_boundaries_clean %>%
@@ -554,3 +525,256 @@ tract_boundaries_clean %>%
     unique_cdta = n_distinct(cdta2020)
   )
 ```
+
+# 8. Rodent Inspection Data
+
+## 8.1 Import Rodent Inspection Dataset
+
+```{r}
+rodent_raw <- read_csv(
+  "data/Rodent_Inspection_20261207.csv",
+  show_col_types = FALSE
+) %>%
+  clean_names()
+
+# Check dimensions
+dim(rodent_raw)
+
+# Inspect variables
+glimpse(rodent_raw)
+```
+
+## 8.2, Explore Rodent Inspection Data
+
+```{r}
+# Check inspection years
+rodent_raw %>%
+  mutate(inspection_date = mdy_hms(inspection_date)) %>%
+  count(year = year(inspection_date), sort = TRUE)
+
+# Check inspection results
+rodent_raw %>%
+  count(result, sort = TRUE)
+
+# Check inspection types
+rodent_raw %>%
+  count(inspection_type, sort = TRUE)
+
+# Check census tract information
+rodent_raw %>%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract)),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+```
+
+## 8.3, Check Boroughs and Census Tract Identifiers
+
+```{r}
+# Check how many records belong to each borough
+rodent_raw %>%
+  count(borough, sort = TRUE)
+
+# Keep Manhattan records only
+rodent_manhattan <- rodent_raw %>%
+  filter(str_to_upper(borough) == "MANHATTAN")
+
+# Check the Manhattan dataset
+nrow(rodent_manhattan)
+
+# Check missing and unique census tract values
+rodent_manhattan %>%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract) | census_tract == ""),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+
+# Inspect census tract values
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(census_tract) %>%
+  print(n = 20)
+```
+
+## 8.4, Inspect Census Tract Identifier Format
+
+```{r}
+# Examine the structure and range of census tract identifiers
+rodent_manhattan %>%
+  summarise(
+    minimum_tract = min(census_tract, na.rm = TRUE),
+    maximum_tract = max(census_tract, na.rm = TRUE),
+    number_of_unique_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+
+# Inspect the most frequent census tract identifiers
+rodent_manhattan %>%
+  count(census_tract, sort = TRUE) %>%
+  slice_head(n = 20)
+
+# Check whether census tract identifiers contain decimals
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(desc(census_tract)) %>%
+  print(n = 30)
+```
+
+## 8.5, Standardize and Validate Census Tract GEOIDs
+
+### 8.5.1, Prepare Manhattan Census Tract Boundaries
+
+```{r}
+# Keep only Manhattan census tract boundaries
+tract_boundaries_clean <- tract_boundaries_raw %>%
+  filter(boroname == "Manhattan") %>%
+  mutate(
+    GEOID = as.character(geoid)
+  ) %>%
+  select(
+    GEOID,
+    ctlabel,
+    nta2020,
+    ntaname,
+    cdta2020,
+    cdtaname,
+    geometry
+  )
+
+# Check the cleaned boundary dataset
+nrow(tract_boundaries_clean)
+
+sum(duplicated(tract_boundaries_clean$GEOID))
+
+tract_boundaries_clean %>%
+  summarise(
+    total_tracts = n(),
+    missing_GEOID = sum(is.na(GEOID)),
+    unique_GEOIDs = n_distinct(GEOID)
+  )
+```
+
+### 8.5.2, Inspect Rodent Census Tract Identifiers
+
+```{r}
+# Examine the most frequently reported census tract values
+rodent_manhattan %>%
+  count(census_tract, sort = TRUE) %>%
+  slice_head(n = 20)
+
+# Examine the distinct census tract identifiers
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(desc(census_tract)) %>%
+  print(n = 30)
+
+# Check the range and number of unique identifiers
+rodent_manhattan %>%
+  summarise(
+    minimum_tract = min(census_tract, na.rm = TRUE),
+    maximum_tract = max(census_tract, na.rm = TRUE),
+    number_of_unique_tracts = n_distinct(census_tract, na.rm = TRUE),
+    missing_tracts = sum(is.na(census_tract))
+  )
+```
+
+### 8.5.3, Standardize Rodent Census Tract Identifiers
+
+```{r}
+# Convert rodent census tract identifiers into standardized GEOIDs
+rodent_manhattan <- rodent_manhattan %>%
+  mutate(
+    tract_code = case_when(
+      is.na(census_tract) ~ NA_real_,
+      census_tract < 1000 ~ round(census_tract * 100),
+      TRUE ~ census_tract
+    ),
+    GEOID = if_else(
+      !is.na(tract_code),
+      paste0("36061", sprintf("%06d", as.integer(tract_code))),
+      NA_character_
+    )
+  )
+
+# Inspect the standardized identifiers
+rodent_manhattan %>%
+  select(census_tract, tract_code, GEOID) %>%
+  distinct() %>%
+  arrange(census_tract) %>%
+  print(n = 20)
+```
+
+### 8.5.4, Match Rodent Records to Census Tract Boundaries
+
+```{r}
+# Identify rodent records whose GEOIDs match Manhattan boundaries
+rodent_manhattan <- rodent_manhattan %>%
+  mutate(
+    geoid_matched = !is.na(GEOID) &
+      GEOID %in% tract_boundaries_clean$GEOID
+  )
+
+# Summarize GEOID matching results
+geoid_match_summary <- rodent_manhattan %>%
+  summarise(
+    total_records = n(),
+    records_with_geoid = sum(!is.na(GEOID)),
+    matched_records = sum(geoid_matched),
+    unmatched_records = sum(
+      !is.na(GEOID) & !geoid_matched
+    ),
+    records_without_geoid = sum(is.na(GEOID)),
+    match_percentage = round(
+      matched_records / records_with_geoid * 100, 2
+    )
+  )
+
+geoid_match_summary
+```
+
+### 8.5.5, Identify Unmatched Census Tracts
+
+```{r}
+# Examine census tract identifiers that did not match
+unmatched_tracts <- rodent_manhattan %>%
+  filter(!is.na(GEOID), !geoid_matched) %>%
+  count(census_tract, tract_code, GEOID, sort = TRUE)
+
+unmatched_tracts
+
+# Summarize unmatched identifiers
+unmatched_tracts %>%
+  summarise(
+    number_of_unmatched_tracts = n(),
+    records_in_unmatched_tracts = sum(n)
+  )
+```
+
+### 8.5.6, Create the Matched Rodent Dataset
+
+```{r}
+# Retain only rodent records successfully matched to Manhattan boundaries
+rodent_matched <- rodent_manhattan %>%
+  filter(geoid_matched)
+
+# Confirm the matched dataset
+rodent_matched %>%
+  summarise(
+    matched_records = n(),
+    unique_matched_tracts = n_distinct(GEOID),
+    missing_GEOIDs = sum(is.na(GEOID))
+  )
+
+# Save the matched rodent dataset
+write_csv(
+  rodent_matched,
+  "data/rodent_matched_vyp2105.csv"
+)
+```
+
+
+
+
+
+
