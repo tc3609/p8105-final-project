@@ -867,9 +867,49 @@ write_csv(
 )
 ```
 
+# 9. Integration and Exploratory Analysis
 
+## 9.1 Combining Rodent Activity and Socioeconomic Data
 
+```{r}
+### 9.1, Combine Rodent Activity and Socioeconomic Data
 
+# Load the socioeconomic and rodent activity datasets
+socioeconomic_clean = read_csv(
+  "data/socioeconomic_clean_vyp2105.csv",
+  show_col_types = FALSE
+)
 
+rodent_tract_summary = read_csv(
+  "data/rodent_tract_summary_vyp2105.csv",
+  show_col_types = FALSE
+)
 
+# Standardize census tract GEOIDs
+socioeconomic_clean = socioeconomic_clean %>%
+  mutate(
+    GEOID = as.character(GEOID)
+  )
+
+rodent_tract_summary = rodent_tract_summary %>%
+  mutate(
+    GEOID = as.character(GEOID)
+  )
+
+# Combine socioeconomic characteristics with rodent activity
+analysis_data = socioeconomic_clean %>%
+  left_join(
+    rodent_tract_summary,
+    by = "GEOID"
+  )
+
+# Inspect the combined dataset
+glimpse(analysis_data)
+
+# Check the number of census tracts
+nrow(analysis_data)
+
+# Check missing rodent activity rates
+sum(is.na(analysis_data$rat_activity_rate))
+```
 
