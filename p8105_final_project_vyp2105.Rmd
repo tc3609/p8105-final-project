@@ -17,10 +17,10 @@ library(lubridate)
 
 # 1. Population Data Import and Cleaning
 
-## 1.1 Import Population Data
+## 1.1, Import Population Data
 
 ```{r}
-population_raw <- read_csv(
+population_raw = read_csv(
   "data/ACSDT5Y2024.B01003-Data.csv",
   show_col_types = FALSE
 )
@@ -28,7 +28,7 @@ population_raw <- read_csv(
 glimpse(population_raw)
 ```
 
-## 1.2 Inspect Population Variables
+## 1.2, Inspect Population Variables
 
 ```{r}
 population_raw %>%
@@ -36,10 +36,10 @@ population_raw %>%
   slice_head(n = 10)
 ```
 
-## 1.3 Clean Population Data
+## 1.3, Clean Population Data
 
 ```{r}
-population_clean <- population_raw %>%
+population_clean = population_raw %>%
   filter(str_detect(GEO_ID, "^1400000US36061")) %>%
   transmute(
     GEOID = str_remove(GEO_ID, "^1400000US"),
@@ -51,18 +51,18 @@ population_clean <- population_raw %>%
 glimpse(population_clean)
 ```
 
-## 1.4 Check Population Data
+## 1.4, Check Population Data
 
 ```{r}
 population_clean %>%
-  summarise(
+  summarize(
     number_of_tracts = n(),
     missing_population = sum(is.na(total_population)),
     zero_population = sum(total_population == 0, na.rm = TRUE)
   )
 ```
 
-## 1.5 Save Clean Population Data
+## 1.5, Save Clean Population Data
 
 ```{r}
 write_csv(
@@ -530,6 +530,7 @@ tract_boundaries_clean %>%
 
 ## 8.1 Import Rodent Inspection Dataset
 
+
 ```{r}
 rodent_raw <- read_csv(
   "data/Rodent_Inspection_20261207.csv",
@@ -537,14 +538,14 @@ rodent_raw <- read_csv(
 ) %>%
   clean_names()
 
-# Check dimensions
 dim(rodent_raw)
-
-# Inspect variables
 glimpse(rodent_raw)
 ```
 
-## 8.2, Explore Rodent Inspection Data
+
+
+
+## 8.2 Explore Rodent Inspection Data
 
 ```{r}
 # Check inspection years
@@ -569,7 +570,7 @@ rodent_raw %>%
   )
 ```
 
-## 8.3, Check Boroughs and Census Tract Identifiers
+## 8.3 Check Boroughs and Census Tract Identifiers
 
 ```{r}
 # Check how many records belong to each borough
@@ -598,7 +599,7 @@ rodent_manhattan %>%
   print(n = 20)
 ```
 
-## 8.4, Inspect Census Tract Identifier Format
+## 8.4 Inspect Census Tract Identifier Format
 
 ```{r}
 # Examine the structure and range of census tract identifiers
@@ -621,9 +622,9 @@ rodent_manhattan %>%
   print(n = 30)
 ```
 
-## 8.5, Standardize and Validate Census Tract GEOIDs
+## 8.5 Standardize and Validate Census Tract GEOIDs
 
-### 8.5.1, Prepare Manhattan Census Tract Boundaries
+### 8.5.1 Prepare Manhattan Census Tract Boundaries
 
 ```{r}
 # Keep only Manhattan census tract boundaries
@@ -655,7 +656,7 @@ tract_boundaries_clean %>%
   )
 ```
 
-### 8.5.2, Inspect Rodent Census Tract Identifiers
+### 8.5.2 Inspect Rodent Census Tract Identifiers
 
 ```{r}
 # Examine the most frequently reported census tract values
@@ -679,7 +680,7 @@ rodent_manhattan %>%
   )
 ```
 
-### 8.5.3, Standardize Rodent Census Tract Identifiers
+### 8.5.3 Standardize Rodent Census Tract Identifiers
 
 ```{r}
 # Convert rodent census tract identifiers into standardized GEOIDs
@@ -705,7 +706,7 @@ rodent_manhattan %>%
   print(n = 20)
 ```
 
-### 8.5.4, Match Rodent Records to Census Tract Boundaries
+### 8.5.4 Match Rodent Records to Census Tract Boundaries
 
 ```{r}
 # Identify rodent records whose GEOIDs match Manhattan boundaries
@@ -733,7 +734,7 @@ geoid_match_summary <- rodent_manhattan %>%
 geoid_match_summary
 ```
 
-### 8.5.5, Identify Unmatched Census Tracts
+### 8.5.5 Identify Unmatched Census Tracts
 
 ```{r}
 # Examine census tract identifiers that did not match
@@ -751,7 +752,7 @@ unmatched_tracts %>%
   )
 ```
 
-### 8.5.6, Create the Matched Rodent Dataset
+### 8.5.6 Create the Matched Rodent Dataset
 
 ```{r}
 # Retain only rodent records successfully matched to Manhattan boundaries
@@ -772,6 +773,100 @@ write_csv(
   "data/rodent_matched_vyp2105.csv"
 )
 ```
+
+
+### 8.6, Classify Rodent Activity
+
+```{r}
+# Load the matched rodent dataset
+rodent_matched = read_csv(
+  "data/rodent_matched_vyp2105.csv",
+  show_col_types = FALSE
+)
+
+# Classify inspection results according to rodent activity
+rodent_matched = rodent_matched %>%
+  mutate(
+    rat_activity = case_when(
+      result %in% c(
+        "Failed for Rat Activity",
+        "Failed for Rat Activity and Other Reason"
+      ) ~ TRUE,
+      result %in% c(
+        "Passed",
+        "Failed for Other Reason"
+      ) ~ FALSE,
+      TRUE ~ NA
+    )
+  )
+
+# Check the distribution of rodent activity results
+rodent_matched %>%
+  count(result, rat_activity, sort = TRUE)
+```
+
+```{r}
+
+# Calculate rodent activity counts for each census tract
+
+rodent_tract_summary <- rodent_matched %>%
+  group_by(GEOID) %>%
+  summarise(
+    total_inspections = n(),
+    valid_inspections = sum(!is.na(rat_activity)),
+    inspections_with_rat_activity =
+      sum(rat_activity == TRUE, na.rm = TRUE),
+    inspections_without_rat_activity =
+      sum(rat_activity == FALSE, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    rat_activity_rate = if_else(
+      valid_inspections > 0,
+      inspections_with_rat_activity /
+        valid_inspections * 100,
+      NA_real_
+    )
+  )
+
+# Inspect the tract-level summary
+
+glimpse(rodent_tract_summary)
+
+# Check the number of census tracts
+
+nrow(rodent_tract_summary)
+
+# Check for duplicate GEOIDs
+
+sum(duplicated(rodent_tract_summary$GEOID))
+
+# Save the summary
+
+write_csv(
+  rodent_tract_summary,
+  "data/rodent_tract_summary_vyp2105.csv"
+)
+
+```
+
+```{r}
+# Standardize census tract GEOIDs
+rodent_tract_summary = rodent_tract_summary %>%
+  mutate(
+    GEOID = as.character(GEOID)
+  )
+
+# Check for duplicate census tract GEOIDs
+sum(duplicated(rodent_tract_summary$GEOID))
+
+# Save the tract-level rodent activity summary
+write_csv(
+  rodent_tract_summary,
+  "data/rodent_tract_summary_vyp2105.csv"
+)
+```
+
 
 
 
