@@ -913,5 +913,37 @@ nrow(analysis_data)
 sum(is.na(analysis_data$rat_activity_rate))
 ```
 
+### 9.2 Check and Summarize the Combined Dataset
 
+```{r}
+# Check the number of census tracts and duplicate GEOIDs
+analysis_data %>%
+  summarise(
+    total_tracts = n(),
+    unique_tracts = n_distinct(GEOID),
+    duplicate_GEOIDs = sum(duplicated(GEOID))
+  )
+
+# Check missing values in the analysis variables
+analysis_data %>%
+  summarise(
+    missing_population_density = sum(is.na(population_density)),
+    missing_poverty_rate = sum(is.na(poverty_rate)),
+    missing_median_income = sum(is.na(median_income)),
+    missing_crowding_rate = sum(is.na(crowding_rate)),
+    missing_rodent_activity_rate = sum(is.na(rat_activity_rate))
+  )
+
+# Summarize the analysis variables
+analysis_data %>%
+  summarise(
+    mean_population_density = mean(population_density, na.rm = TRUE),
+    mean_poverty_rate = mean(poverty_rate, na.rm = TRUE),
+    mean_median_income = mean(median_income, na.rm = TRUE),
+    mean_crowding_rate = mean(crowding_rate, na.rm = TRUE),
+    mean_rodent_activity_rate = mean(rat_activity_rate, na.rm = TRUE)
+  )
+
+
+```
 
