@@ -271,3 +271,19 @@ heatmap =
 
 ggplotly(heatmap, tooltip = "text")
 ```
+
+## Annual Trends
+
+Between 2014 and 2024, a total of 33,748 rodent complaints were recorded in Manhattan through NYC 311. Annual complaint counts varied over the study period, suggesting changes in reported rodent activity over time. Complaints increased from 2,242 in 2014 to 2,944 in 2017, followed by a gradual decline through 2020, when 2,502 complaints were recorded. However, complaints increased substantially in 2021 to 3,952 and reached their highest annual total in 2022, with 4,199 complaints. Following this peak, annual complaints declined to 3,647 in 2023 and 3,124 in 2024. Despite this decline, complaint levels in 2024 remained higher than those observed during the earlier years of the study period.
+
+## Monthly and Seasonal Patterns
+
+Monthly complaint totals revealed variation throughout the year. August had the highest number of complaints, with 3,532, followed by July (3,408) and September (3,282). December had the lowest number of complaints, with 2,021. Overall, complaints tended to be more frequent during the warmer months and less frequent during the winter.
+
+Seasonal summaries further demonstrated this pattern. Summer accounted for the largest proportion of complaints, with 9,970 reports (29.5%), followed by fall with 8,877 (26.3%), spring with 8,421 (25.0%), and winter with 6,480 (19.2%). These findings indicate that rodent complaints were most frequently reported during summer and least frequently reported during winter.
+
+## Year-to-Year Monthly Patterns
+
+The year-by-month heatmap provides a more detailed comparison of monthly complaint patterns across the study period. It illustrates how complaint volume varied both within and between years, allowing periods of relatively high and low reporting to be identified. The heatmap also helps assess whether the seasonal pattern observed across the full study period was consistent from year to year or whether particular years showed different monthly patterns.
+
+Overall, the findings demonstrate temporal variation in Manhattan's 311 rodent complaints between 2014 and 2024. Complaint volume increased substantially around 2021–2022 before declining in subsequent years, while monthly and seasonal summaries showed that complaints were generally more frequent during the summer. These patterns provide insight into when residents were most likely to report rodent-related concerns, although 311 complaint records reflect reported activity rather than direct measurements of rodent abundance.
