@@ -9,12 +9,118 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
                       fig.width = 10, fig.height = 5.5, out.width = "100%")
 library(tidyverse)
 library(plotly)
+library(leaflet)
 theme_set(theme_minimal(base_size = 12))
 complaints_final = readRDS("data/complaints_clean.rds")
 inspections_final = readRDS("data/inspections_clean.rds")
 ```
 
 We examine how 311 rat sighting complaints correspond to inspection-confirmed rat activity in Manhattan between 2014 and 2024. Inspection positivity is the percentage of eligible initial inspections that failed for rat activity, including those that also failed for another reason. Eligible inspections include these failures and passed inspections; failures for other reasons alone are excluded.
+
+```{r geographic_data, include=FALSE}
+eligible_zip_codes = inspections_final |>
+  filter(!is.na(zip_code)) |>
+  count(zip_code, name = "inspections") |>
+  filter(inspections >= 100) |>
+  pull(zip_code)
+
+complaints_geo = complaints_final |>
+  filter(zip_code %in% eligible_zip_codes)
+inspections_geo = inspections_final |>
+  filter(zip_code %in% eligible_zip_codes)
+
+geographic_comparison = inspections_geo |>
+  group_by(zip_code) |>
+  summarize(total_inspections = n(),
+            positive_inspections = sum(rat_activity),
+            positivity_rate = mean(rat_activity) * 100,
+            .groups = "drop") |>
+  left_join(
+    complaints_geo |>
+      group_by(zip_code) |>
+      summarize(rat_sighting_complaints = sum(descriptor == "Rat Sighting"),
+                .groups = "drop"),
+    by = "zip_code"
+  ) |>
+  mutate(rat_sighting_complaints = replace_na(rat_sighting_complaints, 0L))
+
+median_complaints = median(geographic_comparison$rat_sighting_complaints)
+median_positivity = median(geographic_comparison$positivity_rate)
+
+geographic_discrepancy = geographic_comparison |>
+  mutate(discrepancy_category = case_when(
+    rat_sighting_complaints >= median_complaints & positivity_rate >= median_positivity ~
+      "High complaints, high positivity",
+    rat_sighting_complaints < median_complaints & positivity_rate < median_positivity ~
+      "Low complaints, low positivity",
+    rat_sighting_complaints < median_complaints & positivity_rate >= median_positivity ~
+      "Low complaints, high positivity",
+    TRUE ~ "High complaints, low positivity"
+  ))
+```
+
+
+## Interactive map of geographic discrepancies
+
+Each circle represents one eligible ZIP code, positioned at the mean coordinates of its eligible inspections with valid locations. Circle area is proportional to the number of rat sighting complaints, and color indicates the same median-based discrepancy category used in the scatterplot. Click a circle for details.
+
+```{r discrepancy_map_data, include=FALSE}
+zip_coordinates = inspections_geo |>
+  filter(is.finite(latitude), is.finite(longitude),
+         between(latitude, 40.49, 40.92),
+         between(longitude, -74.26, -73.69)) |>
+  group_by(zip_code) |>
+  summarize(map_lat = mean(latitude), map_lon = mean(longitude),
+            .groups = "drop")
+
+map_data = geographic_discrepancy |>
+  left_join(zip_coordinates, by = "zip_code") |>
+  filter(!is.na(map_lat), !is.na(map_lon)) |>
+  mutate(marker_radius = 24 * sqrt(rat_sighting_complaints /
+                                    max(1, rat_sighting_complaints)),
+         popup_text = paste0("<b>ZIP code: ", zip_code, "</b>",
+           "<br>Rat sighting complaints: ", scales::comma(rat_sighting_complaints),
+           "<br>Eligible inspections: ", scales::comma(total_inspections),
+           "<br>Positive inspections: ", scales::comma(positive_inspections),
+           "<br>Inspection positivity: ", round(positivity_rate, 2), "%",
+           "<br>Category: ", discrepancy_category))
+
+unmapped_zips = setdiff(geographic_discrepancy$zip_code, map_data$zip_code)
+map_colors = c(
+  "High complaints, high positivity" = "#008B8B",
+  "Low complaints, low positivity" = "#80CBC4",
+  "Low complaints, high positivity" = "#E76F51",
+  "High complaints, low positivity" = "#E9C46A"
+)
+map_palette = colorFactor(unname(map_colors), levels = names(map_colors))
+```
+
+```{r discrepancy_map}
+leaflet(map_data, width = "100%", height = 600) |>
+  addTiles() |>
+  setView(lng = -73.97, lat = 40.78, zoom = 11) |>
+  addCircleMarkers(lng = ~map_lon, lat = ~map_lat,
+                   radius = ~marker_radius,
+                   fillColor = ~map_palette(discrepancy_category),
+                   fillOpacity = 0.8, color = "#444444", weight = 1,
+                   popup = ~popup_text,
+                   label = ~paste("ZIP", zip_code, "–", discrepancy_category)) |>
+  addLegend(position = "bottomright", pal = map_palette,
+            values = names(map_colors), title = "Reporting category",
+            opacity = 1)
+```
+
+*Source: NYC Open Data, cleaned rodent datasets. Basemap: CARTO / OpenStreetMap. Larger circles indicate more rat sighting complaints.*
+
+```{r map_coverage_note, results='asis'}
+if (length(unmapped_zips) > 0) {
+  cat(paste0("**Map coverage note:** ZIP codes without valid inspection coordinates: ",
+             paste(unmapped_zips, collapse = ", "),
+             ". They remain in the statistical analyses.\n"))
+}
+```
+
+Circle locations represent average inspection locations, not official ZIP code centroids or boundaries. The map illustrates relative geographic agreement and disagreement, not confirmed underreporting or overreporting. Coordinate filtering affects only the map locations, not the statistical analyses.
 
 ## 1. Annual trends in public reporting and inspection positivity
 
@@ -68,47 +174,6 @@ Inspection positivity increased sharply in 2020 and peaked in 2021, whereas rat 
 
 ## 2. Geographic discrepancies in rat reporting
 
-```{r geographic_data, include=FALSE}
-eligible_zip_codes = inspections_final |>
-  filter(!is.na(zip_code)) |>
-  count(zip_code, name = "inspections") |>
-  filter(inspections >= 100) |>
-  pull(zip_code)
-
-complaints_geo = complaints_final |>
-  filter(zip_code %in% eligible_zip_codes)
-inspections_geo = inspections_final |>
-  filter(zip_code %in% eligible_zip_codes)
-
-geographic_comparison = inspections_geo |>
-  group_by(zip_code) |>
-  summarize(total_inspections = n(),
-            positive_inspections = sum(rat_activity),
-            positivity_rate = mean(rat_activity) * 100,
-            .groups = "drop") |>
-  left_join(
-    complaints_geo |>
-      group_by(zip_code) |>
-      summarize(rat_sighting_complaints = sum(descriptor == "Rat Sighting"),
-                .groups = "drop"),
-    by = "zip_code"
-  ) |>
-  mutate(rat_sighting_complaints = replace_na(rat_sighting_complaints, 0L))
-
-median_complaints = median(geographic_comparison$rat_sighting_complaints)
-median_positivity = median(geographic_comparison$positivity_rate)
-
-geographic_discrepancy = geographic_comparison |>
-  mutate(discrepancy_category = case_when(
-    rat_sighting_complaints >= median_complaints & positivity_rate >= median_positivity ~
-      "High complaints, high positivity",
-    rat_sighting_complaints < median_complaints & positivity_rate < median_positivity ~
-      "Low complaints, low positivity",
-    rat_sighting_complaints < median_complaints & positivity_rate >= median_positivity ~
-      "Low complaints, high positivity",
-    TRUE ~ "High complaints, low positivity"
-  ))
-```
 
 We retain ZIP codes with at least 100 eligible inspections over the study period. The median complaint count and median inspection positivity divide the 42 retained ZIP codes into four categories. Hover over a point to identify its ZIP code and inspection volume.
 
