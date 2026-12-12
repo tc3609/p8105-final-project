@@ -64,11 +64,9 @@ problem_detail_formerly_descriptor != "Condition Attracting Rodents") |>
 
 rodents_one
 ```
-In this data set there were several cases where dates were filed incorrectly displaying values in 2049 and 2036. I have removed those by filtering to equal and lower values of 2026. Additionally, there are counts previous to 2020, I similarly have removed these to ensure only the designated 2020-2026 dataset is accounted for. The data has been updated to include November of 2026. While I will use this year in the analysis to get a more comprehensive view of the trends, it must be accounted for that rat counts will be smaller for 2026 since there is still 1 month left in the year. 
 
 
 ## RMZ Zones
-As there is no immediately available district listing of these zones I had to create a datatable containing all zones.
 
 ```{r rmz}
 
@@ -94,7 +92,7 @@ rmz = tibble(rmz_dist_names, rmz_district, rmz_zip_codes) |>
 ```
 
 
-## Comparing rodent activity in and outside the RMZ areas post creation (July 2023)
+## Comparison of Rodent Activity Within and Outside RMZs
 
 ```{r  message = FALSE, warning = FALSE}
 #Rodent reports in RMZ
@@ -169,16 +167,7 @@ ggplot(aes(x = year, y =rat_per_district)) +
   theme(legend.position = "bottom")
 
 ```
-This plot shows that from 2023 onward there is a difference in scale in rat reports within and outside of the rat mitigation zone. It can be seen that while the number of reports of rats in the RMZ zones are clearly decreasing after 2024, this same metric seems to be only slightly decreasing in non RMZ areas. It can also be seen that in 2024 there was a spike in the rat population in RMZ zones. This could be due to several factors including calibrations in RMZ techniques, reintroduction of stores and restaurants and Covid-19 measures eased, an unseasonably cold year in 2023 killing off members in these districts, or concerned citizens increasing reporting in the communal spirit of rat management. It is similarly noted that this spike was not replicated in non-RMZ areas.
-
-Initially the zip code count was not accounted for, however as there are over `r dist_id_out` zip codes outside of the RMZ while only  `r dist_id_in` zip codes, this difference must be accounted for. In order to do this, I averaged the number of reports over the number of zones for these two categories with the following formula:
-
-*Average Rat Count = [ # of Rats Reports] / Number of Community Districts*
-
-
-Additionally to account for the rat reports preceding the introduction of the RMZ (July 2023), and not show a disproportionately small amount of reports for the year of 2023, the counts were initiated in January of 2023.
-
-From this it can be seen that while both are decreasing a regression line will be created to compare these rates and see which one is decreasing at a steeper rate. To have a better account for this, I will be taking a linear regression of the counts per month/year.
+From 2023 onward, there is a clear difference in the number of rodent reports per community district within and outside the Rat Mitigation Zones. While reports within RMZs decrease substantially after 2024, reports in non-RMZ areas decrease only slightly. Monthly linear regressions were performed to further compare these rates of decline.
 
 
 # Linear Regression RMZ in and out
@@ -241,20 +230,12 @@ fit_rmz_in_out =
   )
 ```
 
-```
-
-The coefficient table for the rat sightings vs months of districts within and outside these zones:
+The following table compares monthly rodent reporting trends within and outside RMZs.
 ```{r}
 fit_rmz_in_out|> 
   knitr::kable()
 ```
-
-
-
-From this regression analysis it is clear there is a steep difference in the decrease of rat populations over time. While the rat mitigation zone had a decrease of `r round(fit_rmz_in[2,2],3)`, areas outside the RMZ had only a `r round(fit_rmz_out[2,2],3)`. This analysis alongside the graphical rendering illustrates the steepness of this effect and how rat mitigation zones are much more effective at decreasing the rat population from unhealthy heights to more manageable populations than their control areas. While this effect can mostly be attributed to the RMZ efforts by the government, there are some important factors to keep in mind. This difference in rates might be de to the poverty in the area, geographic factors that might make non RMZ areas less amenable to rats (e.g., no access to the waterfront, sparse parks for buroughing), amount of restaurants, etc. 
-
-To fully evaluate whether RMZs are truly impacting the rat population, we will compare rat population counts previous to and post the introduction of these measures. To ensure that a fair measure of rodent activity is made (with many more years before the RMZ creation than after), the counts will be grouped by year and averaged over 12 months.
-
+The regression analysis illustrates a difference in the rate of decline in rodent reports over time. While districts within RMZs had an estimated monthly slope of `r round(fit_rmz_in[2,2],3)`, districts outside RMZs had an estimated slope of `r round(fit_rmz_out[2,2],3)`. This analysis, alongside the graphical comparison, suggests a steeper decline in reported rodent activity within the mitigation zones.
 ## Examine before-and-after rodent activity. 
 
 ```{r rmz before and after histogram}
@@ -396,24 +377,21 @@ aft_geog=
 ```
 
 
-
-To examine this change two plots were created, one looking at rat sightings of different neighborhoods leading up to the creation of these zones in both histogram and mapping , and one afterwards.
 Before zones were established:
 ```{r}
 prev_p
 ```
 
-It can be seen that there was a steep increase for most neighborhoods preceding 2020 reaching a relative peak in 2021, where it continued to hold similar ratios going into 2022. Ah exception to this leveling off trend was East Harlem which still continued to dramatically climb. Since the zones were established in mid 2023, a record of rat sightings were maintained up until the month preceding it, The rat count therefore does not encapsulate the year a a whole and is not entirely reflective of the trend. However, as only seven months of the twelve were accounted for and sightings seemed to be approaching the preceding years numbers (with East Harlem almost matching the previous years high). 
+Most neighborhoods experienced a steep increase in rodent reports from 2020, reaching a relative peak in 2021 and maintaining similar levels going into 2022. An exception to this leveling-off trend was East Harlem, where reported rodent activity continued to increase. By 2023, East Harlem was approaching its previous year's high.
 
-At this point the researchers move on to showing the effects after the introduction.
 
 After zones were established:
 ```{r}
 after_p
 ```
-From July 2023 onward the rat populations seem to fall under reasonable levels once again when correlating rat population with rat sightings. With East Harlem having the largest drop, it is apparent that the creation of these zones has completely reversed the trends in this neighborhood bringing it down to pre-pandemic levels. Again it must be stated that 2026 still has one more month left in the year so the encapsulation is not complete, possibly leading to lower valuation. Similarly, 2023 only counts July onward for this illustration and does not totally encapsulate the true number of rat sightings.
+Following RMZ implementation, reported rodent activity decreased across several neighborhoods. East Harlem experienced a particularly substantial decline, reversing its previously increasing trend. Central Harlem also experienced a considerable reduction, continuing its gradual decline from its peak in 2021.
 
-An additional display shows the rat sightings on a map two before and two years after the zone creation. This comparison tool allows the viewer to get a more birds eye view of the extent of these policy impacts. The left column shows counts previous and are highlighted in red, while blue represents after counts and are in blue.
+The maps below compare the geographic distribution of rodent reports in 2021 and 2025, approximately two years before and after RMZ implementation. Red represents reports before implementation, while blue represents reports afterward.
 ```{r}
 leafsync::sync(prev_geog, aft_geog)
 ```
@@ -478,13 +456,11 @@ fit_rmz_prev_aft =
     "Time Period" = "group"
   )
 ```
-The table below shows predictor coefficients for the period before and after the zoning:
+
+
+The following table compares monthly rodent reporting trends before and after RMZ implementation.
 ```{r}
 fit_rmz_prev_aft|> 
   knitr::kable()
 ```
-
-
-With the implementation of RMZs, it is evident through graphical and regression analysis that these policies have had an impact on the rat's populations in these areas. Previous to the initiation of this curtailing measure, the populations in these areas had be increasing on average by a rate of `r fit_rmz_prev[2,2]` rat sightings / year over all the districts observed. After the introduction however, there was a steady decrease of  `r fit_rmz_aft[2,2]` rat sightings / year. Visually the area with the most impact was Central Harlem where the year afterwards the drop is approaching a logarithmic deescalation. Previous to that, Central Harlem had reached a peak in 2021 and seemed to be slightly decreasing before hand. The most extreme stoppage in rat count seems to be in East Harlem where previous to the RMZ, the rat population was rapidly expanding to a high of 114 reports. After which, the rats had a steady decrease.
-
-
+The graphical and regression analyses illustrate a reversal in rodent reporting trends following RMZ implementation. Prior to the introduction of these measures, rodent reports per community district were increasing, with an estimated monthly slope of r round(fit_rmz_prev[2,2],3). Following implementation, the estimated slope was r round(fit_rmz_aft[2,2],3), indicating a steady decline in reported rodent activity.
