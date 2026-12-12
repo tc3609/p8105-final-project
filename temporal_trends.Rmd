@@ -1,5 +1,5 @@
 ---
-title: "Temporal Trends and Seasonal Analysis"
+title: "Temporal Patterns in Rodent Complaints in Manhattan, New York City (2014–2024)"
 author: "Tiffany Lam"
 output: html_document
 ---
@@ -272,18 +272,58 @@ heatmap =
 ggplotly(heatmap, tooltip = "text")
 ```
 
-## Annual Trends
+## 1. Initial Questions
 
-Between 2014 and 2024, a total of 33,748 rodent complaints were recorded in Manhattan through NYC 311. Annual complaint counts varied over the study period, suggesting changes in reported rodent activity over time. Complaints increased from 2,242 in 2014 to 2,944 in 2017, followed by a gradual decline through 2020, when 2,502 complaints were recorded. However, complaints increased substantially in 2021 to 3,952 and reached their highest annual total in 2022, with 4,199 complaints. Following this peak, annual complaints declined to 3,647 in 2023 and 3,124 in 2024. Despite this decline, complaint levels in 2024 remained higher than those observed during the earlier years of the study period.
+I was interested in understanding how the frequency of rodent complaints changed over time and whether there were noticeable differences across months and seasons.
 
-## Monthly and Seasonal Patterns
+I initially focused on the following questions:
 
-Monthly complaint totals revealed variation throughout the year. August had the highest number of complaints, with 3,532, followed by July (3,408) and September (3,282). December had the lowest number of complaints, with 2,021. Overall, complaints tended to be more frequent during the warmer months and less frequent during the winter.
+- How have the number of rodent complaints in Manhattan changed from 2014 through 2024?
+- Are rodent complaints more frequent during certain months of the year?
+- Which season has the highest number of reported rodent complaints?
 
-Seasonal summaries further demonstrated this pattern. Summer accounted for the largest proportion of complaints, with 9,970 reports (29.5%), followed by fall with 8,877 (26.3%), spring with 8,421 (25.0%), and winter with 6,480 (19.2%). These findings indicate that rodent complaints were most frequently reported during summer and least frequently reported during winter.
+As I explored the data, I became interested in whether monthly patterns were consistent across individual years or whether certain years experienced unusually high complaint volumes. This led me to expand my analysis to compare monthly and seasonal complaint patterns across years.
 
-## Year-to-Year Monthly Patterns
+## 2. Data Source and Preparation
 
-The year-by-month heatmap provides a more detailed comparison of monthly complaint patterns across the study period. It illustrates how complaint volume varied both within and between years, allowing periods of relatively high and low reporting to be identified. The heatmap also helps assess whether the seasonal pattern observed across the full study period was consistent from year to year or whether particular years showed different monthly patterns.
+The data for this project came from New York City's 311 Service Requests dataset, available through NYC Open Data. Because the original dataset contained millions of service requests across New York City's five boroughs and numerous complaint categories, I narrowed the scope before downloading the data. Specifically, I filtered the dataset to include only requests with a problem category of "Rodent" and a borough of "MANHATTAN." This allowed me to focus on the geographic area and type of complaint relevant to my research questions while reducing the amount of data that needed to be processed.
 
-Overall, the findings demonstrate temporal variation in Manhattan's 311 rodent complaints between 2014 and 2024. Complaint volume increased substantially around 2021–2022 before declining in subsequent years, while monthly and seasonal summaries showed that complaints were generally more frequent during the summer. These patterns provide insight into when residents were most likely to report rodent-related concerns, although 311 complaint records reflect reported activity rather than direct measurements of rodent abundance.
+The data were obtained from two CSV files covering different periods: 2010–2019 and 2020–present. I imported the files into R, selected the variables relevant to the analysis, and combined them into a single dataset. The selected variables included the unique request identifier, created date, closed date, problem category, problem detail, and borough.
+
+I then prepared the dataset for analysis by cleaning the column names and checking the date variables. The `created_date` variable was converted into a date-time format so that I could extract the year and month of each complaint. I also created additional variables for the numeric month, month name, and season. Seasons were categorized as winter (December–February), spring (March–May), summer (June–August), and fall (September–November).
+
+For the analysis, I restricted the study period to 2014–2024. The final dataset contained 33,748 rodent complaints.
+
+## 3. Exploratory Analysis
+
+I began by examining annual complaint totals to understand how reported rodent complaints changed over the study period. I summarized the number of complaints by year and created a line graph to visualize the overall trend. This approach allowed me to identify years with particularly high or low complaint volumes and determine whether complaints generally increased or decreased over time.
+
+Next, I examined monthly complaint totals across the entire study period. I grouped the data by month to identify whether certain months consistently had more complaints than others. I also created a monthly comparison by year to investigate whether the monthly patterns observed across the full study period were consistent from year to year.
+
+To further explore seasonal variation, I grouped complaints into winter, spring, summer, and fall. I compared the total number of complaints across these four seasons using a bar graph. I also examined seasonal complaint totals by year to determine whether seasonal differences were consistent throughout the study period.
+
+Finally, I created a year-by-month heatmap. This visualization allowed me to examine monthly complaint volumes across individual years simultaneously. Unlike the overall monthly summaries, the heatmap made it easier to identify whether unusually high or low complaint counts were concentrated in particular years or months.
+
+These visualizations expanded my original analysis from examining general annual and seasonal trends to investigating how those patterns varied across individual years.
+
+## 4. Additional Analysis
+
+The additional analyses focused on comparing complaint totals across different time periods. In particular, I examined the distribution of complaints by month and season and compared these patterns across individual years.
+
+To account for the fact that winter spans two calendar years, I assigned December complaints to the following year's winter. For example, winter 2015 included complaints from December 2014, January 2015, and February 2015. This allowed winter to be treated as a single season when comparing seasonal complaint totals by year.
+
+The analysis was primarily descriptive and exploratory. I used grouped summaries, complaint counts, and graphical comparisons rather than formal hypothesis testing or regression modeling. This approach was appropriate for identifying temporal patterns and generating questions for potential future analyses.
+
+## 5. Discussion
+
+A total of 33,748 rodent complaints were recorded in Manhattan between 2014 and 2024. Annual complaint counts varied throughout the study period. Complaints increased from 2,242 in 2014 to 2,944 in 2017, followed by a decline through 2020, when 2,502 complaints were recorded. Complaints then increased substantially in 2021, reaching 3,952, and peaked in 2022 at 4,199. Following this peak, complaints declined to 3,647 in 2023 and 3,124 in 2024.
+
+The monthly analysis showed that August had the highest number of complaints (3,532), followed by July (3,408) and September (3,282). December had the fewest complaints (2,021). These findings suggest that rodent-related complaints were more frequently reported during the warmer months.
+
+The seasonal analysis supported this pattern. Summer accounted for the largest proportion of complaints, with 9,970 reports (29.5%), followed by fall with 8,877 (26.3%), spring with 8,421 (25.0%), and winter with 6,480 (19.2%). The higher number of complaints during summer was consistent with the monthly findings, particularly the higher complaint volumes observed during July and August.
+
+The year-by-month heatmap provided additional insight into how these patterns varied across the study period. It allowed comparisons of individual months across years and helped identify periods with relatively high complaint volumes. The seasonal-by-year analysis also provided an opportunity to examine whether seasonal patterns were consistent or varied between years.
+
+Overall, the findings suggest that rodent complaints in Manhattan followed noticeable temporal patterns, with higher reporting during warmer months and substantial year-to-year variation. However, 311 complaints should not be interpreted as a direct measure of rodent population size. Complaint counts may also be influenced by residents' willingness to report issues, public awareness, access to 311 services, and changes in reporting behavior over time.
+
+Future analyses could investigate whether these temporal patterns differ across Manhattan neighborhoods, whether complaint locations are concentrated in particular areas, and whether changes in complaint volume are associated with other environmental or socioeconomic factors.
