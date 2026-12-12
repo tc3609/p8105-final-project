@@ -1786,6 +1786,115 @@ analysis_data %&gt;%
 ## # ℹ abbreviated name: ¹​mean_population_density
 ## # ℹ 1 more variable: mean_rodent_activity_rate &lt;dbl&gt;</code></pre>
 </div>
+</div>
+</div>
+<div id="create-a-descriptive-statistics-table-for-the-analysis-variables" class="section level1">
+<h1>Create a descriptive statistics table for the analysis
+variables</h1>
+<pre class="r"><code>analysis_data %&gt;%
+  select(
+    population_density,
+    poverty_rate,
+    median_income,
+    crowding_rate,
+    rat_activity_rate
+  ) %&gt;%
+  pivot_longer(
+    cols = everything(),
+    names_to = &quot;variable&quot;,
+    values_to = &quot;value&quot;
+  ) %&gt;%
+  group_by(variable) %&gt;%
+  summarise(
+    n = sum(!is.na(value)),
+    mean = mean(value, na.rm = TRUE),
+    standard_deviation = sd(value, na.rm = TRUE),
+    median = median(value, na.rm = TRUE),
+    minimum = min(value, na.rm = TRUE),
+    maximum = max(value, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  knitr::kable(
+    digits = 2,
+    caption = &quot;Descriptive Statistics of Socioeconomic Characteristics and Rodent Activity&quot;
+  )</code></pre>
+<table style="width:100%;">
+<caption>Descriptive Statistics of Socioeconomic Characteristics and
+Rodent Activity</caption>
+<colgroup>
+<col width="23%" />
+<col width="4%" />
+<col width="12%" />
+<col width="23%" />
+<col width="12%" />
+<col width="11%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">variable</th>
+<th align="right">n</th>
+<th align="right">mean</th>
+<th align="right">standard_deviation</th>
+<th align="right">median</th>
+<th align="right">minimum</th>
+<th align="right">maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">crowding_rate</td>
+<td align="right">301</td>
+<td align="right">5.18</td>
+<td align="right">4.30</td>
+<td align="right">4.39</td>
+<td align="right">0.00</td>
+<td align="right">31.94</td>
+</tr>
+<tr class="even">
+<td align="left">median_income</td>
+<td align="right">298</td>
+<td align="right">121679.26</td>
+<td align="right">63405.31</td>
+<td align="right">121760.50</td>
+<td align="right">11094.00</td>
+<td align="right">250000.00</td>
+</tr>
+<tr class="odd">
+<td align="left">population_density</td>
+<td align="right">310</td>
+<td align="right">34925.20</td>
+<td align="right">18328.14</td>
+<td align="right">35482.63</td>
+<td align="right">0.00</td>
+<td align="right">112956.40</td>
+</tr>
+<tr class="even">
+<td align="left">poverty_rate</td>
+<td align="right">302</td>
+<td align="right">16.37</td>
+<td align="right">12.49</td>
+<td align="right">12.80</td>
+<td align="right">0.93</td>
+<td align="right">69.76</td>
+</tr>
+<tr class="odd">
+<td align="left">rat_activity_rate</td>
+<td align="right">305</td>
+<td align="right">31.47</td>
+<td align="right">15.42</td>
+<td align="right">29.41</td>
+<td align="right">0.00</td>
+<td align="right">98.08</td>
+</tr>
+</tbody>
+</table>
+<p>The descriptive statistics show variation across Manhattan census
+tracts. The mean population density was approximately 34,925 people per
+square kilometer, and the mean poverty rate was 16.37%. The average
+median household income was $121,679, while the mean crowding rate was
+5.18%. The average rodent activity rate was 31.47%, ranging from 0% to
+98.08%.</p>
 <div id="explore-socioeconomic-factors-and-rodent-activity" class="section level3">
 <h3>9.3, Explore Socioeconomic Factors and Rodent Activity</h3>
 <pre class="r"><code># Examine the relationship between population density and rodent activity
@@ -1994,6 +2103,93 @@ cor.test(
 ## sample estimates:
 ##       cor 
 ## 0.1286653</code></pre>
+</div>
+</div>
+<div id="create-a-table-of-correlation-results" class="section level1">
+<h1>Create a table of correlation results</h1>
+<pre class="r"><code>correlation_results = bind_rows(
+  broom::tidy(cor.test(
+    analysis_data$population_density,
+    analysis_data$rat_activity_rate
+  )) %&gt;%
+    mutate(variable = &quot;Population Density&quot;),
+
+  broom::tidy(cor.test(
+    analysis_data$poverty_rate,
+    analysis_data$rat_activity_rate
+  )) %&gt;%
+    mutate(variable = &quot;Poverty Rate&quot;),
+
+  broom::tidy(cor.test(
+    analysis_data$median_income,
+    analysis_data$rat_activity_rate
+  )) %&gt;%
+    mutate(variable = &quot;Median Household Income&quot;),
+
+  broom::tidy(cor.test(
+    analysis_data$crowding_rate,
+    analysis_data$rat_activity_rate
+  )) %&gt;%
+    mutate(variable = &quot;Household Crowding&quot;)
+) %&gt;%
+  mutate(
+    n = c(
+      sum(complete.cases(analysis_data$population_density, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$poverty_rate, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$median_income, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$crowding_rate, analysis_data$rat_activity_rate))
+    )
+  ) %&gt;%
+  select(
+    variable,
+    n,
+    correlation = estimate,
+    p_value = p.value
+  )
+
+correlation_results %&gt;%
+  knitr::kable(
+    digits = 3,
+    caption = &quot;Correlation Between Socioeconomic Characteristics and Rodent Activity&quot;
+  )</code></pre>
+<table>
+<caption>Correlation Between Socioeconomic Characteristics and Rodent
+Activity</caption>
+<thead>
+<tr class="header">
+<th align="left">variable</th>
+<th align="right">n</th>
+<th align="right">correlation</th>
+<th align="right">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Population Density</td>
+<td align="right">305</td>
+<td align="right">0.113</td>
+<td align="right">0.048</td>
+</tr>
+<tr class="even">
+<td align="left">Poverty Rate</td>
+<td align="right">300</td>
+<td align="right">0.298</td>
+<td align="right">0.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Median Household Income</td>
+<td align="right">296</td>
+<td align="right">-0.368</td>
+<td align="right">0.000</td>
+</tr>
+<tr class="even">
+<td align="left">Household Crowding</td>
+<td align="right">299</td>
+<td align="right">0.129</td>
+<td align="right">0.026</td>
+</tr>
+</tbody>
+</table>
 <p>All four socioeconomic variables showed statistically significant
 correlations with rodent activity at the 0.05 significance level. Median
 household income had the strongest association, with a negative
@@ -2005,8 +2201,6 @@ Population density and household crowding showed much weaker positive
 associations. Overall, these findings suggest that socioeconomic
 characteristics are related to differences in rodent activity across
 Manhattan, although the correlations do not establish causation.</p>
-</div>
-</div>
 </div>
 
 

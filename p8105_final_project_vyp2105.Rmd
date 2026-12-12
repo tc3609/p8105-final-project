@@ -964,6 +964,43 @@ analysis_data %>%
 
 
 ```
+
+# Create a descriptive statistics table for the analysis variables
+
+```{r}
+analysis_data %>%
+  select(
+    population_density,
+    poverty_rate,
+    median_income,
+    crowding_rate,
+    rat_activity_rate
+  ) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "variable",
+    values_to = "value"
+  ) %>%
+  group_by(variable) %>%
+  summarise(
+    n = sum(!is.na(value)),
+    mean = mean(value, na.rm = TRUE),
+    standard_deviation = sd(value, na.rm = TRUE),
+    median = median(value, na.rm = TRUE),
+    minimum = min(value, na.rm = TRUE),
+    maximum = max(value, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    digits = 2,
+    caption = "Descriptive Statistics of Socioeconomic Characteristics and Rodent Activity"
+  )
+```
+
+The descriptive statistics show variation across Manhattan census tracts. The mean population density was approximately 34,925 people per square kilometer, and the mean poverty rate was 16.37%. The average median household income was $121,679, while the mean crowding rate was 5.18%. The average rodent activity rate was 31.47%, ranging from 0% to 98.08%.
+
+
+
 ### 9.3, Explore Socioeconomic Factors and Rodent Activity
 
 ```{r}
@@ -1107,5 +1144,59 @@ cor.test(
 )
 
 ```
+# Create a table of correlation results
+
+```{r}
+correlation_results = bind_rows(
+  broom::tidy(cor.test(
+    analysis_data$population_density,
+    analysis_data$rat_activity_rate
+  )) %>%
+    mutate(variable = "Population Density"),
+
+  broom::tidy(cor.test(
+    analysis_data$poverty_rate,
+    analysis_data$rat_activity_rate
+  )) %>%
+    mutate(variable = "Poverty Rate"),
+
+  broom::tidy(cor.test(
+    analysis_data$median_income,
+    analysis_data$rat_activity_rate
+  )) %>%
+    mutate(variable = "Median Household Income"),
+
+  broom::tidy(cor.test(
+    analysis_data$crowding_rate,
+    analysis_data$rat_activity_rate
+  )) %>%
+    mutate(variable = "Household Crowding")
+) %>%
+  mutate(
+    n = c(
+      sum(complete.cases(analysis_data$population_density, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$poverty_rate, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$median_income, analysis_data$rat_activity_rate)),
+      sum(complete.cases(analysis_data$crowding_rate, analysis_data$rat_activity_rate))
+    )
+  ) %>%
+  select(
+    variable,
+    n,
+    correlation = estimate,
+    p_value = p.value
+  )
+
+correlation_results %>%
+  knitr::kable(
+    digits = 3,
+    caption = "Correlation Between Socioeconomic Characteristics and Rodent Activity"
+  )
+```
+
 
 All four socioeconomic variables showed statistically significant correlations with rodent activity at the 0.05 significance level. Median household income had the strongest association, with a negative correlation (r = -0.368), suggesting that census tracts with higher median household incomes tended to have lower rodent activity rates. Poverty rate showed a positive association (r = 0.298), indicating that higher poverty rates tended to correspond with higher rodent activity. Population density and household crowding showed much weaker positive associations. Overall, these findings suggest that socioeconomic characteristics are related to differences in rodent activity across Manhattan, although the correlations do not establish causation.
+
+
+
+
