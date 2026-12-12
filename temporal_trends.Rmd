@@ -1,0 +1,60 @@
+---
+title: "Temporal Trends and Seasonal Analysis"
+author: "Tiffany Lam"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+rodent_2010_2019 =
+  read_csv(
+    "data/rodent_complaints_2010_to_2019.csv"
+  ) |> 
+  janitor::clean_names() |> 
+  select(
+    unique_key,
+    created_date,
+    closed_date,
+    problem = problem_formerly_complaint_type,
+    problem_detail = problem_detail_formerly_descriptor,
+    borough
+  ) |> 
+  mutate(
+    created_date = mdy_hms(created_date),
+    closed_date = mdy_hms(closed_date)
+  )
+```
+
+```{r}
+rodent_2020_present =
+  read_csv(
+    "data/rodent_complaints_2020_to_present.csv"
+  ) |> 
+  janitor::clean_names() |> 
+  select(
+    unique_key,
+    created_date,
+    closed_date,
+    problem = problem_formerly_complaint_type,
+    problem_detail = problem_detail_formerly_descriptor,
+    borough
+  ) |> 
+  mutate(
+    created_date = mdy_hms(created_date),
+    closed_date = mdy_hms(closed_date)
+  )
+```
+
+```{r}
+rodent_complaints = 
+  bind_rows(rodent_2010_2019, rodent_2020_present) |> 
+  filter(
+    year(created_date) >= 2014,
+    year(created_date) <= 2024,
+    problem_detail == c("Rat Sighting", "Mouse Sighting")
+  )
+```
+
