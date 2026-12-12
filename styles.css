@@ -1,5 +1,5 @@
 /* ------------------------------
-   NYC UNDERGROUND COLOR PALETTE
+   NYC Underground Color Palette
 ------------------------------ */
 
 :root {
@@ -13,7 +13,7 @@
 }
 
 /* ------------------------------
-   GENERAL PAGE STYLING
+   General Page Styling
 ------------------------------ */
 
 body {
@@ -45,7 +45,7 @@ a:hover {
 }
 
 /* ------------------------------
-   HEADINGS
+   Headings
 ------------------------------ */
 
 h1, h2, h3, h4 {
@@ -69,7 +69,7 @@ h3 {
 }
 
 /* ------------------------------
-   NAVIGATION BAR
+   Navigation Bar
 ------------------------------ */
 
 .navbar {
@@ -90,7 +90,7 @@ h3 {
 }
 
 /* ------------------------------
-   HERO SECTION
+   Hero Section
 ------------------------------ */
 
 .hero {
@@ -126,7 +126,7 @@ h3 {
 }
 
 /* ------------------------------
-   CONTENT SECTIONS
+   Content Sections
 ------------------------------ */
 
 .content-section {
@@ -138,7 +138,7 @@ h3 {
 }
 
 /* ------------------------------
-   RESEARCH QUESTION CARDS
+   Research Question Cards
 ------------------------------ */
 
 .question-card {
@@ -150,7 +150,7 @@ h3 {
 }
 
 /* ------------------------------
-   ANALYSIS CARDS
+   Analysis Cards
 ------------------------------ */
 
 .analysis-grid {
@@ -183,7 +183,7 @@ h3 {
 }
 
 /* ------------------------------
-   TABLES AND PLOTS
+   Tables and Plots
 ------------------------------ */
 
 table {
@@ -201,7 +201,7 @@ img {
 }
 
 /* ------------------------------
-   FOOTER
+   Footer
 ------------------------------ */
 
 .footer {
@@ -213,7 +213,7 @@ img {
 }
 
 /* ------------------------------
-   MOBILE LAYOUT
+   Mobile Layout
 ------------------------------ */
 
 @media (max-width: 700px) {
@@ -235,7 +235,7 @@ img {
 }
 
 /* ------------------------------
-   PROJECT TEAM SPACING
+   Project Team Spacing
 ------------------------------ */
 
 .content-section h2 {
@@ -244,4 +244,37 @@ img {
 
 .content-section {
   margin-top: 25px;
+}
+
+/* ------------------------------
+   Navigation Icons
+------------------------------ */
+
+/* Home */
+.navbar-nav > li > a[href="index.html"]::before {
+  content: "\f015";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+}
+
+/* Data Analysis */
+.navbar-nav > li > a.dropdown-toggle::before {
+  content: "\f201";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+}
+
+/* Project Report */
+.navbar-right a[href="project_report.html"]::before {
+  content: "\f15c";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  color: #D99A70;
+  margin-right: 8px;
+}
+
+/* Icon Styling */
+.navbar-nav > li > a::before {
+  color: #D99A70;
+  margin-right: 8px;
 }

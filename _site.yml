@@ -3,9 +3,9 @@ output_dir: "."
 navbar:
   title: "NYC Rodent Activity"
   left:
-    - text: "Home"
+    - text: '<i class="fa fa-home"></i> Home'
       href: index.html
-    - text: "Data Analysis"
+    - text: '<i class="fa fa-chart-bar"></i> Data Analysis'
       menu:
         - text: "Geographic Distribution"
           href: geographic_analysis.html
@@ -19,7 +19,7 @@ navbar:
           href: temporal_analysis.html
 
   right:
-    - text: "Project Report"
+    - text: '<i class="fa fa-file-alt"></i> Project Report'
       href: project_report.html
     - icon: fa-github
       href: https://github.com/tc3609/p8105-final-project
