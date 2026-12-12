@@ -1,0 +1,210 @@
+---
+title: "Public Reporting and Inspection-Confirmed Rat Activity"
+author: "Sameera Reem"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 10, fig.height = 5.5, out.width = "100%")
+library(tidyverse)
+library(plotly)
+theme_set(theme_minimal(base_size = 12))
+complaints_final = readRDS("sri2121_data/cleaned/complaints_clean.rds")
+inspections_final = readRDS("sri2121_data/cleaned/inspections_clean.rds")
+```
+
+We examine how 311 rat sighting complaints correspond to inspection-confirmed rat activity in Manhattan between 2014 and 2024. Inspection positivity is the percentage of eligible initial inspections that failed for rat activity, including those that also failed for another reason. Eligible inspections include these failures and passed inspections; failures for other reasons alone are excluded.
+
+## 1. Annual trends in public reporting and inspection positivity
+
+```{r annual_data, include=FALSE}
+annual_comparison = complaints_final |>
+  group_by(year) |>
+  summarize(rat_sighting_complaints = sum(descriptor == "Rat Sighting"),
+            .groups = "drop") |>
+  left_join(
+    inspections_final |>
+      group_by(year) |>
+      summarize(total_inspections = n(),
+                positivity_rate = mean(rat_activity) * 100,
+                .groups = "drop"),
+    by = "year"
+  ) |>
+  arrange(year)
+
+annual_indexed = annual_comparison |>
+  mutate(
+    `Rat Sighting Complaints` = rat_sighting_complaints /
+      rat_sighting_complaints[year == 2014] * 100,
+    `Inspection Positivity` = positivity_rate /
+      positivity_rate[year == 2014] * 100
+  ) |>
+  pivot_longer(c(`Rat Sighting Complaints`, `Inspection Positivity`),
+               names_to = "measure", values_to = "index")
+```
+
+Both measures are indexed to their respective 2014 values (2014 = 100), allowing their relative changes to be compared despite their different units.
+
+```{r annual_plot}
+annual_indexed_plot = annual_indexed |>
+  ggplot(aes(x = year, y = index, color = measure)) +
+  geom_hline(yintercept = 100, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = c("Rat Sighting Complaints" = "#00BFC4",
+                                "Inspection Positivity" = "#F8766D")) +
+  scale_x_continuous(breaks = 2014:2024) +
+  labs(title = "Public Reporting versus Confirmed Rat Activity",
+       subtitle = "Indexed annual trends in Manhattan, 2014–2024",
+       x = "Year", y = "Relative index (2014 = 100)", color = NULL,
+       caption = "Source: NYC Open Data") +
+  theme(legend.position = "bottom",
+        axis.text.x = element_text(angle = 45, hjust = 1))
+annual_indexed_plot
+```
+
+Inspection positivity increased sharply in 2020 and peaked in 2021, whereas rat sighting complaints peaked in 2022. Both measures subsequently declined but remained above their 2014 levels in 2024. Eligible inspection volume fell from 53,817 in 2019 to 12,466 in 2020, so changes in inspection coverage and targeting may partly explain the divergence.
+
+## 2. Geographic discrepancies in rat reporting
+
+```{r geographic_data, include=FALSE}
+eligible_zip_codes = inspections_final |>
+  filter(!is.na(zip_code)) |>
+  count(zip_code, name = "inspections") |>
+  filter(inspections >= 100) |>
+  pull(zip_code)
+
+complaints_geo = complaints_final |>
+  filter(zip_code %in% eligible_zip_codes)
+inspections_geo = inspections_final |>
+  filter(zip_code %in% eligible_zip_codes)
+
+geographic_comparison = inspections_geo |>
+  group_by(zip_code) |>
+  summarize(total_inspections = n(),
+            positive_inspections = sum(rat_activity),
+            positivity_rate = mean(rat_activity) * 100,
+            .groups = "drop") |>
+  left_join(
+    complaints_geo |>
+      group_by(zip_code) |>
+      summarize(rat_sighting_complaints = sum(descriptor == "Rat Sighting"),
+                .groups = "drop"),
+    by = "zip_code"
+  ) |>
+  mutate(rat_sighting_complaints = replace_na(rat_sighting_complaints, 0L))
+
+median_complaints = median(geographic_comparison$rat_sighting_complaints)
+median_positivity = median(geographic_comparison$positivity_rate)
+
+geographic_discrepancy = geographic_comparison |>
+  mutate(discrepancy_category = case_when(
+    rat_sighting_complaints >= median_complaints & positivity_rate >= median_positivity ~
+      "High complaints, high positivity",
+    rat_sighting_complaints < median_complaints & positivity_rate < median_positivity ~
+      "Low complaints, low positivity",
+    rat_sighting_complaints < median_complaints & positivity_rate >= median_positivity ~
+      "Low complaints, high positivity",
+    TRUE ~ "High complaints, low positivity"
+  ))
+```
+
+We retain ZIP codes with at least 100 eligible inspections over the study period. The median complaint count and median inspection positivity divide the 42 retained ZIP codes into four categories. Hover over a point to identify its ZIP code and inspection volume.
+
+```{r discrepancy_plot}
+discrepancy_plot = geographic_discrepancy |>
+  ggplot(aes(x = rat_sighting_complaints, y = positivity_rate,
+             color = discrepancy_category)) +
+  geom_vline(xintercept = median_complaints, linetype = "dashed", color = "grey50") +
+  geom_hline(yintercept = median_positivity, linetype = "dashed", color = "grey50") +
+  geom_point(aes(text = paste0("ZIP code: ", zip_code,
+                              "<br>Rat sightings: ", rat_sighting_complaints,
+                              "<br>Inspection positivity: ", round(positivity_rate, 2), "%",
+                              "<br>Eligible inspections: ", total_inspections,
+                              "<br>Category: ", discrepancy_category)),
+             size = 3.5, alpha = 0.8) +
+  scale_color_manual(values = c(
+    "High complaints, high positivity" = "#008B8B",
+    "Low complaints, low positivity" = "#80CBC4",
+    "Low complaints, high positivity" = "#E76F51",
+    "High complaints, low positivity" = "#E9C46A")) +
+  scale_x_continuous(labels = scales::label_comma()) +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(title = "Geographic Discrepancies in Rat Reporting",
+       subtitle = "Median-based comparison across 42 ZIP codes",
+       x = "Rat sighting complaints", y = "Inspection positivity", color = NULL) +
+  theme(legend.position = "bottom")
+
+ggplotly(discrepancy_plot, tooltip = "text", height = 560) |>
+  layout(legend = list(orientation = "h", x = 0, y = -0.25,
+                       xanchor = "left", yanchor = "top", font = list(size = 10)),
+         margin = list(b = 175, t = 90, l = 75, r = 25))
+```
+
+*Source: NYC Open Data.*
+
+Thirty ZIP codes (71.4%) had matching high or low classifications, while 12 (28.6%) had mismatched classifications. These discrepancies indicate that complaint frequency does not always correspond to inspection positivity. They do not establish underreporting or overreporting because complaint counts are not population-adjusted and inspections are not a random sample of properties.
+
+## 3. Changes in geographic correspondence over time
+
+```{r zip_year_data, include=FALSE}
+zip_year_comparison = expand_grid(zip_code = eligible_zip_codes, year = 2014:2024) |>
+  left_join(
+    complaints_geo |>
+      group_by(zip_code, year) |>
+      summarize(rat_sighting_complaints = sum(descriptor == "Rat Sighting"),
+                .groups = "drop"),
+    by = c("zip_code", "year")
+  ) |>
+  left_join(
+    inspections_geo |>
+      group_by(zip_code, year) |>
+      summarize(total_inspections = n(), positive_inspections = sum(rat_activity),
+                .groups = "drop"),
+    by = c("zip_code", "year")
+  ) |>
+  mutate(across(c(rat_sighting_complaints, total_inspections, positive_inspections),
+                ~ replace_na(.x, 0L)),
+         positivity_rate = if_else(total_inspections > 0,
+                                   positive_inspections / total_inspections * 100,
+                                   NA_real_))
+
+zip_year_filtered = zip_year_comparison |>
+  filter(total_inspections >= 50)
+
+year_specific_correlation = zip_year_filtered |>
+  group_by(year) |>
+  summarize(n_zip_codes = n(),
+            pearson_r = cor(rat_sighting_complaints, positivity_rate, method = "pearson"),
+            spearman_r = cor(rat_sighting_complaints, positivity_rate, method = "spearman"),
+            .groups = "drop")
+```
+
+Pearson and Spearman correlations are calculated across ZIP codes separately for each year. To reduce instability from small inspection denominators, only ZIP-year combinations with at least 50 eligible inspections are included (397 combinations across 41 ZIP codes).
+
+```{r correlation_plot}
+year_specific_correlation_plot = year_specific_correlation |>
+  pivot_longer(c(pearson_r, spearman_r), names_to = "correlation_type",
+               values_to = "correlation") |>
+  mutate(correlation_type = recode(correlation_type,
+                                  pearson_r = "Pearson", spearman_r = "Spearman")) |>
+  ggplot(aes(x = year, y = correlation, color = correlation_type)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = c("Pearson" = "#00BFC4", "Spearman" = "#F8766D")) +
+  scale_x_continuous(breaks = 2014:2024) +
+  scale_y_continuous(limits = c(-1, 1), breaks = seq(-1, 1, 0.25)) +
+  labs(title = "Changes in Geographic Correspondence Over Time",
+       subtitle = "ZIP-year combinations with at least 50 eligible inspections",
+       x = "Year", y = "Correlation coefficient", color = "Correlation method",
+       caption = "Source: NYC Open Data") +
+  theme(legend.position = "bottom",
+        axis.text.x = element_text(angle = 45, hjust = 1))
+year_specific_correlation_plot
+```
+
+Geographic correspondence was strongest during 2016–2018, with Spearman correlation peaking at 0.631 in 2017. The association generally weakened in subsequent years, with both correlations negative in 2023 and Pearson correlation near zero in 2024. Sensitivity analyses using minimum thresholds of 25 and 100 inspections, and a balanced panel of 30 ZIP codes, supported the broad temporal pattern, although individual coefficients varied.
+
+Overall, 311 complaints provide useful but incomplete information about inspection-confirmed rat activity. Differences in reporting behavior, population size, inspection coverage and targeting may contribute to the observed discrepancies. These analyses describe aggregate associations rather than matching individual complaints to inspections or estimating actual rat abundance.
