@@ -74,25 +74,25 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 
 <div class="analysis-card">
   <h3>Socioeconomic and Population Density</h3>
-  <p>Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.</p>
+  <p>Explore the relationships between population density, poverty, median household income, household crowding, and reported rodent activity across Manhattan census tracts.</p>
   <a href="socioeconomic_analysis.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
   <h3>Complaints and Inspections</h3>
-  <p>Examine patterns in publicly reported rodent complaints and official inspection records.</p>
-  <a href="complaints_analysis.sri2121.html">Explore analysis →</a>
+  <p>Examine patterns in publicly reported rodent complaints and official inspection records to better understand how reported rat sightings correspond with inspection-confirmed rat activity across Manhattan.</p>
+  <a href="complaints_analysis_sri2121.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
   <h3>Rat Mitigation Zones</h3>
-  <p>Evaluate rodent activity in relation to designated Rat Mitigation Zones.</p>
+  <p>Examine reported rodent activity within and outside designated Rat Mitigation Zones (RMZs) and assess changes in complaint patterns following their implementation.</p>
   <a href="rmz_analysis.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
   <h3>Temporal Patterns</h3>
-  <p>Investigate changes in rodent activity over time, including seasonal patterns.</p>
+  <p>Investigate changes in reported rodent activity over time, examining annual trends, monthly fluctuations, and recurring seasonal patterns in complaint volume.</p>
   <a href="temporal_analysis.html">Explore analysis →</a>
 </div>
 
