@@ -91,8 +91,9 @@ rmz = tibble(rmz_dist_names, rmz_district, rmz_zip_codes) |>
 
 ```
 
+## Data Analysis
 
-## Rodent Activity Within and Outside RMZs
+### Rodent Activity Within and Outside RMZs
 
 ```{r  rmz_zone_comparison, message = FALSE, warning = FALSE}
 #Rodent reports in RMZ
@@ -172,7 +173,7 @@ ggplot(aes(x = year, y =rat_per_district)) +
 From 2023 onward, there is a clear difference in the number of rodent reports per community district within and outside the Rat Mitigation Zones. While reports within RMZs decrease substantially after 2024, reports in non-RMZ areas decrease only slightly. Monthly linear regressions were performed to further compare these rates of decline. As 2026 contains only eleven months of observations, annual counts for this year should be interpreted with caution. Monthly linear regressions were performed to further compare these rates of decline.
 
 
-## Comparison of Monthly Reporting Trends
+### Comparison of Monthly Reporting Trends
 
 ```{r rmz in/out comparison }
 #Rat observations within the rat mitigation zone
@@ -242,7 +243,7 @@ fit_rmz_in_out|>
 ```
 The regression analysis illustrates a difference in the rate of decline in rodent reports over time. Within RMZs, monthly rodent reports per community district decreased by an estimated `r abs(round(fit_rmz_in[2,2],3))` reports for each additional month, compared with `r abs(round(fit_rmz_out[2,2],3))` reports outside RMZs. Both trends were statistically significant (p < 0.05), with the estimated rate of decline within RMZs approximately `r round(fit_rmz_in[2,2]/ fit_rmz_out[2,2],3)` times that observed outside the mitigation zones.
 
-## Rodent Activity Before and After RMZ Implementation
+### Rodent Activity Before and After RMZ Implementation
 
 ```{r rmz before and after histogram}
 #Before Plot
@@ -397,14 +398,14 @@ after_p
 ```
 Following RMZ implementation, reported rodent activity decreased across several neighborhoods. East Harlem experienced a particularly substantial decline, reversing its previously increasing trend. Central Harlem also experienced a considerable reduction, continuing its gradual decline from its peak in 2021.
 
-## Geographic Distribution of Rodent Reports
+### Geographic Distribution of Rodent Reports
 The maps below compare the geographic distribution of rodent reports in 2021 and 2025, approximately two years before and after RMZ implementation. Red represents reports before implementation, while blue represents reports afterward.
 ```{r}
 leafsync::sync(prev_geog, aft_geog)
 ```
 
 
-##  Changes in Reporting Trends Following Implementation
+### Changes in Reporting Trends Following Implementation
 
 ```{r rmz before and after linear regression}
 #linear regression_ before July 2023

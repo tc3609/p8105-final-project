@@ -19,6 +19,8 @@ navbar:
           href: temporal_analysis.html
 
   right:
+    - text: "Project Report"
+      href: Final_Report.docx
     - icon: fa-github
       href: https://github.com/tc3609/p8105-final-project
 
