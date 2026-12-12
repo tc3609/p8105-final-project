@@ -18,7 +18,6 @@ navbar:
         - text: "Rat Mitigation Zones"
           href: rmz_analysis.html
   right:
-    - text: "Project Report"
     - icon: fa-github
       href: https://github.com/tc3609/p8105-final-project
 
