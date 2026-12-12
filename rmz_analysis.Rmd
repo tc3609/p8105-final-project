@@ -13,6 +13,8 @@ library(leaflet)
 
 This analysis examines changes in reported rodent activity following the implementation of Rat Mitigation Zones (RMZs) in Manhattan in July 2023. Using 55,922 rodent complaints submitted through NYC's 311 reporting system, we compare trends within and outside mitigation zones, examine neighborhood-level changes, and evaluate reporting trends before and after implementation.
 
+
+
 ```{r load in data, message = FALSE, warning = FALSE, echo = FALSE}
 # Original data initial processing
 rodents_o = 
@@ -164,7 +166,7 @@ ggplot(aes(x = year, y =rat_per_district)) +
 
 ```
 
-From 2023 onward, there is a clear difference in the number of rodent reports per community district within and outside the Rat Mitigation Zones. While reports within RMZs decrease substantially after 2024, reports in non-RMZ areas decrease only slightly. Monthly linear regressions were performed to further compare these rates of decline.
+From 2023 onward, there is a clear difference in the number of rodent reports per community district within and outside the Rat Mitigation Zones. While reports within RMZs decrease substantially after 2024, reports in non-RMZ areas decrease only slightly. Monthly linear regressions were performed to further compare these rates of decline. As 2026 contains only eleven months of observations, annual counts for this year should be interpreted with caution. Monthly linear regressions were performed to further compare these rates of decline.
 
 
 ## Comparison of Monthly Reporting Trends
