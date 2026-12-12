@@ -71,6 +71,7 @@ write_csv(
 )
 ```
 
+The population dataset includes 310 Manhattan census tracts, with no missing population estimates. Six census tracts have a reported population of zero. These may represent areas with little or no residential population.
 
 # 2. Poverty Data Import and Cleaning
 
@@ -157,6 +158,8 @@ write_csv(
 )
 ```
 
+The poverty dataset includes 310 Manhattan census tracts, with eight missing poverty rates. The median poverty rate is 12.8%, while the minimum is approximately 0.93%. This indicates considerable variation in poverty levels across Manhattan neighborhoods. The missing values occur where a valid poverty rate could not be calculated, including tracts with zero population estimates.
+
 # 3. Median Household Income Data Import and Cleaning
 
 ## 3.1 Import Median Household Income Data
@@ -227,6 +230,8 @@ write_csv(
   "data/income_clean_vyp2105.csv"
 )
 ```
+
+Median household income varies considerably across Manhattan census tracts. Twelve tracts have missing income estimates, and ten estimates are reported as $250,000 or more. These top-coded values are treated as $250,000 in the analysis, although the actual median income in those tracts may be higher. 
 
 ## 4. Household Crowding Data Import and Cleaning
 
@@ -339,6 +344,8 @@ write_csv(
 )
 ```
 
+Household crowding was measured as the percentage of occupied households with more than one person per room. The dataset includes 310 census tracts, with nine missing crowding rates. The results show that crowding varies across Manhattan, suggesting differences in residential living conditions.
+
 # 5. Census Tract Land Area
 
 ## 5.1 Inspect Gazetteer File
@@ -417,6 +424,7 @@ write_csv(
 )
 ```
 
+Population density was calculated by dividing the total population of each census tract by its land area in square kilometers. Across the 310 census tracts, the median population density was approximately 35,483 people per square kilometer, while the mean was approximately 34,925. Density ranged from zero to approximately 112,956 people per square kilometer, demonstrating substantial differences in population concentration across Manhattan.
 
 # 6. Combine Socioeconomic Variables
 
@@ -483,6 +491,10 @@ socioeconomic_clean %>%
   )
 ```
 
+The four socioeconomic datasets were combined using census tract GEOIDs. The resulting dataset contains 310 Manhattan census tracts with no duplicate GEOIDs. The average population density was approximately 34,925 people per square kilometer, the average poverty rate was 16.4%, the average median household income was $121,679, and the average household crowding rate was 5.18%.
+
+Some socioeconomic variables contain missing values because of unavailable or non-calculable estimates. These missing values were retained rather than replaced with assumed values.
+
 # 7. Census Tract Geographic Data
 
 ## 7.1 Import and Prepare Census Tract Boundaries
@@ -525,6 +537,8 @@ tract_boundaries_clean %>%
     unique_cdta = n_distinct(cdta2020)
   )
 ```
+
+The geographic dataset contains 310 Manhattan census tracts. Each tract has a unique GEOID, and the dataset includes neighborhood tabulation area (NTA) and community district tabulation area (CDTA) identifiers. These geographic identifiers provide the spatial framework for connecting socioeconomic characteristics with rodent inspection activity.
 
 # 8. Rodent Inspection Data
 
@@ -867,6 +881,10 @@ write_csv(
 )
 ```
 
+The rodent inspection dataset contains 285,321 inspection records from 2020 through 2024. The records include different inspection types and outcomes. Rat activity was classified as present when an inspection resulted in either "Failed for Rat Activity" or "Failed for Rat Activity and Other Reason." Inspections classified as "Passed" or "Failed for Other Reason" were classified as having no rat activity. Other outcomes were excluded from the calculation of the rat activity rate because they did not establish whether rat activity was present.
+
+There were 5,679 records with missing census tract identifiers. After standardizing the available tract identifiers, 277,803 records were matched to census tract GEOIDs, while 1,839 records remained unmatched. These unmatched records represent a limitation in the geographic linkage and should be considered when interpreting the results.
+
 # 9. Integration and Exploratory Analysis
 
 ## 9.1 Combining Rodent Activity and Socioeconomic Data
@@ -946,4 +964,148 @@ analysis_data %>%
 
 
 ```
+### 9.3, Explore Socioeconomic Factors and Rodent Activity
 
+```{r}
+# Examine the relationship between population density and rodent activity
+analysis_data %>%
+  ggplot(aes(x = population_density, y = rat_activity_rate)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Population Density and Rodent Activity in Manhattan",
+    x = "Population Density (people per km²)",
+    y = "Rodent Activity Rate (%)"
+  ) +
+  theme_minimal()
+
+```
+The scatterplot shows a slight positive association between population density and rodent activity. Census tracts with higher population density tend to have somewhat higher rodent activity rates. However, the points are widely scattered, suggesting that the relationship is weak and that population density alone does not explain differences in rodent activity across census tracts.
+
+```{r}
+# Examine the relationship between poverty rate and rodent activity
+analysis_data %>%
+  ggplot(aes(x = poverty_rate, y = rat_activity_rate)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Poverty Rate and Rodent Activity in Manhattan",
+    x = "Population Below Poverty Level (%)",
+    y = "Rodent Activity Rate (%)"
+  ) +
+  theme_minimal()
+```
+
+The scatterplot shows a positive association between poverty rate and rodent activity across Manhattan census tracts. Census tracts with higher poverty rates generally tend to have higher rodent activity rates. However, the points are widely dispersed, indicating substantial variation across census tracts. Some tracts with relatively high poverty rates have low rodent activity, while others have considerably higher activity.
+
+```{r}
+# Examine the relationship between median household income and rodent activity
+analysis_data %>%
+  ggplot(aes(x = median_income, y = rat_activity_rate)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Median Household Income and Rodent Activity in Manhattan",
+    x = "Median Household Income ($)",
+    y = "Rodent Activity Rate (%)"
+  ) +
+  theme_minimal()
+```
+
+The scatterplot shows a negative association between median household income and rodent activity. Census tracts with higher median household incomes generally tend to have lower rodent activity rates. However, there is considerable variation among census tracts, particularly those with lower household incomes.
+
+```{r}
+# Examine the relationship between household crowding and rodent activity
+analysis_data %>%
+  ggplot(aes(x = crowding_rate, y = rat_activity_rate)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Household Crowding and Rodent Activity in Manhattan",
+    x = "Households with More Than One Person per Room (%)",
+    y = "Rodent Activity Rate (%)"
+  ) +
+  theme_minimal()
+```
+
+The scatterplot shows a slight positive association between household crowding and rodent activity. Census tracts with higher percentages of overcrowded households tend to have somewhat higher rodent activity rates. However, the widely dispersed points suggest that the relationship is relatively weak.
+
+```{r}
+### Calculate correlations between socioeconomic characteristics and rodent activity
+
+
+# Population density and rodent activity
+
+cor.test(
+  analysis_data$population_density[
+    complete.cases(
+      analysis_data$population_density,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  analysis_data$rat_activity_rate[
+    complete.cases(
+      analysis_data$population_density,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  method = "pearson"
+)
+
+# Poverty rate and rodent activity
+
+cor.test(
+  analysis_data$poverty_rate[
+    complete.cases(
+      analysis_data$poverty_rate,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  analysis_data$rat_activity_rate[
+    complete.cases(
+      analysis_data$poverty_rate,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  method = "pearson"
+)
+
+# Median income and rodent activity
+
+cor.test(
+  analysis_data$median_income[
+    complete.cases(
+      analysis_data$median_income,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  analysis_data$rat_activity_rate[
+    complete.cases(
+      analysis_data$median_income,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  method = "pearson"
+)
+
+# Household crowding and rodent activity
+
+cor.test(
+  analysis_data$crowding_rate[
+    complete.cases(
+      analysis_data$crowding_rate,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  analysis_data$rat_activity_rate[
+    complete.cases(
+      analysis_data$crowding_rate,
+      analysis_data$rat_activity_rate
+    )
+  ],
+  method = "pearson"
+)
+
+```
+
+All four socioeconomic variables showed statistically significant correlations with rodent activity at the 0.05 significance level. Median household income had the strongest association, with a negative correlation (r = -0.368), suggesting that census tracts with higher median household incomes tended to have lower rodent activity rates. Poverty rate showed a positive association (r = 0.298), indicating that higher poverty rates tended to correspond with higher rodent activity. Population density and household crowding showed much weaker positive associations. Overall, these findings suggest that socioeconomic characteristics are related to differences in rodent activity across Manhattan, although the correlations do not establish causation.
