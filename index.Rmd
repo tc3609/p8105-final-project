@@ -28,9 +28,13 @@ In this project, we combine NYC 311 rodent complaints, official rodent inspectio
 
 # Explore Our Analyses
 
-### [Geographic Distribution and Socioeconomic Factors](geographic_analysis.html)
+### [Geographic Distribution and Neighborhood-Level Patterns](geographic_analysis.html)
 
-Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and socioeconomic associations.
+Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.
+
+### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
+
+Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
 
 ### [Complaints and Inspections](complaints_inspections_sri2121.html)
 
