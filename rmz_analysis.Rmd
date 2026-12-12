@@ -325,12 +325,11 @@ aft_p=
          title = "Rodent Sightings per Neighborhood After RMZ")
   
 prev_p
-aft_p
 ```
 
 
-
-
+After zones were established:
+`r aft_p`
 ##  LR comparison RMZ Before / After
 
 ```{r rmz before and after linear regression}
