@@ -1,12 +1,12 @@
 ---
 title: "Geographic Distribution and Rodent Hotspots"
 author: "Joanna Chuang"
-date: "2026-12-03"
 output:
   html_document:
     toc: true
     toc_float: true
-    toc_depth: 2
+    toc_depth: 1
+    code_folding: none
 ---
 
 # Introduction
@@ -14,8 +14,9 @@ This section examines the geographic distribution of rodent activity across Manh
 
 # Data Preparation
 
-## Data Import
-```{r setup, message=FALSE, warning=FALSE}
+We analyzed 8,631 rodent complaints and 47,603 initial rodent inspections in Manhattan in 2025. Among the initial inspections, 7,726 (16.23%) detected rat activity. Records with missing or invalid geographic coordinates were excluded from spatial analysis, and over 99.9% of the remaining records were successfully assigned to a Neighborhood Tabulation Area (NTA). Of the 38 Manhattan NTAs, 32 standard neighborhoods were included in neighborhood comparisons, with 29 meeting the minimum threshold of 100 initial inspections for inspection-based analyses. Demographic and socioeconomic characteristics were obtained from the 2020–2024 American Community Survey (ACS).
+
+```{r setup, message=FALSE, warning=FALSE, include=FALSE}
 library(tidyverse)
 library(lubridate)
 library(janitor)
@@ -30,7 +31,8 @@ knitr::opts_chunk$set(
   fig.width = 8,
   fig.height = 7,
   warning = FALSE,
-  message = FALSE
+  message = FALSE,
+  echo = FALSE
 )
 ```
 
@@ -48,9 +50,7 @@ nta_df =
   clean_names()
 ```
 
-## Rodent Inspection Data
-
-```{r inspection_explore}
+```{r inspection_explore, include=FALSE}
 inspection_df |>
   count(inspection_type, sort = TRUE)
 
@@ -58,7 +58,7 @@ inspection_df |>
   count(result, sort = TRUE)
 ```
 
-```{r inspection_clean}
+```{r inspection_clean, include=FALSE}
 inspection_clean =
   inspection_df |>
   mutate(
@@ -98,7 +98,7 @@ inspection_clean =
 inspection_clean
 ```
 
-```{r inspection_summary}
+```{r inspection_summary, include=FALSE}
 inspection_clean |>
   count(rat_activity) |>
   mutate(
@@ -119,11 +119,9 @@ inspection_clean |>
   )
 ```
 
-A total of 47,603 initial rodent inspections were conducted in Manhattan in 2025, of which 7,726 (16.23%) detected rat activity. We focused on initial inspections to reduce the influence of repeated follow-up inspections and treatments at properties with known rodent problems. The inspection failure rate due to rat activity will be used to compare rodent activity across Manhattan neighborhoods.
-
 ## Rodent Complaint Data
 
-```{r complaints_clean}
+```{r complaints_clean, include=FALSE}
 complaints_clean =
   complaints_df |>
   rename(
@@ -176,7 +174,7 @@ complaints_summary |>
   )
 ```
 
-```{r complaints_distribution, fig.width=8, fig.height=4}
+```{r complaints_distribution, fig.width=8, fig.height=4, include=FALSE}
 complaints_summary |>
   ggplot(
     aes(
@@ -209,9 +207,7 @@ complaints_summary |>
 
 In 2025, Manhattan recorded 8,631 rodent-related complaints through the NYC 311 system. Rat sightings accounted for the majority of complaints (61.07%), followed by signs of rodents (21.96%) and conditions attracting rodents (13.76%). Mouse sightings accounted for only 3.21% of complaints. Since rat sightings make up the largest category, we will examine their geographic distribution separately when comparing reported complaints with official inspection results.
 
-## Geographic Data Cleaning
-
-```{r check_coordinates}
+```{r check_coordinates, include=FALSE}
 complaints_clean |>
   summarize(
     total_complaints = n(),
@@ -235,13 +231,11 @@ inspection_clean |>
   )
 ```
 
-Among the 47,603 initial rodent inspections, 857 (1.80%) were missing geographic coordinates. Only 23 (0.27%) of the 8,631 rodent complaints had missing coordinates. Observations without latitude or longitude were excluded from the spatial analysis but retained for overall descriptive summaries.
-
-```{r nta_explore}
+```{r nta_explore, include=FALSE}
 names(nta_df)
 ```
 
-```{r nta_clean}
+```{r nta_clean, include=FALSE}
 manhattan_nta =
   nta_df |>
   filter(boroname == "Manhattan") |>
@@ -257,7 +251,7 @@ manhattan_nta =
 manhattan_nta
 ```
 
-```{r complaints_spatial}
+```{r complaints_spatial, include=FALSE}
 complaints_sf =
   complaints_clean |>
   drop_na(latitude, longitude) |>
@@ -270,7 +264,7 @@ complaints_sf =
 complaints_sf
 ```
 
-```{r inspection_spatial}
+```{r inspection_spatial, include=FALSE}
 inspection_sf =
   inspection_clean |>
   drop_na(latitude, longitude) |>
@@ -291,7 +285,7 @@ positive_inspection_sf =
 inspection_sf
 ```
 
-```{r coordinate_cleaning_summary}
+```{r coordinate_cleaning_summary, include=FALSE}
 inspection_clean |>
   summarize(
     total_inspections = n(),
@@ -310,13 +304,7 @@ inspection_clean |>
   knitr::kable()
 ```
 
-Of the 47,603 initial inspections, 857 had missing geographic coordinates and 397 had invalid zero coordinates. After excluding these records, 46,349 inspections (97.37%) were retained for spatial analysis. All initial inspection records were retained for the overall descriptive analysis.
-
-# Exploratory Geographic Analysis
-
-## Manhattan Neighborhood Boundaries
-
-```{r map_boundaries, fig.width=7, fig.height=9}
+```{r map_boundaries, fig.width=7, fig.height=9, include=FALSE}
 manhattan_nta |>
   ggplot() +
   geom_sf(
@@ -340,9 +328,7 @@ manhattan_nta |>
   )
 ```
 
-## Reported Rodent Activity
-
-```{r map_complaints, fig.width=7, fig.height=9}
+```{r map_complaints, fig.width=7, fig.height=9, include=FALSE}
 ggplot() +
   geom_sf(
     data = manhattan_nta,
@@ -372,9 +358,7 @@ ggplot() +
   )
 ```
 
-## Confirmed Rat Activity
-
-```{r map_inspection, fig.width=7, fig.height=9}
+```{r map_inspection, fig.width=7, fig.height=9, include=FALSE}
 ggplot() +
   geom_sf(
     data = manhattan_nta,
@@ -404,11 +388,11 @@ ggplot() +
   )
 ```
 
-# Neighborhood-Level Analysis
+# Geographic Distribution and Hotspots
 
-## Spatial Joins
+Rodent activity was unevenly distributed across Manhattan in 2025. East Harlem (North) recorded the highest number of complaints (1,539), followed by Upper West Side (Central) and Harlem (North). However, the inspection-based rankings showed a different pattern. Upper East Side-Lenox Hill-Roosevelt Island had the highest confirmed rat activity rate (55.26%), while SoHo-Little Italy-Hudson Square had the lowest rate (6.00%). These differences suggest that complaint counts alone may not fully reflect rodent activity detected through official inspections.
 
-```{r complaints_spatial_join}
+```{r complaints_spatial_join, include=FALSE}
 complaints_nta =
   complaints_sf |>
   st_join(
@@ -427,7 +411,7 @@ complaints_nta |>
   head(10)
 ```
 
-```{r inspection_spatial_join}
+```{r inspection_spatial_join, include=FALSE}
 inspection_nta =
   inspection_sf |>
   st_join(
@@ -445,9 +429,7 @@ inspection_nta |>
   head(10)
 ```
 
-## Spatial Join Validation
-
-```{r spatial_join_summary}
+```{r spatial_join_summary, include=FALSE}
 bind_rows(
   complaints_nta |>
     st_drop_geometry() |>
@@ -475,11 +457,7 @@ bind_rows(
   knitr::kable()
 ```
 
-Spatial joins were performed to assign rodent complaints and inspection records to Manhattan's 2020 Neighborhood Tabulation Areas. Of the records with valid geographic coordinates, 99.91% of rodent complaints and 99.97% of inspections were successfully matched to an NTA. The remaining unmatched observations were excluded from the neighborhood-level analysis.
-
-## Neighborhood-Level Summary Statistics
-
-```{r neighborhood_complaints}
+```{r neighborhood_complaints, include=FALSE}
 complaints_by_nta =
   complaints_nta |>
   st_drop_geometry() |>
@@ -498,7 +476,7 @@ complaints_by_nta =
 complaints_by_nta
 ```
 
-```{r neighborhood_inspections}
+```{r neighborhood_inspections, include=FALSE}
 inspection_by_nta =
   inspection_nta |>
   st_drop_geometry() |>
@@ -519,7 +497,7 @@ inspection_by_nta =
 inspection_by_nta
 ```
 
-```{r neighborhood_summary}
+```{r neighborhood_summary, include=FALSE}
 neighborhood_summary =
   manhattan_nta |>
   left_join(
@@ -542,9 +520,7 @@ neighborhood_summary =
 neighborhood_summary
 ```
 
-## Geographic Distribution of Rodent Complaints
-
-```{r complaint_choropleth, fig.width=7, fig.height=9}
+```{r complaint_choropleth, fig.width=7, fig.height=9, include=FALSE}
 neighborhood_summary |>
   ggplot() +
   geom_sf(
@@ -574,11 +550,7 @@ neighborhood_summary |>
   )
 ```
 
-Rodent complaints were unevenly distributed across Manhattan in 2025. East Harlem (North) recorded the highest number of complaints (1,539), followed by Upper West Side (Central) and Harlem (North). Higher complaint counts may reflect greater rodent activity, differences in population size, or reporting behavior across neighborhoods.
-
-## Geographic Distribution of Confirmed Rat Activity
-
-```{r inspection_choropleth, fig.width=7, fig.height=9}
+```{r inspection_choropleth, fig.width=7, fig.height=9, include=FALSE}
 neighborhood_summary |>
   ggplot() +
   geom_sf(
@@ -610,13 +582,7 @@ neighborhood_summary |>
   )
 ```
 
-Inspection failure rates due to rat activity varied considerably across Manhattan. The geographic distribution of confirmed rat activity differed from that of reported rodent complaints, suggesting that complaint frequency may not fully reflect rat activity detected through inspections. Some areas with high inspection failure rates had relatively few inspections, so these results should be interpreted with caution.
-
-# Neighborhood Hotspot Comparison
-
-## Neighborhood Selection
-
-```{r neighborhood_types}
+```{r neighborhood_types, include=FALSE}
 neighborhood_summary |>
   st_drop_geometry() |>
   group_by(ntatype) |>
@@ -629,7 +595,7 @@ neighborhood_summary |>
   knitr::kable()
 ```
 
-```{r neighborhood_type_details}
+```{r neighborhood_type_details, include=FALSE}
 neighborhood_summary |>
   st_drop_geometry() |>
   select(
@@ -642,7 +608,7 @@ neighborhood_summary |>
   knitr::kable()
 ```
 
-```{r inspection_sample_sizes}
+```{r inspection_sample_sizes, include=FALSE}
 neighborhood_summary |>
   st_drop_geometry() |>
   arrange(total_inspections) |>
@@ -656,11 +622,7 @@ neighborhood_summary |>
   knitr::kable(digits = 4)
 ```
 
-We restricted neighborhood comparisons to the 32 standard NTAs, excluding parks and other special geographic areas. For inspection rate comparisons, we further excluded neighborhoods with fewer than 100 initial inspections to reduce the influence of small sample sizes. This resulted in 29 neighborhoods being included in the inspection rate rankings.
-
-## Highest and Lowest Rodent Complaint Counts
-
-```{r neighborhood_comparison_data}
+```{r neighborhood_comparison_data, include=FALSE}
 neighborhood_comparison =
   neighborhood_summary |>
   st_drop_geometry() |>
@@ -676,7 +638,7 @@ neighborhood_comparison =
 neighborhood_comparison
 ```
 
-```{r top_complaint_neighborhoods, fig.width=9, fig.height=6}
+```{r top_complaint_neighborhoods, fig.width=9, fig.height=6, include=FALSE}
 neighborhood_comparison |>
   slice_max(
     total_complaints,
@@ -715,7 +677,7 @@ neighborhood_comparison |>
   )
 ```
 
-```{r bottom_complaint_neighborhoods, fig.width=9, fig.height=6}
+```{r bottom_complaint_neighborhoods, fig.width=9, fig.height=6, include=FALSE}
 neighborhood_comparison |>
   slice_min(
     total_complaints,
@@ -758,10 +720,6 @@ neighborhood_comparison |>
   )
 ```
 
-East Harlem (North) recorded the highest number of rodent complaints, with more than twice the number reported in Upper West Side (Central). Several northern Manhattan neighborhoods also ranked among the highest in complaint frequency. However, these counts do not account for differences in population size or reporting behavior across neighborhoods.
-
-## Highest and Lowest Rat Activity Rates
-
 ```{r inspection_comparison_data}
 inspection_comparison =
   neighborhood_comparison |>
@@ -779,7 +737,7 @@ inspection_comparison |>
   knitr::kable()
 ```
 
-```{r top_rat_activity, fig.width=9, fig.height=6}
+```{r top_rat_activity, fig.width=9, fig.height=6, include=FALSE}
 inspection_comparison |>
   slice_max(
     rat_activity_rate,
@@ -824,7 +782,7 @@ inspection_comparison |>
   )
 ```
 
-```{r bottom_rat_activity, fig.width=9, fig.height=6}
+```{r bottom_rat_activity, fig.width=9, fig.height=6, include=FALSE}
 inspection_comparison |>
   slice_min(
     rat_activity_rate,
@@ -872,10 +830,6 @@ inspection_comparison |>
     panel.grid.minor = element_blank()
   )
 ```
-
-Upper East Side-Lenox Hill-Roosevelt Island had the highest rat activity rate (55.26%), followed by Upper West Side-Manhattan Valley (29.46%) and Upper East Side-Yorkville (27.11%). In contrast, SoHo-Little Italy-Hudson Square had the lowest rate at 6.00%. The rankings differ from those based on 311 complaint counts, suggesting that reported rodent problems and inspection-detected rat activity capture different aspects of rodent activity.
-
-## Investigation of East Harlem (North)
 
 ```{r east_harlem_complaints}
 east_harlem_complaints =
@@ -938,9 +892,7 @@ Further examination of East Harlem (North) revealed that 81.42% of its rodent co
 
 # Comparison of Reported and Confirmed Rodent Activity
 
-## Data Preparation for Correlation Analysis
-
-```{r correlation_data}
+```{r correlation_data, include=FALSE}
 correlation_df =
   inspection_comparison |>
   select(
@@ -1158,9 +1110,7 @@ After excluding East Harlem (North), the Pearson correlation between total roden
 
 # Interactive Hotspot Maps
 
-## Interactive Map Data Preparation
-
-```{r interactive_map_data}
+```{r interactive_map_data, include=FALSE}
 interactive_map_df =
   neighborhood_summary |>
   st_transform(crs = 4326) |>
@@ -1186,7 +1136,7 @@ interactive_map_df =
   )
 ```
 
-```{r interactive_map_palettes}
+```{r interactive_map_palettes, include=FALSE}
 complaint_pal =
   colorNumeric(
     palette = "YlOrRd",
@@ -1209,7 +1159,7 @@ inspection_pal =
   )
 ```
 
-```{r interactive_map_popup}
+```{r interactive_map_popup, include=FALSE}
 interactive_map_df =
   interactive_map_df |>
   mutate(
@@ -1405,9 +1355,7 @@ The interactive map allows users to compare three measures of rodent activity ac
 
 # Socioeconomic Factors and Rodent Activity
 
-## Demographic Data Import
-
-```{r demographic_data_import}
+```{r demographic_data_import, include=FALSE}
 demographic_df =
   read_excel(
     "data/acs_demographic_2024.xlsx",
@@ -1427,9 +1375,7 @@ housing_df =
   )
 ```
 
-## Demographic Data Cleaning
-
-```{r population_clean}
+```{r population_clean, include=FALSE}
 population_clean =
   demographic_df |>
   filter(
@@ -1445,7 +1391,7 @@ population_clean =
 population_clean
 ```
 
-```{r economic_clean}
+```{r economic_clean, include=FALSE}
 economic_clean =
   economic_df |>
   filter(
@@ -1465,7 +1411,7 @@ economic_clean =
 economic_clean
 ```
 
-```{r housing_clean}
+```{r housing_clean, include=FALSE}
 housing_clean =
   housing_df |>
   filter(
@@ -1481,9 +1427,7 @@ housing_clean =
 housing_clean
 ```
 
-## Combined Socioeconomic Dataset
-
-```{r socioeconomic_data}
+```{r socioeconomic_data, include=FALSE}
 socioeconomic_df =
   population_clean |>
   left_join(
@@ -1499,7 +1443,7 @@ socioeconomic_df |>
   knitr::kable(digits = 2)
 ```
 
-```{r socioeconomic_missing_values}
+```{r socioeconomic_missing_values, include=FALSE}
 socioeconomic_df |>
   summarize(
     total_neighborhoods = n(),
@@ -1511,9 +1455,7 @@ socioeconomic_df |>
   knitr::kable()
 ```
 
-## Integration with Rodent Activity Data
-
-```{r socioeconomic_join_validation}
+```{r socioeconomic_join_validation, include=FALSE}
 neighborhood_summary |>
   st_drop_geometry() |>
   filter(ntatype == 0) |>
@@ -1523,7 +1465,7 @@ neighborhood_summary |>
   )
 ```
 
-```{r socioeconomic_rodent_merge}
+```{r socioeconomic_rodent_merge, include=FALSE}
 socioeconomic_rodent_df =
   neighborhood_summary |>
   filter(ntatype == 0) |>
@@ -1549,7 +1491,7 @@ socioeconomic_rodent_df |>
 
 ## Population-Adjusted Rodent Complaint Rates
 
-```{r population_adjusted_rates}
+```{r population_adjusted_rates, include=FALSE}
 socioeconomic_rodent_df =
   socioeconomic_rodent_df |>
   mutate(
@@ -1619,7 +1561,7 @@ After accounting for population size, East Harlem (North) still had the highest 
 
 ## Population Density and Rodent Activity
 
-```{r population_density}
+```{r population_density, include=FALSE}
 socioeconomic_rodent_df =
   socioeconomic_rodent_df |>
   st_transform(crs = 26918) |>
@@ -1647,7 +1589,7 @@ Population density varied considerably across Manhattan neighborhoods. Upper Eas
 
 ## Socioeconomic Factors and Confirmed Rat Activity
 
-```{r socioeconomic_analysis_data}
+```{r socioeconomic_analysis_data, include=FALSE}
 socioeconomic_analysis_df =
   socioeconomic_rodent_df |>
   st_drop_geometry() |>
