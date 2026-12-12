@@ -74,6 +74,8 @@ rodent_complaints =
   )
 ```
 
+The final dataset contained 33,748 rodent-related 311 complaints in Manhattan between 2014 and 2024. This provided the basis for examining how reported rodent complaints varied over time, including differences across years, months, and seasons.
+
 ```{r}
 annual_complaints =
   rodent_complaints |>
@@ -106,6 +108,8 @@ annual_plot =
 ggplotly(annual_plot, tooltip = "text")
 ```
 
+Annual complaint totals varied throughout the study period. Complaints increased from 2,242 in 2014 to 2,944 in 2017, before declining to 2,502 in 2020. A substantial increase occurred in 2021, when complaints reached 3,952, followed by a peak of 4,199 in 2022. Complaint totals subsequently declined to 3,124 by 2024. This suggests that reported rodent complaints experienced considerable year-to-year variation, rather than following a consistent upward or downward trend.
+
 ```{r}
 monthly_complaints =
   rodent_complaints |>
@@ -136,6 +140,8 @@ monthly_plot =
 
 ggplotly(monthly_plot, tooltip = "text")
 ```
+
+Monthly complaint totals showed noticeable variation throughout the year. August had the highest number of complaints (3,532), followed by July (3,408) and September (3,282). In contrast, December had the lowest number of complaints (2,021). Overall, complaints were more frequently reported during the summer months and less frequently during the winter months.
 
 ```{r}
 monthly_by_year =
@@ -172,6 +178,8 @@ monthly_by_year_plot =
 ggplotly(monthly_by_year_plot, tooltip = "text")
 ```
 
+Comparing monthly complaint totals across individual years provides a more detailed view of seasonal patterns. Although the overall monthly summaries suggest that complaints are more frequent during warmer months, this visualization helps determine whether these patterns were consistent across the study period or whether certain years experienced different patterns of reported complaints.
+
 ```{r}
 seasonal_complaints =
   rodent_complaints |>
@@ -203,6 +211,8 @@ season_plot =
 
 ggplotly(season_plot, tooltip = "text")
 ```
+
+Summer accounted for the largest proportion of rodent complaints, with 9,970 reports (29.5%), followed by fall with 8,877 (26.3%), spring with 8,421 (25.0%), and winter with 6,480 (19.2%). These findings reinforce the monthly analysis, suggesting that rodent-related complaints were more frequently reported during the warmer months, particularly summer.
 
 ```{r}
 seasonal_by_year =
@@ -239,6 +249,8 @@ seasonal_year_plot =
 ggplotly(seasonal_year_plot, tooltip = "text")
 ```
 
+Comparing seasonal complaint totals across years helps determine whether seasonal variation remained relatively consistent throughout the study period. Assigning December to the following year's winter ensures that each winter includes December, January, and February. This comparison provides additional context for understanding whether the higher complaint volume observed during summer was consistent across years or varied over time.
+
 ```{r}
 monthly_heatmap =
   rodent_complaints |>
@@ -271,3 +283,5 @@ heatmap =
 
 ggplotly(heatmap, tooltip = "text")
 ```
+
+The heatmap provides a visual comparison of monthly complaint totals across the 11-year study period. It allows higher- and lower-volume months to be identified within individual years and helps illustrate whether the seasonal patterns observed in the overall monthly analysis were consistent over time. It also highlights differences in complaint volume between years.
