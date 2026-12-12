@@ -4,12 +4,14 @@ author: "Tiffany Lam"
 output: html_document
 ---
 
-```{r setup, message = FALSE, warning = FALSE}
+This section explores changes in annual complaint volume, differences in reporting patterns across months and seasons, and whether these patterns remain consistent across individual years. Using descriptive summaries and visualizations, including line graphs, bar charts, and heatmaps, the analysis aims to identify periods of increased and decreased complaint activity and better understand how reported rodent concerns vary throughout the year. Although 311 records do not directly measure rodent populations, they provide insight into the frequency and timing of rodent-related concerns reported by Manhattan residents.
+
+```{r setup, hide = TRUE}
 library(tidyverse)
 library(plotly)
 ```
 
-```{r, message = FALSE, warning = FALSE}
+```{r, hide = TRUE}
 rodent_2010_2019 =
   read_csv(
     "data/rodent_complaints_2010_to_2019.csv"
@@ -29,7 +31,7 @@ rodent_2010_2019 =
   )
 ```
 
-```{r, message = FALSE, warning = FALSE}
+```{r, hide = TRUE}
 rodent_2020_present =
   read_csv(
     "data/rodent_complaints_2020_to_present.csv"
@@ -49,7 +51,7 @@ rodent_2020_present =
   )
 ```
 
-```{r, message = FALSE, warning = FALSE}
+```{r, hide = TRUE}
 rodent_complaints = 
   bind_rows(rodent_2010_2019, rodent_2020_present) |> 
   filter(
@@ -74,7 +76,7 @@ rodent_complaints =
   )
 ```
 
-The final dataset contained 33,748 rodent-related 311 complaints in Manhattan between 2014 and 2024. This provided the basis for examining how reported rodent complaints varied over time, including differences across years, months, and seasons.
+The final dataset consisted of 33,748 rodent-related 311 complaints in Manhattan between 2014 and 2024. These records served as the basis for examining temporal patterns in reported rodent complaints and identifying variations in complaint volume across years, months, and seasons.
 
 ```{r}
 annual_complaints =
