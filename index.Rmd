@@ -32,7 +32,7 @@ In this project, we combine NYC 311 rodent complaints, official rodent inspectio
 
 Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and socioeconomic associations.
 
-### [Complaints and Inspections](complaints_inspections_sri2121.html)
+### [Complaints and Inspections](complaints_analysis_sri2121.html)
 
 Examine patterns in publicly reported rodent complaints and official inspection records.
 
