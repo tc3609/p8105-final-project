@@ -24,6 +24,7 @@ library(leaflet)
 library(leaflet.extras)
 library(viridis)
 library(spdep)
+library(readxl)
 
 knitr::opts_chunk$set(
   fig.width = 8,
@@ -610,3 +611,1198 @@ neighborhood_summary |>
 ```
 
 Inspection failure rates due to rat activity varied considerably across Manhattan. The geographic distribution of confirmed rat activity differed from that of reported rodent complaints, suggesting that complaint frequency may not fully reflect rat activity detected through inspections. Some areas with high inspection failure rates had relatively few inspections, so these results should be interpreted with caution.
+
+# Neighborhood Hotspot Comparison
+
+## Neighborhood Selection
+
+```{r neighborhood_types}
+neighborhood_summary |>
+  st_drop_geometry() |>
+  group_by(ntatype) |>
+  summarize(
+    number_of_areas = n(),
+    total_complaints = sum(total_complaints),
+    total_inspections = sum(total_inspections),
+    .groups = "drop"
+  ) |>
+  knitr::kable()
+```
+
+```{r neighborhood_type_details}
+neighborhood_summary |>
+  st_drop_geometry() |>
+  select(
+    ntaname,
+    ntatype,
+    total_complaints,
+    total_inspections
+  ) |>
+  arrange(ntatype, ntaname) |>
+  knitr::kable()
+```
+
+```{r inspection_sample_sizes}
+neighborhood_summary |>
+  st_drop_geometry() |>
+  arrange(total_inspections) |>
+  select(
+    ntaname,
+    ntatype,
+    total_inspections,
+    positive_inspections,
+    rat_activity_rate
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+We restricted neighborhood comparisons to the 32 standard NTAs, excluding parks and other special geographic areas. For inspection rate comparisons, we further excluded neighborhoods with fewer than 100 initial inspections to reduce the influence of small sample sizes. This resulted in 29 neighborhoods being included in the inspection rate rankings.
+
+## Highest and Lowest Rodent Complaint Counts
+
+```{r neighborhood_comparison_data}
+neighborhood_comparison =
+  neighborhood_summary |>
+  st_drop_geometry() |>
+  filter(ntatype == 0) |>
+  mutate(
+    rat_sighting_percentage = if_else(
+      total_complaints > 0,
+      rat_sightings / total_complaints,
+      NA_real_
+    )
+  )
+
+neighborhood_comparison
+```
+
+```{r top_complaint_neighborhoods, fig.width=9, fig.height=6}
+neighborhood_comparison |>
+  slice_max(
+    total_complaints,
+    n = 10,
+    with_ties = FALSE
+  ) |>
+  ggplot(
+    aes(
+      x = total_complaints,
+      y = fct_reorder(ntaname, total_complaints)
+    )
+  ) +
+  geom_col(
+    fill = "firebrick",
+    width = 0.7
+  ) +
+  geom_text(
+    aes(label = scales::comma(total_complaints)),
+    hjust = -0.15,
+    size = 3.5
+  ) +
+  scale_x_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Top 10 Neighborhoods by Rodent Complaints",
+    subtitle = "Manhattan, 2025",
+    x = "Number of Rodent Complaints",
+    y = NULL,
+    caption = "Source: NYC 311 Service Requests"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{r bottom_complaint_neighborhoods, fig.width=9, fig.height=6}
+neighborhood_comparison |>
+  slice_min(
+    total_complaints,
+    n = 10,
+    with_ties = FALSE
+  ) |>
+  ggplot(
+    aes(
+      x = total_complaints,
+      y = fct_reorder(
+        ntaname,
+        total_complaints,
+        .desc = TRUE
+      )
+    )
+  ) +
+  geom_col(
+    fill = "steelblue",
+    width = 0.7
+  ) +
+  geom_text(
+    aes(label = total_complaints),
+    hjust = -0.15,
+    size = 3.5
+  ) +
+  scale_x_continuous(
+    expand = expansion(mult = c(0, 0.2))
+  ) +
+  labs(
+    title = "10 Neighborhoods with the Fewest Rodent Complaints",
+    subtitle = "Manhattan, 2025",
+    x = "Number of Rodent Complaints",
+    y = NULL,
+    caption = "Source: NYC 311 Service Requests"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+East Harlem (North) recorded the highest number of rodent complaints, with more than twice the number reported in Upper West Side (Central). Several northern Manhattan neighborhoods also ranked among the highest in complaint frequency. However, these counts do not account for differences in population size or reporting behavior across neighborhoods.
+
+## Highest and Lowest Rat Activity Rates
+
+```{r inspection_comparison_data}
+inspection_comparison =
+  neighborhood_comparison |>
+  filter(
+    total_inspections >= 100,
+    !is.na(rat_activity_rate)
+  )
+
+inspection_comparison |>
+  summarize(
+    neighborhoods_included = n(),
+    neighborhoods_excluded =
+      nrow(neighborhood_comparison) - n()
+  ) |>
+  knitr::kable()
+```
+
+```{r top_rat_activity, fig.width=9, fig.height=6}
+inspection_comparison |>
+  slice_max(
+    rat_activity_rate,
+    n = 10,
+    with_ties = FALSE
+  ) |>
+  ggplot(
+    aes(
+      x = rat_activity_rate,
+      y = fct_reorder(ntaname, rat_activity_rate)
+    )
+  ) +
+  geom_col(
+    fill = "firebrick",
+    width = 0.7
+  ) +
+  geom_text(
+    aes(
+      label = scales::percent(
+        rat_activity_rate,
+        accuracy = 0.1
+      )
+    ),
+    hjust = -0.15,
+    size = 3.5
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    expand = expansion(mult = c(0, 0.2))
+  ) +
+  labs(
+    title = "Top 10 Neighborhoods by Rat Activity Rate",
+    subtitle = "Neighborhoods with at least 100 initial inspections",
+    x = "Percentage of Inspections Detecting Rat Activity",
+    y = NULL,
+    caption = "Source: NYC DOHMH Rodent Inspection"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{r bottom_rat_activity, fig.width=9, fig.height=6}
+inspection_comparison |>
+  slice_min(
+    rat_activity_rate,
+    n = 10,
+    with_ties = FALSE
+  ) |>
+  ggplot(
+    aes(
+      x = rat_activity_rate,
+      y = fct_reorder(
+        ntaname,
+        rat_activity_rate,
+        .desc = TRUE
+      )
+    )
+  ) +
+  geom_col(
+    fill = "steelblue",
+    width = 0.7
+  ) +
+  geom_text(
+    aes(
+      label = scales::percent(
+        rat_activity_rate,
+        accuracy = 0.1
+      )
+    ),
+    hjust = -0.15,
+    size = 3.5
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    expand = expansion(mult = c(0, 0.2))
+  ) +
+  labs(
+    title = "10 Neighborhoods with the Lowest Rat Activity Rates",
+    subtitle = "Neighborhoods with at least 100 initial inspections",
+    x = "Percentage of Inspections Detecting Rat Activity",
+    y = NULL,
+    caption = "Source: NYC DOHMH Rodent Inspection"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+Upper East Side-Lenox Hill-Roosevelt Island had the highest rat activity rate (55.26%), followed by Upper West Side-Manhattan Valley (29.46%) and Upper East Side-Yorkville (27.11%). In contrast, SoHo-Little Italy-Hudson Square had the lowest rate at 6.00%. The rankings differ from those based on 311 complaint counts, suggesting that reported rodent problems and inspection-detected rat activity capture different aspects of rodent activity.
+
+## Investigation of East Harlem (North)
+
+```{r east_harlem_complaints}
+east_harlem_complaints =
+  complaints_nta |>
+  st_drop_geometry() |>
+  filter(ntaname == "East Harlem (North)") |>
+  count(problem_detail, sort = TRUE) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  )
+
+east_harlem_complaints |>
+  knitr::kable(digits = 2)
+```
+
+```{r east_harlem_comparison, fig.width=9, fig.height=5}
+complaints_nta |>
+  st_drop_geometry() |>
+  filter(!is.na(nta2020)) |>
+  mutate(
+    area = if_else(
+      ntaname == "East Harlem (North)",
+      "East Harlem (North)",
+      "Rest of Manhattan"
+    )
+  ) |>
+  count(area, problem_detail) |>
+  group_by(area) |>
+  mutate(
+    proportion = n / sum(n)
+  ) |>
+  ungroup() |>
+  ggplot(
+    aes(
+      x = area,
+      y = proportion,
+      fill = problem_detail
+    )
+  ) +
+  geom_col(width = 0.6) +
+  scale_y_continuous(
+    labels = scales::label_percent()
+  ) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title = "Comparison of Rodent Complaint Composition",
+    subtitle = "East Harlem (North) vs. Rest of Manhattan, 2025",
+    x = NULL,
+    y = "Percentage of Complaints",
+    fill = "Complaint Type"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    panel.grid.major.x = element_blank()
+  )
+```
+
+Further examination of East Harlem (North) revealed that 81.42% of its rodent complaints were related to signs of rodents, while only 13.97% were direct rat sightings. Despite having the highest complaint count in Manhattan, its inspection positivity rate was 13.81%, below the overall Manhattan rate of 16.23%. This suggests that differences in complaint composition may partly explain the discrepancy between reported and confirmed rodent activity.
+
+# Comparison of Reported and Confirmed Rodent Activity
+
+## Data Preparation for Correlation Analysis
+
+```{r correlation_data}
+correlation_df =
+  inspection_comparison |>
+  select(
+    nta2020,
+    ntaname,
+    total_complaints,
+    rat_sightings,
+    total_inspections,
+    positive_inspections,
+    rat_activity_rate
+  )
+
+correlation_df |>
+  knitr::kable(digits = 4)
+```
+
+## Relationship Between Rodent Complaints and Rat Activity
+
+```{r complaint_inspection_scatter, fig.width=9, fig.height=6}
+correlation_df |>
+  ggplot(
+    aes(
+      x = total_complaints,
+      y = rat_activity_rate
+    )
+  ) +
+  geom_point(
+    aes(size = total_inspections),
+    color = "steelblue",
+    alpha = 0.65
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    color = "firebrick",
+    linewidth = 0.8
+  ) +
+  geom_text(
+    data = correlation_df |>
+      filter(
+        ntaname == "East Harlem (North)" |
+        rat_activity_rate == max(rat_activity_rate)
+      ),
+    aes(label = ntaname),
+    size = 3,
+    vjust = -1,
+    check_overlap = TRUE
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent()
+  ) +
+  scale_size_continuous(
+    range = c(2, 8)
+  ) +
+  labs(
+    title = "Reported vs. Confirmed Rodent Activity",
+    subtitle = "Manhattan neighborhoods, 2025",
+    x = "Number of 311 Rodent Complaints",
+    y = "Rat Activity Rate",
+    size = "Initial Inspections",
+    caption = "Sources: NYC 311 and NYC DOHMH"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+## Relationship Between Rat Sightings and Confirmed Rat Activity
+
+```{r rat_sightings_inspection_scatter, fig.width=9, fig.height=6}
+correlation_df |>
+  ggplot(
+    aes(
+      x = rat_sightings,
+      y = rat_activity_rate
+    )
+  ) +
+  geom_point(
+    aes(size = total_inspections),
+    color = "steelblue",
+    alpha = 0.65
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    color = "firebrick",
+    linewidth = 0.8
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent()
+  ) +
+  scale_size_continuous(
+    range = c(2, 8)
+  ) +
+  labs(
+    title = "Rat Sightings vs. Confirmed Rat Activity",
+    subtitle = "Manhattan neighborhoods, 2025",
+    x = "Number of 311 Rat Sightings",
+    y = "Rat Activity Rate",
+    size = "Initial Inspections",
+    caption = "Sources: NYC 311 and NYC DOHMH"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+## Correlation Analysis
+
+```{r rodent_correlation_tests}
+correlation_results =
+  bind_rows(
+    broom::tidy(
+      cor.test(
+        correlation_df$total_complaints,
+        correlation_df$rat_activity_rate,
+        method = "pearson"
+      )
+    ) |>
+      mutate(comparison = "Total Complaints", method = "Pearson"),
+
+    broom::tidy(
+      cor.test(
+        correlation_df$total_complaints,
+        correlation_df$rat_activity_rate,
+        method = "spearman",
+        exact = FALSE
+      )
+    ) |>
+      mutate(comparison = "Total Complaints", method = "Spearman"),
+
+    broom::tidy(
+      cor.test(
+        correlation_df$rat_sightings,
+        correlation_df$rat_activity_rate,
+        method = "pearson"
+      )
+    ) |>
+      mutate(comparison = "Rat Sightings", method = "Pearson"),
+
+    broom::tidy(
+      cor.test(
+        correlation_df$rat_sightings,
+        correlation_df$rat_activity_rate,
+        method = "spearman",
+        exact = FALSE
+      )
+    ) |>
+      mutate(comparison = "Rat Sightings", method = "Spearman")
+  ) |>
+  select(
+    comparison,
+    method,
+    estimate,
+    p.value
+  )
+
+correlation_results |>
+  knitr::kable(
+    digits = 4,
+    col.names = c(
+      "Comparison",
+      "Method",
+      "Correlation Coefficient",
+      "P-value"
+    )
+  )
+```
+
+Pearson correlation showed weak linear relationships between total rodent complaints and confirmed rat activity (r = 0.0769), as well as between rat sightings and confirmed rat activity (r = 0.1995). However, Spearman correlation revealed stronger positive associations for both total complaints (ρ = 0.5855) and rat sightings (ρ = 0.6432). This suggests that neighborhoods with more reported rodent activity generally have higher inspection positivity rankings, although the relationship is not strongly linear. Rat sightings showed a stronger observed association with confirmed rat activity than overall rodent complaints.
+
+## Sensitivity Analysis
+
+```{r correlation_sensitivity}
+correlation_df |>
+  mutate(sample = "All eligible neighborhoods") |>
+  bind_rows(
+    correlation_df |>
+      filter(ntaname != "East Harlem (North)") |>
+      mutate(sample = "Excluding East Harlem (North)")
+  ) |>
+  group_by(sample) |>
+  summarize(
+    neighborhoods = n(),
+    complaint_pearson = cor(
+      total_complaints,
+      rat_activity_rate,
+      method = "pearson"
+    ),
+    complaint_spearman = cor(
+      total_complaints,
+      rat_activity_rate,
+      method = "spearman"
+    ),
+    sighting_pearson = cor(
+      rat_sightings,
+      rat_activity_rate,
+      method = "pearson"
+    ),
+    sighting_spearman = cor(
+      rat_sightings,
+      rat_activity_rate,
+      method = "spearman"
+    ),
+    .groups = "drop"
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+After excluding East Harlem (North), the Pearson correlation between total rodent complaints and confirmed rat activity increased from 0.0769 to 0.2121, while the Spearman correlation increased from 0.5855 to 0.6336. Correlations based on rat sightings remained relatively unchanged. These results suggest that East Harlem influences the relationship between total complaint counts and confirmed rat activity, but the overall positive rank association remains consistent.
+
+# Interactive Hotspot Maps
+
+## Interactive Map Data Preparation
+
+```{r interactive_map_data}
+interactive_map_df =
+  neighborhood_summary |>
+  st_transform(crs = 4326) |>
+  mutate(
+    display_rate = if_else(
+      ntatype == 0 & total_inspections >= 100,
+      rat_activity_rate,
+      NA_real_
+    ),
+    rate_label = if_else(
+      is.na(rat_activity_rate),
+      "Not available",
+      scales::percent(
+        rat_activity_rate,
+        accuracy = 0.1
+      )
+    ),
+    comparison_status = if_else(
+      is.na(display_rate),
+      "Excluded from rate comparison",
+      "Included in rate comparison"
+    )
+  )
+```
+
+```{r interactive_map_palettes}
+complaint_pal =
+  colorNumeric(
+    palette = "YlOrRd",
+    domain = interactive_map_df$total_complaints,
+    na.color = "#D9D9D9"
+  )
+
+sighting_pal =
+  colorNumeric(
+    palette = "Purples",
+    domain = interactive_map_df$rat_sightings,
+    na.color = "#D9D9D9"
+  )
+
+inspection_pal =
+  colorNumeric(
+    palette = "YlGnBu",
+    domain = interactive_map_df$display_rate,
+    na.color = "#D9D9D9"
+  )
+```
+
+```{r interactive_map_popup}
+interactive_map_df =
+  interactive_map_df |>
+  mutate(
+    popup_text = paste0(
+      "<b>", ntaname, "</b><br>",
+      "<hr>",
+      "<b>Total rodent complaints:</b> ",
+      scales::comma(total_complaints), "<br>",
+      "<b>Rat sightings:</b> ",
+      scales::comma(rat_sightings), "<br>",
+      "<b>Initial inspections:</b> ",
+      scales::comma(total_inspections), "<br>",
+      "<b>Positive inspections:</b> ",
+      scales::comma(positive_inspections), "<br>",
+      "<b>Rat activity rate:</b> ",
+      rate_label, "<br>",
+      "<hr>",
+      "<i>", comparison_status, "</i>"
+    )
+  )
+```
+
+## Interactive Neighborhood Hotspot Map
+
+
+```{r interactive_hotspot_map}
+leaflet(
+  interactive_map_df,
+  width = "100%",
+  height = 700
+) |>
+  addTiles() |>
+
+  addPolygons(
+    fillColor = ~complaint_pal(total_complaints),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 1,
+    group = "Total Rodent Complaints",
+    label = ~paste0(
+      ntaname, ": ",
+      total_complaints, " complaints"
+    ),
+    popup = ~popup_text,
+    highlightOptions = highlightOptions(
+      weight = 3,
+      color = "gray30",
+      fillOpacity = 0.95,
+      bringToFront = TRUE
+    )
+  ) |>
+
+  addPolygons(
+    fillColor = ~sighting_pal(rat_sightings),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 1,
+    group = "Rat Sightings",
+    label = ~paste0(
+      ntaname, ": ",
+      rat_sightings, " rat sightings"
+    ),
+    popup = ~popup_text,
+    highlightOptions = highlightOptions(
+      weight = 3,
+      color = "gray30",
+      fillOpacity = 0.95,
+      bringToFront = TRUE
+    )
+  ) |>
+
+  addPolygons(
+    fillColor = ~inspection_pal(display_rate),
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 1,
+    group = "Confirmed Rat Activity Rate",
+    label = ~paste0(
+      ntaname, ": ",
+      if_else(
+        is.na(display_rate),
+        "Excluded from comparison",
+        rate_label
+      )
+    ),
+    popup = ~popup_text,
+    highlightOptions = highlightOptions(
+      weight = 3,
+      color = "gray30",
+      fillOpacity = 0.95,
+      bringToFront = TRUE
+    )
+  ) |>
+
+  addLegend(
+    position = "bottomright",
+    pal = complaint_pal,
+    values = ~total_complaints,
+    title = "Total Complaints",
+    opacity = 0.8,
+    className = "info legend legend-complaints"
+  ) |>
+
+  addLegend(
+    position = "bottomright",
+    pal = sighting_pal,
+    values = ~rat_sightings,
+    title = "Rat Sightings",
+    opacity = 0.8,
+    className = "info legend legend-sightings"
+  ) |>
+
+  addLegend(
+    position = "bottomright",
+    pal = inspection_pal,
+    values = ~display_rate,
+    title = "Rat Activity Rate",
+    labFormat = labelFormat(
+      suffix = "%",
+      transform = function(x) 100 * x
+    ),
+    na.label = "Excluded Area",
+    opacity = 0.8,
+    className = "info legend legend-inspections"
+  ) |>
+
+  addLayersControl(
+    baseGroups = c(
+      "Total Rodent Complaints",
+      "Rat Sightings",
+      "Confirmed Rat Activity Rate"
+    ),
+    position = "topright",
+    options = layersControlOptions(
+      collapsed = FALSE
+    )
+  ) |>
+
+  hideGroup(
+    c(
+      "Rat Sightings",
+      "Confirmed Rat Activity Rate"
+    )
+  ) |>
+
+  fitBounds(
+    lng1 = -74.025,
+    lat1 = 40.700,
+    lng2 = -73.905,
+    lat2 = 40.880
+  ) |>
+
+  addScaleBar(
+    position = "bottomleft"
+  ) |>
+
+  htmlwidgets::onRender("
+    function(el, x) {
+      var map = this;
+
+      function updateLegend(layerName) {
+        var legends = el.querySelectorAll('.legend');
+
+        legends.forEach(function(legend) {
+          legend.style.display = 'none';
+        });
+
+        var legendClasses = {
+          'Total Rodent Complaints': '.legend-complaints',
+          'Rat Sightings': '.legend-sightings',
+          'Confirmed Rat Activity Rate': '.legend-inspections'
+        };
+
+        var activeLegend = el.querySelector(
+          legendClasses[layerName]
+        );
+
+        if (activeLegend) {
+          activeLegend.style.display = 'block';
+        }
+      }
+
+      updateLegend('Total Rodent Complaints');
+
+      map.on('baselayerchange', function(e) {
+        updateLegend(e.name);
+      });
+    }
+  ")
+```
+
+The interactive map allows users to compare three measures of rodent activity across Manhattan: total rodent complaints, rat sightings, and confirmed rat activity rates. Users can switch between layers, hover over neighborhoods, and click on individual areas to view detailed statistics. Special geographic areas and neighborhoods with fewer than 100 initial inspections are shown in gray in the confirmed rat activity layer to avoid overinterpreting estimates based on small sample sizes.
+
+# Socioeconomic Factors and Rodent Activity
+
+## Demographic Data Import
+
+```{r demographic_data_import}
+demographic_df =
+  read_excel(
+    "data/acs_demographic_2024.xlsx",
+    sheet = "DemData"
+  )
+
+economic_df =
+  read_excel(
+    "data/acs_economic_2024.xlsx",
+    sheet = "EconData"
+  )
+
+housing_df =
+  read_excel(
+    "data/acs_housing_2024.xlsx",
+    sheet = "HousData"
+  )
+```
+
+## Demographic Data Cleaning
+
+```{r population_clean}
+population_clean =
+  demographic_df |>
+  filter(
+    Borough == "Manhattan",
+    NTAType == 0
+  ) |>
+  transmute(
+    nta2020 = GeoID,
+    population = Pop_1E,
+    population_moe = Pop_1M
+  )
+
+population_clean
+```
+
+```{r economic_clean}
+economic_clean =
+  economic_df |>
+  filter(
+    Borough == "Manhattan",
+    NTAType == 0
+  ) |>
+  transmute(
+    nta2020 = GeoID,
+    poverty_pct = PBwPvP,
+    poverty_moe = PBwPvZ,
+    median_income = readr::parse_number(
+      as.character(MdHHIncE)
+    ),
+    median_income_moe = MdHHIncM
+  )
+
+economic_clean
+```
+
+```{r housing_clean}
+housing_clean =
+  housing_df |>
+  filter(
+    Borough == "Manhattan",
+    NTAType == 0
+  ) |>
+  transmute(
+    nta2020 = GeoID,
+    crowding_pct = OcPR1plP,
+    crowding_moe = OcPR1plZ
+  )
+
+housing_clean
+```
+
+## Combined Socioeconomic Dataset
+
+```{r socioeconomic_data}
+socioeconomic_df =
+  population_clean |>
+  left_join(
+    economic_clean,
+    by = "nta2020"
+  ) |>
+  left_join(
+    housing_clean,
+    by = "nta2020"
+  )
+
+socioeconomic_df |>
+  knitr::kable(digits = 2)
+```
+
+```{r socioeconomic_missing_values}
+socioeconomic_df |>
+  summarize(
+    total_neighborhoods = n(),
+    missing_population = sum(is.na(population)),
+    missing_poverty = sum(is.na(poverty_pct)),
+    missing_income = sum(is.na(median_income)),
+    missing_crowding = sum(is.na(crowding_pct))
+  ) |>
+  knitr::kable()
+```
+
+## Integration with Rodent Activity Data
+
+```{r socioeconomic_join_validation}
+neighborhood_summary |>
+  st_drop_geometry() |>
+  filter(ntatype == 0) |>
+  anti_join(
+    socioeconomic_df,
+    by = "nta2020"
+  )
+```
+
+```{r socioeconomic_rodent_merge}
+socioeconomic_rodent_df =
+  neighborhood_summary |>
+  filter(ntatype == 0) |>
+  left_join(
+    socioeconomic_df,
+    by = "nta2020"
+  )
+
+socioeconomic_rodent_df |>
+  st_drop_geometry() |>
+  select(
+    ntaname,
+    population,
+    poverty_pct,
+    median_income,
+    crowding_pct,
+    total_complaints,
+    rat_sightings,
+    rat_activity_rate
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+## Population-Adjusted Rodent Complaint Rates
+
+```{r population_adjusted_rates}
+socioeconomic_rodent_df =
+  socioeconomic_rodent_df |>
+  mutate(
+    complaints_per_1000 =
+      total_complaints / population * 1000,
+    sightings_per_1000 =
+      rat_sightings / population * 1000
+  )
+
+socioeconomic_rodent_df |>
+  st_drop_geometry() |>
+  select(
+    ntaname,
+    population,
+    total_complaints,
+    complaints_per_1000,
+    sightings_per_1000
+  ) |>
+  arrange(desc(complaints_per_1000)) |>
+  knitr::kable(digits = 2)
+```
+
+```{r population_adjusted_complaints_plot, fig.width=9, fig.height=6}
+socioeconomic_rodent_df |>
+  st_drop_geometry() |>
+  slice_max(
+    complaints_per_1000,
+    n = 10,
+    with_ties = FALSE
+  ) |>
+  ggplot(
+    aes(
+      x = complaints_per_1000,
+      y = fct_reorder(
+        ntaname,
+        complaints_per_1000
+      )
+    )
+  ) +
+  geom_col(
+    fill = "firebrick",
+    width = 0.7
+  ) +
+  geom_text(
+    aes(label = round(complaints_per_1000, 2)),
+    hjust = -0.15,
+    size = 3.5
+  ) +
+  scale_x_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Population-Adjusted Rodent Complaints",
+    subtitle = "Top 10 Manhattan neighborhoods, 2025",
+    x = "Complaints per 1,000 Residents",
+    y = NULL,
+    caption = "Sources: NYC 311 and 2020–2024 ACS"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+After accounting for population size, East Harlem (North) still had the highest complaint rate at 24.33 complaints per 1,000 residents, followed by Harlem (South) at 12.16. Upper West Side (Central), which ranked second based on total complaint counts, dropped to eighth after population adjustment. These changes highlight the importance of considering neighborhood population size when comparing reported rodent activity.
+
+## Population Density and Rodent Activity
+
+```{r population_density}
+socioeconomic_rodent_df =
+  socioeconomic_rodent_df |>
+  st_transform(crs = 26918) |>
+  mutate(
+    area_km2 =
+      as.numeric(st_area(geometry)) / 1e6,
+    population_density =
+      population / area_km2
+  ) |>
+  st_transform(crs = 4326)
+
+socioeconomic_rodent_df |>
+  st_drop_geometry() |>
+  select(
+    ntaname,
+    population,
+    area_km2,
+    population_density
+  ) |>
+  arrange(desc(population_density)) |>
+  knitr::kable(digits = 2)
+```
+
+Population density varied considerably across Manhattan neighborhoods. Upper East Side-Yorkville had the highest estimated population density, at approximately 62,001 residents per square kilometer, while Midtown-Times Square had the lowest, at approximately 10,105 residents per square kilometer. These differences allow us to further examine whether densely populated neighborhoods experience higher levels of rat activity.
+
+## Socioeconomic Factors and Confirmed Rat Activity
+
+```{r socioeconomic_analysis_data}
+socioeconomic_analysis_df =
+  socioeconomic_rodent_df |>
+  st_drop_geometry() |>
+  filter(
+    total_inspections >= 100,
+    !is.na(rat_activity_rate)
+  )
+
+socioeconomic_analysis_df |>
+  summarize(
+    neighborhoods = n(),
+    mean_poverty = mean(poverty_pct),
+    median_household_income = median(median_income),
+    mean_crowding = mean(crowding_pct),
+    mean_population_density = mean(population_density)
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+```{r socioeconomic_scatterplots, fig.width=10, fig.height=8}
+socioeconomic_analysis_df |>
+  mutate(
+    median_income = median_income / 1000,
+    population_density = population_density / 1000
+  ) |>
+  select(
+    ntaname,
+    rat_activity_rate,
+    population_density,
+    poverty_pct,
+    median_income,
+    crowding_pct
+  ) |>
+  pivot_longer(
+    cols = c(
+      population_density,
+      poverty_pct,
+      median_income,
+      crowding_pct
+    ),
+    names_to = "factor",
+    values_to = "value"
+  ) |>
+  mutate(
+    factor = recode(
+      factor,
+      population_density =
+        "Population Density (1,000 residents/km²)",
+      poverty_pct = "Poverty (%)",
+      median_income = "Median Household Income ($1,000)",
+      crowding_pct = "Household Crowding (%)"
+    )
+  ) |>
+  ggplot(
+    aes(
+      x = value,
+      y = rat_activity_rate
+    )
+  ) +
+  geom_point(
+    color = "steelblue",
+    alpha = 0.7,
+    size = 2.5
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    color = "firebrick",
+    linewidth = 0.8
+  ) +
+  facet_wrap(
+    ~factor,
+    scales = "free_x",
+    ncol = 2
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent()
+  ) +
+  labs(
+    title = "Socioeconomic Factors and Confirmed Rat Activity",
+    subtitle = "Manhattan neighborhoods with at least 100 initial inspections",
+    x = NULL,
+    y = "Rat Activity Rate",
+    caption = "Sources: NYC DOHMH and 2020–2024 ACS"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold")
+  )
+```
+
+Among the four socioeconomic factors examined, population density showed the clearest positive association with confirmed rat activity. Household crowding also showed a positive association, while median household income showed a negative association. Poverty appeared to have a weaker relationship with inspection positivity.
+
+## Summary of Socioeconomic Associations
+
+```{r socioeconomic_correlations}
+socioeconomic_correlations =
+  bind_rows(
+    socioeconomic_rodent_df |>
+      st_drop_geometry() |>
+      mutate(
+        outcome = "Complaints per 1,000 Residents",
+        outcome_value = complaints_per_1000
+      ),
+
+    socioeconomic_analysis_df |>
+      mutate(
+        outcome = "Confirmed Rat Activity Rate",
+        outcome_value = rat_activity_rate
+      )
+  ) |>
+  select(
+    outcome,
+    outcome_value,
+    population_density,
+    poverty_pct,
+    median_income,
+    crowding_pct
+  ) |>
+  pivot_longer(
+    cols = c(
+      population_density,
+      poverty_pct,
+      median_income,
+      crowding_pct
+    ),
+    names_to = "factor",
+    values_to = "value"
+  ) |>
+  group_by(outcome, factor) |>
+  summarize(
+    neighborhoods = n(),
+    correlation = cor(
+      value,
+      outcome_value,
+      method = "spearman"
+    ),
+    p_value = cor.test(
+      value,
+      outcome_value,
+      method = "spearman",
+      exact = FALSE
+    )$p.value,
+    .groups = "drop"
+  ) |>
+  mutate(
+    adjusted_p_value = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  )
+
+socioeconomic_correlations |>
+  knitr::kable(digits = 4)
+```
+
+After adjusting for multiple comparisons using the Benjamini–Hochberg method, median household income was negatively associated with population-adjusted rodent complaints (ρ = −0.4665, adjusted p = 0.0285), while population density was positively associated with confirmed rat activity (ρ = 0.5153, adjusted p = 0.0285). Although poverty and household crowding showed positive correlations with rodent complaints, these associations were not statistically significant after adjustment. Overall, the results suggest that reported and confirmed rodent activity may reflect different neighborhood conditions.

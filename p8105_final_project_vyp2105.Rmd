@@ -1,0 +1,780 @@
+---
+title: "Socioeconomic Analysis"
+author: "Vidhi Patel"
+date: "2026-12-07"
+output: html_document
+---
+
+# Setup
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(sf)
+library(broom)
+library(lubridate)
+```
+
+# 1. Population Data Import and Cleaning
+
+## 1.1 Import Population Data
+
+```{r}
+population_raw <- read_csv(
+  "data/ACSDT5Y2024.B01003-Data.csv",
+  show_col_types = FALSE
+)
+
+glimpse(population_raw)
+```
+
+## 1.2 Inspect Population Variables
+
+```{r}
+population_raw %>%
+  select(GEO_ID, NAME, B01003_001E, B01003_001M) %>%
+  slice_head(n = 10)
+```
+
+## 1.3 Clean Population Data
+
+```{r}
+population_clean <- population_raw %>%
+  filter(str_detect(GEO_ID, "^1400000US36061")) %>%
+  transmute(
+    GEOID = str_remove(GEO_ID, "^1400000US"),
+    tract_name = NAME,
+    total_population = as.numeric(B01003_001E),
+    population_moe = as.numeric(B01003_001M)
+  )
+
+glimpse(population_clean)
+```
+
+## 1.4 Check Population Data
+
+```{r}
+population_clean %>%
+  summarise(
+    number_of_tracts = n(),
+    missing_population = sum(is.na(total_population)),
+    zero_population = sum(total_population == 0, na.rm = TRUE)
+  )
+```
+
+## 1.5 Save Clean Population Data
+
+```{r}
+write_csv(
+  population_clean,
+  "data/population_clean_vyp2105.csv"
+)
+```
+
+
+# 2. Poverty Data Import and Cleaning
+
+### 2.1 Import Poverty Data
+
+```{r}
+poverty_raw <- read_csv(
+  "data/ACSDT5Y2024.B17001-Data.csv",
+  show_col_types = FALSE
+)
+```
+
+### 2.2 Inspect Poverty Variables
+
+```{r}
+names(poverty_raw)
+
+poverty_raw %>%
+  select(
+    GEO_ID,
+    NAME,
+    B17001_001E,
+    B17001_001M,
+    B17001_002E,
+    B17001_002M
+  ) %>%
+  slice(1:5)
+```
+
+### 2.3 Clean Poverty Data
+
+```{r}
+poverty_clean <- poverty_raw %>%
+  filter(str_detect(GEO_ID, "^1400000US36061")) %>%
+  transmute(
+    GEOID = str_remove(GEO_ID, "^1400000US"),
+    tract_name = NAME,
+    poverty_total_original = B17001_001E,
+    below_poverty_original = B17001_002E,
+    poverty_total_moe_original = B17001_001M,
+    below_poverty_moe_original = B17001_002M,
+    poverty_total = readr::parse_number(
+      na_if(poverty_total_original, "-")
+    ),
+    below_poverty = readr::parse_number(
+      na_if(below_poverty_original, "-")
+    ),
+    poverty_rate = if_else(
+      !is.na(poverty_total) & poverty_total > 0 &
+        !is.na(below_poverty),
+      below_poverty / poverty_total * 100,
+      NA_real_
+    ),
+    poverty_total_moe = readr::parse_number(
+      na_if(poverty_total_moe_original, "-")
+    ),
+    below_poverty_moe = readr::parse_number(
+      na_if(below_poverty_moe_original, "-")
+    )
+  )
+
+glimpse(poverty_clean)
+```
+
+### 2.4, Check Poverty Data
+
+```{r}
+poverty_clean %>%
+  summarise(
+    number_of_tracts = n(),
+    missing_poverty_rate = sum(is.na(poverty_rate)),
+    minimum_poverty_rate = min(poverty_rate, na.rm = TRUE),
+    median_poverty_rate = median(poverty_rate, na.rm = TRUE),
+    maximum_poverty_rate = max(poverty_rate, na.rm = TRUE)
+  )
+```
+
+### 2.5 Save Clean Poverty Data
+
+```{r}
+write_csv(
+  poverty_clean,
+  "data/poverty_clean_vyp2105.csv"
+)
+```
+
+# 3. Median Household Income Data Import and Cleaning
+
+## 3.1 Import Median Household Income Data
+
+```{r}
+income_raw <- read_csv(
+  "data/ACSDT5Y2024.B19013-Data.csv",
+  show_col_types = FALSE
+)
+
+glimpse(income_raw)
+```
+
+## 3.2 Inspect Income Variables
+
+```{r}
+income_raw %>%
+  select(GEO_ID, NAME, B19013_001E, B19013_001M) %>%
+  slice_head(n = 10)
+```
+
+## 3.3 Clean Median Household Income Data
+
+```{r}
+income_clean <- income_raw %>%
+  filter(str_detect(GEO_ID, "^1400000US36061")) %>%
+  transmute(
+    GEOID = str_remove(GEO_ID, "^1400000US"),
+    tract_name = NAME,
+    income_original = B19013_001E,
+    income_moe_original = B19013_001M
+  ) %>%
+  mutate(
+    median_income = readr::parse_number(
+      na_if(income_original, "-")
+    ),
+    income_250k_plus = income_original == "250,000+",
+    income_moe = readr::parse_number(
+      if_else(
+        str_detect(income_moe_original, "^\\*+$"),
+        NA_character_,
+        income_moe_original
+      )
+    )
+  )
+
+glimpse(income_clean)
+```
+
+## 3.4 Check Median Household Income Data
+
+```{r}
+income_clean %>%
+  summarise(
+    number_of_tracts = n(),
+    missing_income = sum(is.na(median_income)),
+    top_coded_tracts = sum(income_250k_plus, na.rm = TRUE),
+    missing_income_moe = sum(is.na(income_moe)),
+    minimum_income = min(median_income, na.rm = TRUE),
+    maximum_income = max(median_income, na.rm = TRUE)
+  )
+```
+## 3.5 Save Clean Median Household Income Data
+
+```{r}
+write_csv(
+  income_clean,
+  "data/income_clean_vyp2105.csv"
+)
+```
+
+## 4. Household Crowding Data Import and Cleaning
+
+### 4.1 Import Household Crowding Data
+
+```{r}
+crowding_raw <- read_csv(
+  "data/ACSDT5Y2024.B25014-Data.csv",
+  show_col_types = FALSE
+)
+```
+
+### 4.2 Inspect Household Crowding Variables
+
+```{r}
+names(crowding_raw)
+
+crowding_raw %>%
+  filter(str_detect(GEO_ID, "^1400000US36061")) %>%
+  select(
+    GEO_ID, NAME,
+    B25014_001E,
+    B25014_005E, B25014_006E, B25014_007E,
+    B25014_011E, B25014_012E, B25014_013E
+  ) %>%
+  slice(1:5)
+```
+
+### 4.3 Clean Household Crowding Data
+
+```{r}
+crowding_clean <- crowding_raw %>%
+  filter(str_detect(GEO_ID, "^1400000US36061")) %>%
+  transmute(
+    GEOID = str_remove(GEO_ID, "^1400000US"),
+    tract_name = NAME,
+
+    total_occupied = readr::parse_number(
+      as.character(B25014_001E)
+    ),
+
+    owner_1_01_to_1_50 = readr::parse_number(
+      as.character(B25014_005E)
+    ),
+
+    owner_1_51_to_2_00 = readr::parse_number(
+      as.character(B25014_006E)
+    ),
+
+    owner_2_01_plus = readr::parse_number(
+      as.character(B25014_007E)
+    ),
+
+    renter_1_01_to_1_50 = readr::parse_number(
+      as.character(B25014_011E)
+    ),
+
+    renter_1_51_to_2_00 = readr::parse_number(
+      as.character(B25014_012E)
+    ),
+
+    renter_2_01_plus = readr::parse_number(
+      as.character(B25014_013E)
+    )
+  ) %>%
+  mutate(
+    overcrowded_households =
+      owner_1_01_to_1_50 +
+      owner_1_51_to_2_00 +
+      owner_2_01_plus +
+      renter_1_01_to_1_50 +
+      renter_1_51_to_2_00 +
+      renter_2_01_plus,
+
+    crowding_rate = if_else(
+      total_occupied > 0,
+      overcrowded_households / total_occupied * 100,
+      NA_real_
+    )
+  )
+
+glimpse(crowding_clean)
+```
+
+### 4.4 Check Household Crowding Data
+
+```{r}
+crowding_clean %>%
+  summarise(
+    number_of_tracts = n(),
+    missing_total_occupied = sum(is.na(total_occupied)),
+    missing_overcrowded_households =
+      sum(is.na(overcrowded_households)),
+    missing_crowding_rate = sum(is.na(crowding_rate)),
+    minimum_crowding_rate =
+      min(crowding_rate, na.rm = TRUE),
+    median_crowding_rate =
+      median(crowding_rate, na.rm = TRUE),
+    maximum_crowding_rate =
+      max(crowding_rate, na.rm = TRUE)
+  )
+```
+
+### 4.5 Save Clean Household Crowding Data
+
+```{r}
+write_csv(
+  crowding_clean,
+  "data/crowding_clean_vyp2105.csv"
+)
+```
+
+# 5. Census Tract Land Area
+
+## 5.1 Inspect Gazetteer File
+
+```{r}
+gazetteer_zip <- "data/2024_Gaz_tracts_national.zip"
+
+print(unzip(gazetteer_zip, list = TRUE))
+```
+
+## 5.2 Extract and Read Gazetteer File
+
+```{r}
+unzip(
+  gazetteer_zip,
+  exdir = "data"
+)
+
+gazetteer_raw <- readr::read_tsv(
+  "data/2024_Gaz_tracts_national.txt",
+  show_col_types = FALSE
+)
+
+names(gazetteer_raw)
+```
+
+## 5.3 Filter Manhattan Census Tracts and Calculate Land Area
+
+```{r}
+gazetteer_clean <- gazetteer_raw %>%
+  filter(str_starts(GEOID, "36061")) %>%
+  transmute(
+    GEOID = GEOID,
+    land_area_sqmi = ALAND_SQMI,
+    land_area_km2 = ALAND / 1000000
+  )
+
+# Check the cleaned data
+glimpse(gazetteer_clean)
+
+# Check number of Manhattan census tracts
+nrow(gazetteer_clean)
+
+# Check for missing land area
+sum(is.na(gazetteer_clean$land_area_km2))
+```
+
+## 5.4 Calculate Population Density
+
+```{r}
+population_density_clean <- population_clean %>%
+  left_join(gazetteer_clean, by = "GEOID") %>%
+  mutate(
+    population_density = total_population / land_area_km2
+  )
+
+# Check the resulting dataset
+glimpse(population_density_clean)
+
+# Check number of tracts
+nrow(population_density_clean)
+
+# Check missing population density
+sum(is.na(population_density_clean$population_density))
+
+# Summary of population density
+summary(population_density_clean$population_density)
+```
+
+## 5.5 Save Population Density Dataset
+
+```{r}
+write_csv(
+  population_density_clean,
+  "data/population_density_vyp2105.csv"
+)
+```
+
+
+# 6. Combine Socioeconomic Variables
+
+## 6.1 Merge All Socioeconomic Datasets
+
+```{r}
+socioeconomic_clean <- population_density_clean %>%
+  select(
+    GEOID,
+    tract_name,
+    total_population,
+    land_area_km2,
+    population_density
+  ) %>%
+  left_join(
+    poverty_clean %>%
+      select(GEOID, poverty_total, below_poverty, poverty_rate),
+    by = "GEOID"
+  ) %>%
+  left_join(
+    income_clean %>%
+      select(GEOID, median_income, income_250k_plus),
+    by = "GEOID"
+  ) %>%
+  left_join(
+    crowding_clean %>%
+      select(GEOID, total_occupied, overcrowded_households, crowding_rate),
+    by = "GEOID"
+  )
+
+# Inspect the combined dataset
+glimpse(socioeconomic_clean)
+
+# Check number of census tracts
+nrow(socioeconomic_clean)
+
+# Check for duplicate GEOIDs
+sum(duplicated(socioeconomic_clean$GEOID))
+```
+
+## 6.2 Save Combined Socioeconomic Dataset
+
+```{r}
+write_csv(
+  socioeconomic_clean,
+  "data/socioeconomic_clean_vyp2105.csv"
+)
+```
+
+## 6.3 Check Missing Values
+
+```{r}
+socioeconomic_clean %>%
+  summarise(
+    across(
+      c(
+        population_density,
+        poverty_rate,
+        median_income,
+        crowding_rate
+      ),
+      ~ sum(is.na(.x))
+    )
+  )
+```
+
+# 7. Census Tract Geographic Data
+
+## 7.1 Import and Prepare Census Tract Boundaries
+
+```{r}
+
+tract_boundaries_raw <- st_read(
+  "data/2020_Census_Tracts_20261207.geojson"
+)
+
+tract_boundaries_clean <- tract_boundaries_raw %>%
+  filter(boroname == "Manhattan") %>%
+  mutate(
+    GEOID = as.character(geoid)
+  ) %>%
+  select(
+    GEOID,
+    ctlabel,
+    nta2020,
+    ntaname,
+    cdta2020,
+    cdtaname,
+    geometry
+  )
+
+# Check the dataset
+nrow(tract_boundaries_clean)
+sum(duplicated(tract_boundaries_clean$GEOID))
+```
+
+## 7.2 Check Geographic Identifiers
+
+```{r}
+tract_boundaries_clean %>%
+  summarise(
+    total_tracts = n(),
+    missing_nta = sum(is.na(nta2020)),
+    missing_cdta = sum(is.na(cdta2020)),
+    unique_nta = n_distinct(nta2020),
+    unique_cdta = n_distinct(cdta2020)
+  )
+```
+
+# 8. Rodent Inspection Data
+
+## 8.1 Import Rodent Inspection Dataset
+
+```{r}
+rodent_raw <- read_csv(
+  "data/Rodent_Inspection_20261207.csv",
+  show_col_types = FALSE
+) %>%
+  clean_names()
+
+# Check dimensions
+dim(rodent_raw)
+
+# Inspect variables
+glimpse(rodent_raw)
+```
+
+## 8.2, Explore Rodent Inspection Data
+
+```{r}
+# Check inspection years
+rodent_raw %>%
+  mutate(inspection_date = mdy_hms(inspection_date)) %>%
+  count(year = year(inspection_date), sort = TRUE)
+
+# Check inspection results
+rodent_raw %>%
+  count(result, sort = TRUE)
+
+# Check inspection types
+rodent_raw %>%
+  count(inspection_type, sort = TRUE)
+
+# Check census tract information
+rodent_raw %>%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract)),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+```
+
+## 8.3, Check Boroughs and Census Tract Identifiers
+
+```{r}
+# Check how many records belong to each borough
+rodent_raw %>%
+  count(borough, sort = TRUE)
+
+# Keep Manhattan records only
+rodent_manhattan <- rodent_raw %>%
+  filter(str_to_upper(borough) == "MANHATTAN")
+
+# Check the Manhattan dataset
+nrow(rodent_manhattan)
+
+# Check missing and unique census tract values
+rodent_manhattan %>%
+  summarise(
+    total_records = n(),
+    missing_census_tract = sum(is.na(census_tract) | census_tract == ""),
+    unique_census_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+
+# Inspect census tract values
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(census_tract) %>%
+  print(n = 20)
+```
+
+## 8.4, Inspect Census Tract Identifier Format
+
+```{r}
+# Examine the structure and range of census tract identifiers
+rodent_manhattan %>%
+  summarise(
+    minimum_tract = min(census_tract, na.rm = TRUE),
+    maximum_tract = max(census_tract, na.rm = TRUE),
+    number_of_unique_tracts = n_distinct(census_tract, na.rm = TRUE)
+  )
+
+# Inspect the most frequent census tract identifiers
+rodent_manhattan %>%
+  count(census_tract, sort = TRUE) %>%
+  slice_head(n = 20)
+
+# Check whether census tract identifiers contain decimals
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(desc(census_tract)) %>%
+  print(n = 30)
+```
+
+## 8.5, Standardize and Validate Census Tract GEOIDs
+
+### 8.5.1, Prepare Manhattan Census Tract Boundaries
+
+```{r}
+# Keep only Manhattan census tract boundaries
+tract_boundaries_clean <- tract_boundaries_raw %>%
+  filter(boroname == "Manhattan") %>%
+  mutate(
+    GEOID = as.character(geoid)
+  ) %>%
+  select(
+    GEOID,
+    ctlabel,
+    nta2020,
+    ntaname,
+    cdta2020,
+    cdtaname,
+    geometry
+  )
+
+# Check the cleaned boundary dataset
+nrow(tract_boundaries_clean)
+
+sum(duplicated(tract_boundaries_clean$GEOID))
+
+tract_boundaries_clean %>%
+  summarise(
+    total_tracts = n(),
+    missing_GEOID = sum(is.na(GEOID)),
+    unique_GEOIDs = n_distinct(GEOID)
+  )
+```
+
+### 8.5.2, Inspect Rodent Census Tract Identifiers
+
+```{r}
+# Examine the most frequently reported census tract values
+rodent_manhattan %>%
+  count(census_tract, sort = TRUE) %>%
+  slice_head(n = 20)
+
+# Examine the distinct census tract identifiers
+rodent_manhattan %>%
+  distinct(census_tract) %>%
+  arrange(desc(census_tract)) %>%
+  print(n = 30)
+
+# Check the range and number of unique identifiers
+rodent_manhattan %>%
+  summarise(
+    minimum_tract = min(census_tract, na.rm = TRUE),
+    maximum_tract = max(census_tract, na.rm = TRUE),
+    number_of_unique_tracts = n_distinct(census_tract, na.rm = TRUE),
+    missing_tracts = sum(is.na(census_tract))
+  )
+```
+
+### 8.5.3, Standardize Rodent Census Tract Identifiers
+
+```{r}
+# Convert rodent census tract identifiers into standardized GEOIDs
+rodent_manhattan <- rodent_manhattan %>%
+  mutate(
+    tract_code = case_when(
+      is.na(census_tract) ~ NA_real_,
+      census_tract < 1000 ~ round(census_tract * 100),
+      TRUE ~ census_tract
+    ),
+    GEOID = if_else(
+      !is.na(tract_code),
+      paste0("36061", sprintf("%06d", as.integer(tract_code))),
+      NA_character_
+    )
+  )
+
+# Inspect the standardized identifiers
+rodent_manhattan %>%
+  select(census_tract, tract_code, GEOID) %>%
+  distinct() %>%
+  arrange(census_tract) %>%
+  print(n = 20)
+```
+
+### 8.5.4, Match Rodent Records to Census Tract Boundaries
+
+```{r}
+# Identify rodent records whose GEOIDs match Manhattan boundaries
+rodent_manhattan <- rodent_manhattan %>%
+  mutate(
+    geoid_matched = !is.na(GEOID) &
+      GEOID %in% tract_boundaries_clean$GEOID
+  )
+
+# Summarize GEOID matching results
+geoid_match_summary <- rodent_manhattan %>%
+  summarise(
+    total_records = n(),
+    records_with_geoid = sum(!is.na(GEOID)),
+    matched_records = sum(geoid_matched),
+    unmatched_records = sum(
+      !is.na(GEOID) & !geoid_matched
+    ),
+    records_without_geoid = sum(is.na(GEOID)),
+    match_percentage = round(
+      matched_records / records_with_geoid * 100, 2
+    )
+  )
+
+geoid_match_summary
+```
+
+### 8.5.5, Identify Unmatched Census Tracts
+
+```{r}
+# Examine census tract identifiers that did not match
+unmatched_tracts <- rodent_manhattan %>%
+  filter(!is.na(GEOID), !geoid_matched) %>%
+  count(census_tract, tract_code, GEOID, sort = TRUE)
+
+unmatched_tracts
+
+# Summarize unmatched identifiers
+unmatched_tracts %>%
+  summarise(
+    number_of_unmatched_tracts = n(),
+    records_in_unmatched_tracts = sum(n)
+  )
+```
+
+### 8.5.6, Create the Matched Rodent Dataset
+
+```{r}
+# Retain only rodent records successfully matched to Manhattan boundaries
+rodent_matched <- rodent_manhattan %>%
+  filter(geoid_matched)
+
+# Confirm the matched dataset
+rodent_matched %>%
+  summarise(
+    matched_records = n(),
+    unique_matched_tracts = n_distinct(GEOID),
+    missing_GEOIDs = sum(is.na(GEOID))
+  )
+
+# Save the matched rodent dataset
+write_csv(
+  rodent_matched,
+  "data/rodent_matched_vyp2105.csv"
+)
+```
+
+
+
+
+
+

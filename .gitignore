@@ -2,9 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
-
 .DS_Store
 data/rodent_inspect_ryd.csv
-Question8_Output.txt
-
 data/rodent_complaints_ryd.csv
