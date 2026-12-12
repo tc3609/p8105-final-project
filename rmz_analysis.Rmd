@@ -1,7 +1,6 @@
 ---
 title: "Rat Mitigation Zones and Rodent Activity in Manhattan"
-author: "Risa Dickerman"
-date: "2026-12-06"
+
 output: html_document
 ---
 
