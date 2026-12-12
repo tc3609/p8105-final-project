@@ -19,6 +19,8 @@ complaints_final = readRDS("data/complaints_clean.rds")
 inspections_final = readRDS("data/inspections_clean.rds")
 ```
 
+## Introduction
+
 We examine how 311 rat sighting complaints correspond to inspection-confirmed rat activity in Manhattan between 2014 and 2024. Inspection positivity is the percentage of eligible initial inspections that failed for rat activity, including those that also failed for another reason. Eligible inspections include these failures and passed inspections; failures for other reasons alone are excluded.
 
 ```{r geographic_data, include=FALSE}
