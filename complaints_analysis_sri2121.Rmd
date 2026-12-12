@@ -97,7 +97,7 @@ map_palette = colorFactor(unname(map_colors), levels = names(map_colors))
 
 ```{r discrepancy_map}
 leaflet(map_data, width = "100%", height = 600) |>
-  addProviderTiles(providers$Esri.WorldStreetMap) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
   setView(lng = -73.97, lat = 40.78, zoom = 11) |>
   addCircleMarkers(lng = ~map_lon, lat = ~map_lat,
                    radius = ~marker_radius,
