@@ -157,8 +157,9 @@ ggplot(aes(x = year, y =rat_per_district)) +
     y = "Number of Rat Reports / Districts",
     color= "RMZ Satus") +
   viridis::scale_color_viridis(
-    name = "count",
-    discrete = TRUE)+
+    name = "RMZ Status",
+    discrete = TRUE,
+    labels = c("Within RMZ", "Outside RMZ"))+
   theme_bw() +
   theme(legend.position = "bottom")
 
@@ -167,7 +168,7 @@ ggplot(aes(x = year, y =rat_per_district)) +
 From 2023 onward, there is a clear difference in the number of rodent reports per community district within and outside the Rat Mitigation Zones. While reports within RMZs decrease substantially after 2024, reports in non-RMZ areas decrease only slightly. Monthly linear regressions were performed to further compare these rates of decline.
 
 
-# Comparison of Monthly Reporting Trends
+## Comparison of Monthly Reporting Trends
 
 ```{r rmz in/out comparison }
 #Rat observations within the rat mitigation zone
@@ -226,7 +227,8 @@ fit_rmz_in_out =
     "P-Value" = "p.value",
     "RMZ Status" = "group"
   ) |> 
-  select(c("RMZ Status", "Monthly Slope", "Standard Error", "P-Value"))
+  filter(OLS == "month_iteration") |> 
+  select(c("RMZ Status", "Monthly Slope", "Standard Error", "P-Value")) 
 ```
 
 The following table compares monthly rodent reporting trends within and outside RMZs.
@@ -234,9 +236,7 @@ The following table compares monthly rodent reporting trends within and outside 
 fit_rmz_in_out|> 
   knitr::kable(digits = 3)
 ```
-The regression analysis illustrates a difference in the rate of decline in rodent reports over time. While districts within RMZs had an estimated monthly slope of `r round(fit_rmz_in[2,2],3)`, districts outside RMZs had an estimated slope of `r round(fit_rmz_out[2,2],3)`. This analysis, alongside the graphical comparison, suggests a steeper decline in reported rodent activity within the mitigation zones.
-
-The regression analysis illustrates a difference in the rate of decline in rodent reports over time. Within RMZs, monthly rodent reports per community district decreased by an estimated `r round(fit_rmz_in[2,2],3)` reports for each additional month, compared with `r round(fit_rmz_out[2,2],3)` reports outside RMZs. Both trends were statistically significant (p < 0.05), with the estimated rate of decline within RMZs approximately `r round(fit_rmz_in[2,2]/ fit_rmz_out[2,2],3)` times that observed outside the mitigation zones.
+The regression analysis illustrates a difference in the rate of decline in rodent reports over time. Within RMZs, monthly rodent reports per community district decreased by an estimated `r abs(round(fit_rmz_in[2,2],3))` reports for each additional month, compared with `r abs(round(fit_rmz_out[2,2],3))` reports outside RMZs. Both trends were statistically significant (p < 0.05), with the estimated rate of decline within RMZs approximately `r round(fit_rmz_in[2,2]/ fit_rmz_out[2,2],3)` times that observed outside the mitigation zones.
 
 ## Rodent Activity Before and After RMZ Implementation
 
@@ -393,7 +393,7 @@ after_p
 ```
 Following RMZ implementation, reported rodent activity decreased across several neighborhoods. East Harlem experienced a particularly substantial decline, reversing its previously increasing trend. Central Harlem also experienced a considerable reduction, continuing its gradual decline from its peak in 2021.
 
-# Geographic Distribution of Rodent Reports
+## Geographic Distribution of Rodent Reports
 The maps below compare the geographic distribution of rodent reports in 2021 and 2025, approximately two years before and after RMZ implementation. Red represents reports before implementation, while blue represents reports afterward.
 ```{r}
 leafsync::sync(prev_geog, aft_geog)
@@ -457,7 +457,8 @@ fit_rmz_prev_aft =
     "Statistic" = "statistic",
     "P-Value" = "p.value",
     "Time Period" = "group"
-  ) |> 
+  )|> 
+  filter(OLS == "month_iteration")  |> 
   select(c("Time Period", "Monthly Slope", "Standard Error", "P-Value"))
 ```
 
