@@ -36,9 +36,9 @@ Explore neighborhood-level rodent hotspots, interactive maps, population-adjuste
 
 Examine patterns in publicly reported rodent complaints and official inspection records.
 
-### [Additional Rodent Activity Analysis](p8105_final_project_vyp2105.html)
+### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
 
-Explore additional patterns and findings related to rodent activity.
+Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
 
 ### [Temporal Trends](temporal_trends.html)
 
