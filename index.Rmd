@@ -87,7 +87,7 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 <div class="analysis-card">
   <h3>Rat Mitigation Zones</h3>
   <p>Examine reported rodent activity within and outside designated Rat Mitigation Zones (RMZs) and assess changes in complaint patterns following their implementation.</p>
-  <a href="./RMZ_Analysis/rmz_analysis.html">Explore analysis →</a>
+  <a href="./rmz_analysis/rmz_analysis.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
