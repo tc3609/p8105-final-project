@@ -900,7 +900,6 @@ The rodent inspection dataset contains 285,321 inspection records from 2020 thro
 
 There were 5,679 records with missing census tract identifiers. After standardizing the available tract identifiers, 277,803 records were matched to census tract GEOIDs, while 1,839 records remained unmatched. These unmatched records represent a limitation in the geographic linkage and should be considered when interpreting the results.
 
-
 # 9. Integration and Exploratory Analysis
 
 ## 9.1 Combining Rodent Activity and Socioeconomic Data
@@ -981,6 +980,8 @@ analysis_data %>%
 
 ```
 -->
+
+# Data Analysis
 
 ## Descriptive Statistics
 
