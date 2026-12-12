@@ -9,12 +9,12 @@ navbar:
       menu:
         - text: "Geographic Analysis"
           href: geographic_analysis.html
-        - text: "Complaints and Inspections"
-          href: complaints_analysis_sri2121.html
         - text: "Socioeconomic and Population Density Analysis"
           href: socioeconomic_analysis.html
-        - text: "Temporal Trends"
-          href: temporal_trends.html
+        - text: "Complaints and Inspections"
+          href: complaints_analysis_sri2121.html
+        - text: "Temporal Patterns"
+          href: temporal_analysis.html
         - text: "Rat Mitigation Zones"
           href: rmz_analysis.html
   right:

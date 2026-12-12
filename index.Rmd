@@ -40,17 +40,13 @@ Explore the relationship between population density, poverty, household income, 
 
 Examine patterns in publicly reported rodent complaints and official inspection records.
 
-### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
-
-Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
-
-### [Temporal Trends](temporal_trends.html)
-
-Investigate changes in rodent activity over time, including seasonal patterns.
-
 ### [Rat Mitigation Zone Analysis](rmz_analysis.html)
 
 Evaluate rodent activity in relation to designated Rat Mitigation Zones.
+
+### [Temporal Patterns](temporal_analysis.html)
+
+Investigate changes in rodent activity over time, including seasonal patterns.
 
 # Data Sources
 
