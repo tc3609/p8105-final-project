@@ -11,11 +11,12 @@ output: github_document
 ```{r libraries}
 library(tidyverse)
 library(plotly)
+library(leaflet)
 ```
 
 ## Data Load in
 
-```{r load in data}
+```{r load in data, message = FALSE, warning = FALSE}
 # Original data initial processing
 rodents_o = 
   read_csv(file = "./data/rodent_complaints.csv",
@@ -82,7 +83,7 @@ rmz_district = c(3, 3, 3,
                       11)
 
 
-rmz_zip_codes = list(c(10002, 100038), 10009, 10013, 
+rmz_zip_codes = list(c(10002, 10003), 10009, 10013, 
                   c(10025,10032), 10027, c(10031, 10115),
                   c(10026, 10027, 10030, 10037, 10039),
                   c(10029, 10035))
@@ -95,7 +96,7 @@ rmz = tibble(rmz_dist_names, rmz_district, rmz_zip_codes) |>
 
 ## Comparing rodent activity in and outside the RMZ areas post creation (July 2023)
 
-```{r error = FALSE}
+```{r  message = FALSE, warning = FALSE}
 #Rodent reports in RMZ
 rmz_comp_in = 
   rodents_one |> 
@@ -113,7 +114,7 @@ rmz_comp_in =
 rmz_comp_out = 
   rodents_one |> 
   filter(
-    monthyear >= 202301,,
+    monthyear >= 202301,
     !(dist_id %in% pull(rmz, rmz_district))
     ) |> 
   group_by(year) |> 
@@ -131,7 +132,7 @@ rmz_compared =
   filter(!is.na(count)) |> 
   group_by(rmz_status) |> 
   mutate(
-    rat_per_zip = count/ mean(n_dist_id),
+    rat_per_district = count/ mean(n_dist_id),
     year = as.numeric(year)
   ) |> 
   ungroup() |> 
@@ -153,13 +154,13 @@ dist_id_out =
 
 ## Plot of rat reports over the years between rat mitigation zones and non rat mitigation zones
 rmz_compared |>       
-ggplot(aes(x = year, y =rat_per_zip)) +
+ggplot(aes(x = year, y =rat_per_district)) +
   geom_point(aes(color = rmz_status)) +
   geom_smooth(aes(color = rmz_status), se= FALSE) +
   labs(
-    title = "Rat Reports per Zip Code vs RMZ-Status over The Years",
+    title = "Rat Reports Per District vs RMZ-Status Over The Years",
     x = "Year",
-    y = "Number of Rat Reports / Zip code",
+    y = "Number of Rat Reports / Districts",
     color= "RMZ Satus") +
   viridis::scale_color_viridis(
     name = "count",
@@ -190,12 +191,12 @@ rmz_comp_in_lm =
     dist_id %in% pull(rmz, rmz_district)
     ) |> 
   mutate(
-    n_zip = n_distinct(dist_id)
+    n_district = n_distinct(dist_id)
     ) |> 
   group_by(monthly_up) |> 
   summarize(
-    rat_counts_in = n()/mean(n_zip),
-    n_zip = n_distinct(rmz_district)
+    rat_counts_in = n()/mean(n_district),
+    n_district = n_distinct(rmz_district)
   ) |> 
   drop_na()
 
@@ -215,18 +216,27 @@ rmz_comp_out_lm =
   group_by(monthly_up) |> 
   summarize(
     rat_counts_out = n()/mean(n_dist_id),
-    n_zip = n_distinct(rmz_district)
+    n_district = n_distinct(rmz_district)
   )
 
 fit_rmz_out = lm(rat_counts_out ~ monthly_up, data =rmz_comp_out_lm ) |> 
   broom::tidy()
 
+```
 
+The coefficient table for the rat sightings vs months of districts within these zones:
+```{r}
 fit_rmz_in |> 
   knitr::kable()
+```
+
+The coefficient table for the rat sightings vs months of districts outside these zones:
+```{r}
 fit_rmz_out |> 
   knitr::kable()
 ```
+
+
 
 From this regression analysis it is clear there is a steep difference in the decrease of rat populations over time. While the rat mitigation zone had a decrease of `r round(fit_rmz_in[2,2],3)`, areas outside the RMZ had only a `r round(fit_rmz_out[2,2],3)`. This analysis alongside the graphical rendering illustrates the steepness of this effect and how rat mitigation zones are much more effective at decreasing the rat population from unhealthy heights to more manageable populations than their control areas. While this effect can mostly be attributed to the RMZ efforts by the government, there are some important factors to keep in mind. This difference in rates might be de to the poverty in the area, geographic factors that might make non RMZ areas less amenable to rats (e.g., no access to the waterfront, sparse parks for buroughing), amount of restaurants, etc. 
 
@@ -234,10 +244,10 @@ To fully evaluate whether RMZs are truly impacting the rat population, we will c
 
 ## Examine before-and-after rodent activity. 
 
-```{r rmz before and after plot}
+```{r rmz before and after histogram}
 #Before Plot
 
-prev_p=
+prev_data=
   rodents_one |> 
   filter(
     dist_id %in% pull(rmz, rmz_district),
@@ -263,6 +273,10 @@ prev_p=
       `10035` = "East Harlem",
       .default = "Other"
     ))  |> 
+  filter(neighborhood != "Other")
+
+prev_p = 
+  prev_data |> 
   group_by(year) |> 
   count(neighborhood) |> 
   mutate(
@@ -274,14 +288,14 @@ prev_p=
     neighborhood = fct_reorder(neighborhood, n, .desc = FALSE)
   ) |> 
   plot_ly(x = ~year, y = ~n, color = ~neighborhood, type = "bar", colors = "viridis") |> 
-  layout(xaxis = list(title = "Neighborhood"),
-         yaxis = list(title = "Rat Sitings"),
-         legend = list(title = list(text = "Number Gradient")),
+  layout(xaxis = list(title = "Year"),
+         yaxis = list(title = "Rat Sightings"),
+         legend = list(title = list(text = "Neighborhoods")),
          title = "Rodent Sightings per Neighborhood Before RMZ")
   
 
 # After Plot
-aft_p=
+aft_data=
   rodents_one |> 
   filter(
     dist_id %in% pull(rmz, rmz_district),
@@ -308,6 +322,10 @@ aft_p=
       .default = "Other"
     ))  |> 
   group_by(year) |> 
+  filter(neighborhood != "Other")
+
+after_p =
+  aft_data |> 
   count(neighborhood) |> 
   mutate(
     year = as.numeric(year),
@@ -315,16 +333,122 @@ aft_p=
       year %in% 2023 ~5,
       year %in% 2024:2025 ~ 12,
       year %in% 2026 ~ 11),
-   n = n/ n_months,
+    n = n/ n_months,
     neighborhood = fct_reorder(neighborhood, n, .desc = FALSE)
   ) |> 
   plot_ly(x = ~year, y = ~n, color = ~neighborhood, type = "bar", colors = "viridis") |> 
-  layout(xaxis = list(title = "Neighborhood"),
-         yaxis = list(title = "Rat Sitings"),
-         legend = list(title = list(text = "Number Gradient")),
+  layout(xaxis = list(title = "Year"),
+         yaxis = list(title = "Rat Sightings"),
+         legend = list(title = list(text = "Neighborhood")),
          title = "Rodent Sightings per Neighborhood After RMZ")
-  
-prev_p
-aft_p
+
 ```
+
+```{r r rmz before and after geography plot, message = FALSE, warning = FALSE}
+#Prev Geog
+prev_geog=
+  prev_data |> 
+  filter(year =="2021") |> 
+  leaflet() |> 
+  addTiles() |> 
+  addCircleMarkers(
+    lng = ~longitude,
+    lat = ~ latitude,
+    radius = 0.1,
+    fillOpacity = 0.3,
+    color = "red"
+  )
+
+
+# After Geog
+aft_geog=
+  aft_data |> 
+  filter(year =="2025") |> 
+  leaflet() |> 
+  addTiles() |> 
+  addCircleMarkers(
+    lng = ~longitude,
+    lat = ~ latitude,
+    radius = 0.1,
+    fillOpacity = 0.3
+  )
+```
+
+
+
+To examine this change two plots were created, one looking at rat sightings of different neighborhoods leading up to the creation of these zones in both histogram and mapping , and one afterwards.
+Before zones were established:
+```{r}
+prev_p
+```
+
+It can be seen that there was a steep increase for most neighborhoods preceding 2020 reaching a relative peak in 2021, where it continued to hold similar ratios going into 2022. Ah exception to this leveling off trend was East Harlem which still continued to dramatically climb. Since the zones were established in mid 2023, a record of rat sightings were maintained up until the month preceding it, The rat count therefore does not encapsulate the year a a whole and is not entirely reflective of the trend. However, as only seven months of the twelve were accounted for and sightings seemed to be approaching the preceding years numbers (with East Harlem almost matching the previous years high). 
+
+At this point the researchers move on to showing the effects after the introduction.
+
+After zones were established:
+```{r}
+after_p
+```
+From July 2023 onward the rat populations seem to fall under reasonable levels once again when correlating rat population with rat sightings. With East Harlem having the largest drop, it is apparent that the creation of these zones has completely reversed the trends in this neighborhood bringing it down to pre-pandemic levels. Again it must be stated that 2026 still has one more month left in the year so the encapsulation is not complete, possibly leading to lower valuation. Similarly, 2023 only counts July onward for this illustration and does not totally encapsulate the true number of rat sightings.
+
+An additional display shows the rat sightings on a map two before and two years after the zone creation. This comparison tool allows the viewer to get a more birds eye view of the extent of these policy impacts. The left column shows counts previous and are highlighted in red, while blue represents after counts and are in blue.
+```{r}
+leafsync::sync(prev_geog, aft_geog)
+```
+
+
+##  LR comparison RMZ Before / After
+
+```{r rmz before and after linear regression}
+#linear regression_ before July 2023
+prev_rmz = 
+  rodents_one |> 
+  filter(
+    dist_id %in% pull(rmz, rmz_district),
+    monthyear <=202307) |> 
+    mutate(
+    n_dist_id = n_distinct(dist_id)
+    ) |> 
+  group_by(monthly_up) |> 
+  summarize(
+    rat_counts_out = n()/mean(n_dist_id),
+    n_district = n_distinct(rmz_district)
+  )
+
+fit_rmz_prev = lm(rat_counts_out ~ monthly_up, data =prev_rmz) |> 
+  broom::tidy()
+  
+#linear regression_ after July 2023
+aft_rmz = 
+  rodents_one |> 
+  filter(
+    dist_id %in% pull(rmz, rmz_district),
+    monthyear >=202308) |> 
+    mutate(
+    n_dist_id = n_distinct(dist_id)
+    ) |> 
+  group_by(monthly_up) |> 
+  summarize(
+    rat_counts_out = n()/mean(n_dist_id),
+    n_district = n_distinct(rmz_district)
+  )
+
+fit_rmz_aft = lm(rat_counts_out ~ monthly_up, data =aft_rmz ) |> 
+  broom::tidy()
+```
+The table below shows predictor coefficients for the period before the zones:
+```{r}
+fit_rmz_prev |> 
+  knitr::kable()
+```
+
+While below shows the same material after the creation of the zones:
+```{r}
+fit_rmz_aft |> 
+  knitr::kable()
+```
+
+With the implementation of RMZs, it is evident through graphical and regression analysis that these policies have had an impact on the rat's populations in these areas. Previous to the initiation of this curtailing measure, the populations in these areas had be increasing on average by a rate of `r fit_rmz_prev[2,2]` rat sightings / year over all the districts observed. After the introduction however, there was a steady decrease of  `r fit_rmz_aft[2,2]` rat sightings / year. Visually the area with the most impact was Central Harlem where the year afterwards the drop is approaching a logarithmic deescalation. Previous to that, Central Harlem had reached a peak in 2021 and seemed to be slightly decreasing before hand. The most extreme stoppage in rat count seems to be in East Harlem where previous to the RMZ, the rat population was rapidly expanding to a high of 114 reports. After which, the rats had a steady decrease.
+
 
