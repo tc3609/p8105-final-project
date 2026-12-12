@@ -205,7 +205,7 @@ complaints_summary |>
   )
 ```
 
-In 2025, Manhattan recorded 8,631 rodent-related complaints through the NYC 311 system. Rat sightings accounted for the majority of complaints (61.07%), followed by signs of rodents (21.96%) and conditions attracting rodents (13.76%). Mouse sightings accounted for only 3.21% of complaints. Since rat sightings make up the largest category, we will examine their geographic distribution separately when comparing reported complaints with official inspection results.
+Rat sightings accounted for 61.07% of rodent complaints, followed by signs of rodents (21.96%). We examine direct rat sightings separately to assess whether they better reflect inspection-confirmed rat activity.
 
 ```{r check_coordinates, include=FALSE}
 complaints_clean |>
@@ -720,7 +720,7 @@ neighborhood_comparison |>
   )
 ```
 
-```{r inspection_comparison_data}
+```{r inspection_comparison_data, include=FALSE}
 inspection_comparison =
   neighborhood_comparison |>
   filter(
@@ -830,6 +830,8 @@ inspection_comparison |>
     panel.grid.minor = element_blank()
   )
 ```
+
+## Investigation of East Harlem (North)
 
 ```{r east_harlem_complaints}
 east_harlem_complaints =
@@ -1108,8 +1110,6 @@ correlation_df |>
 
 After excluding East Harlem (North), the Pearson correlation between total rodent complaints and confirmed rat activity increased from 0.0769 to 0.2121, while the Spearman correlation increased from 0.5855 to 0.6336. Correlations based on rat sightings remained relatively unchanged. These results suggest that East Harlem influences the relationship between total complaint counts and confirmed rat activity, but the overall positive rank association remains consistent.
 
-# Interactive Hotspot Maps
-
 ```{r interactive_map_data, include=FALSE}
 interactive_map_df =
   neighborhood_summary |>
@@ -1183,7 +1183,6 @@ interactive_map_df =
 ```
 
 ## Interactive Neighborhood Hotspot Map
-
 
 ```{r interactive_hotspot_map}
 leaflet(
