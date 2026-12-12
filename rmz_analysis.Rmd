@@ -2,7 +2,7 @@
 title: "rmz_analysis"
 author: "Risa Dickerman"
 date: "2026-12-06"
-output: html_document
+output: github_document
 ---
 # RMZ Analysis for Impact on Rat and Rodent Populations
 
@@ -19,7 +19,7 @@ library(leaflet)
 ```{r load in data, message = FALSE, warning = FALSE}
 # Original data initial processing
 rodents_o = 
-  read_csv(file = "./data/rodent_complaints_ryd.csv",
+  read_csv(file = "./data/rodent_complaints.csv",
   na = c(".", "NA", "")) |> 
   janitor::clean_names() |> 
   filter(!(borough %in% c("BROOKLYN", "BRONX", "STATEN ISLAND", "QUEENS"))) |> 
@@ -64,7 +64,7 @@ problem_detail_formerly_descriptor != "Condition Attracting Rodents") |>
 
 rodents_one
 ```
-In this data set there were several cases where dates were filed incorrectly displaying values in 2049 and 2036. I have removed those by filtering to equal and lower values of 2026. Additionally, there are counts previous to 2020, I similarly have removed these to ensure only the designated 2020-2026 dataset is accounted for. The data has been updated to include November of 2026. While I will use this year in the analysis to get a more comprehensive view of the trends, it must be accounted for that rat counts will be smaller for 2026 since there is still 1 month left in the year. 
+In this data set there were `r nrow(dup_cases)` instances of duplicated cases. This could be due to the surveyor not finding rats on the first time around and coming back and finding rats. There were also several cases where dates were filed incorrectly displaying values in 2049 and 2036. I have removed those by filtering to equal and lower values of 2026. Additionally, there are counts previous to 2020, I similarly have removed these to ensure only the designated 2020-2026 dataset is accounted for. The data has been updated to include November of 2026. While I will use this year in the analysis to get a more comprehensive view of the trends, it must be accounted for that rat counts will be smaller for 2026 since there is still 1 month left in the year. 
 
 
 ## RMZ Zones
@@ -341,6 +341,7 @@ after_p =
          yaxis = list(title = "Rat Sightings"),
          legend = list(title = list(text = "Neighborhood")),
          title = "Rodent Sightings per Neighborhood After RMZ")
+
 ```
 
 ```{r r rmz before and after geography plot, message = FALSE, warning = FALSE}
@@ -449,4 +450,5 @@ fit_rmz_aft |>
 ```
 
 With the implementation of RMZs, it is evident through graphical and regression analysis that these policies have had an impact on the rat's populations in these areas. Previous to the initiation of this curtailing measure, the populations in these areas had be increasing on average by a rate of `r fit_rmz_prev[2,2]` rat sightings / year over all the districts observed. After the introduction however, there was a steady decrease of  `r fit_rmz_aft[2,2]` rat sightings / year. Visually the area with the most impact was Central Harlem where the year afterwards the drop is approaching a logarithmic deescalation. Previous to that, Central Harlem had reached a peak in 2021 and seemed to be slightly decreasing before hand. The most extreme stoppage in rat count seems to be in East Harlem where previous to the RMZ, the rat population was rapidly expanding to a high of 114 reports. After which, the rats had a steady decrease.
+
 
