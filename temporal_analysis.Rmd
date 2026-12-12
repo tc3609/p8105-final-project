@@ -1,5 +1,5 @@
 ---
-title: "Temporal Patterns in Rodent Complaints (2014–2024)"
+title: "Temporal Patterns in Rodent Complaints"
 author: "Tiffany Lam"
 output:
   html_document:
