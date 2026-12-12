@@ -4,12 +4,12 @@ author: "Tiffany Lam"
 output: html_document
 ---
 
-```{r}
+```{r setup, message = FALSE, warning = FALSE}
 library(tidyverse)
 library(plotly)
 ```
 
-```{r}
+```{r, message = FALSE, warning = FALSE}
 rodent_2010_2019 =
   read_csv(
     "data/rodent_complaints_2010_to_2019.csv"
@@ -29,7 +29,7 @@ rodent_2010_2019 =
   )
 ```
 
-```{r}
+```{r, message = FALSE, warning = FALSE}
 rodent_2020_present =
   read_csv(
     "data/rodent_complaints_2020_to_present.csv"
@@ -49,7 +49,7 @@ rodent_2020_present =
   )
 ```
 
-```{r}
+```{r, message = FALSE, warning = FALSE}
 rodent_complaints = 
   bind_rows(rodent_2010_2019, rodent_2020_present) |> 
   filter(
