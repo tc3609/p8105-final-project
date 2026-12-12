@@ -28,17 +28,21 @@ In this project, we combine NYC 311 rodent complaints, official rodent inspectio
 
 # Explore Our Analyses
 
-### [Geographic Distribution and Socioeconomic Factors](geographic_analysis.html)
+### [Geographic Distribution and Neighborhood-Level Patterns](geographic_analysis.html)
 
-Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and socioeconomic associations.
+Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.
+
+### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
+
+Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
 
 ### [Complaints and Inspections](complaints_analysis_sri2121.html)
 
 Examine patterns in publicly reported rodent complaints and official inspection records.
 
-### [Additional Rodent Activity Analysis](p8105_final_project_vyp2105.html)
+### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
 
-Explore additional patterns and findings related to rodent activity.
+Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
 
 ### [Temporal Trends](temporal_trends.html)
 
@@ -53,6 +57,7 @@ Evaluate rodent activity in relation to designated Rat Mitigation Zones.
 - [NYC 311 Service Requests (2010–2019)](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-2019/76ig-c548/about_data)
 
 - [NYC 311 Service Requests (2020–Present)](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data)
+    
 
 - [NYC Rodent Inspection Data](https://data.cityofnewyork.us/Health/Rodent-Inspection/p937-wjvj/about_data)
 
@@ -63,6 +68,8 @@ Evaluate rodent activity in relation to designated Rat Mitigation Zones.
 - [U.S. Census Bureau – American Community Survey (ACS) 5-Year Data](https://www.census.gov/data/developers/data-sets/acs-5year.html)
 
 - [NYC 2020 Census Tracts](https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about_data)
+
+- [U.S. Census Bureau – 2024 Census Gazetteer Files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html)
 
 # Project Team
 

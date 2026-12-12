@@ -1,13 +1,28 @@
 ---
-title: "Socioeconomic Analysis"
+title: "Socioeconomic and Population Density Associations with Rodent Activity in Manhattan"
 author: "Vidhi Patel"
-date: "2026-12-07"
-output: html_document
+date: "2026-12-12"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    code_folding: hide
 ---
 
+# Introduction
+
+This section examines the relationship between socioeconomic characteristics, population density, and rodent activity across Manhattan census tracts from 2020–2024. We focus on population density, poverty, median household income, and household crowding to identify factors associated with differences in rodent activity.
+
+# Data Preparation
+
+We analyzed 285,321 NYC rodent inspection records from 2020–2024 and combined them with socioeconomic data from the 2020–2024 American Community Survey (ACS). Population, poverty, median household income, and household crowding measures were obtained at the census-tract level. Population density was calculated using population estimates and land area from the 2024 Census Gazetteer. The datasets were linked using census tract GEOIDs, resulting in 310 Manhattan census tracts, of which 305 had available rodent activity rates.
+
+
+<!--
 # Setup
 
-```{r}
+```{r, include=FALSE}
 library(tidyverse)
 library(janitor)
 library(sf)
@@ -19,7 +34,7 @@ library(lubridate)
 
 ## 1.1, Import Population Data
 
-```{r}
+```{r, include=FALSE}
 population_raw = read_csv(
   "data/ACSDT5Y2024.B01003-Data.csv",
   show_col_types = FALSE
@@ -30,7 +45,7 @@ glimpse(population_raw)
 
 ## 1.2, Inspect Population Variables
 
-```{r}
+```{r, include=FALSE}
 population_raw %>%
   select(GEO_ID, NAME, B01003_001E, B01003_001M) %>%
   slice_head(n = 10)
@@ -38,7 +53,7 @@ population_raw %>%
 
 ## 1.3, Clean Population Data
 
-```{r}
+```{r, include=FALSE}
 population_clean = population_raw %>%
   filter(str_detect(GEO_ID, "^1400000US36061")) %>%
   transmute(
@@ -53,7 +68,7 @@ glimpse(population_clean)
 
 ## 1.4, Check Population Data
 
-```{r}
+```{r, include=FALSE}
 population_clean %>%
   summarize(
     number_of_tracts = n(),
@@ -64,7 +79,7 @@ population_clean %>%
 
 ## 1.5, Save Clean Population Data
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   population_clean,
   "data/population_clean_vyp2105.csv"
@@ -77,7 +92,7 @@ The population dataset includes 310 Manhattan census tracts, with no missing pop
 
 ### 2.1 Import Poverty Data
 
-```{r}
+```{r, include=FALSE}
 poverty_raw <- read_csv(
   "data/ACSDT5Y2024.B17001-Data.csv",
   show_col_types = FALSE
@@ -86,7 +101,7 @@ poverty_raw <- read_csv(
 
 ### 2.2 Inspect Poverty Variables
 
-```{r}
+```{r, include=FALSE}
 names(poverty_raw)
 
 poverty_raw %>%
@@ -103,7 +118,7 @@ poverty_raw %>%
 
 ### 2.3 Clean Poverty Data
 
-```{r}
+```{r, include=FALSE}
 poverty_clean <- poverty_raw %>%
   filter(str_detect(GEO_ID, "^1400000US36061")) %>%
   transmute(
@@ -138,7 +153,7 @@ glimpse(poverty_clean)
 
 ### 2.4, Check Poverty Data
 
-```{r}
+```{r, include=FALSE}
 poverty_clean %>%
   summarise(
     number_of_tracts = n(),
@@ -151,7 +166,7 @@ poverty_clean %>%
 
 ### 2.5 Save Clean Poverty Data
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   poverty_clean,
   "data/poverty_clean_vyp2105.csv"
@@ -164,7 +179,7 @@ The poverty dataset includes 310 Manhattan census tracts, with eight missing pov
 
 ## 3.1 Import Median Household Income Data
 
-```{r}
+```{r, include=FALSE}
 income_raw <- read_csv(
   "data/ACSDT5Y2024.B19013-Data.csv",
   show_col_types = FALSE
@@ -175,7 +190,7 @@ glimpse(income_raw)
 
 ## 3.2 Inspect Income Variables
 
-```{r}
+```{r, include=FALSE}
 income_raw %>%
   select(GEO_ID, NAME, B19013_001E, B19013_001M) %>%
   slice_head(n = 10)
@@ -183,7 +198,7 @@ income_raw %>%
 
 ## 3.3 Clean Median Household Income Data
 
-```{r}
+```{r, include=FALSE}
 income_clean <- income_raw %>%
   filter(str_detect(GEO_ID, "^1400000US36061")) %>%
   transmute(
@@ -211,7 +226,7 @@ glimpse(income_clean)
 
 ## 3.4 Check Median Household Income Data
 
-```{r}
+```{r, include=FALSE}
 income_clean %>%
   summarise(
     number_of_tracts = n(),
@@ -224,7 +239,7 @@ income_clean %>%
 ```
 ## 3.5 Save Clean Median Household Income Data
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   income_clean,
   "data/income_clean_vyp2105.csv"
@@ -237,7 +252,7 @@ Median household income varies considerably across Manhattan census tracts. Twel
 
 ### 4.1 Import Household Crowding Data
 
-```{r}
+```{r, include=FALSE}
 crowding_raw <- read_csv(
   "data/ACSDT5Y2024.B25014-Data.csv",
   show_col_types = FALSE
@@ -246,7 +261,7 @@ crowding_raw <- read_csv(
 
 ### 4.2 Inspect Household Crowding Variables
 
-```{r}
+```{r, include=FALSE}
 names(crowding_raw)
 
 crowding_raw %>%
@@ -262,7 +277,7 @@ crowding_raw %>%
 
 ### 4.3 Clean Household Crowding Data
 
-```{r}
+```{r, include=FALSE}
 crowding_clean <- crowding_raw %>%
   filter(str_detect(GEO_ID, "^1400000US36061")) %>%
   transmute(
@@ -318,7 +333,7 @@ glimpse(crowding_clean)
 
 ### 4.4 Check Household Crowding Data
 
-```{r}
+```{r, include=FALSE}
 crowding_clean %>%
   summarise(
     number_of_tracts = n(),
@@ -337,7 +352,7 @@ crowding_clean %>%
 
 ### 4.5 Save Clean Household Crowding Data
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   crowding_clean,
   "data/crowding_clean_vyp2105.csv"
@@ -350,7 +365,7 @@ Household crowding was measured as the percentage of occupied households with mo
 
 ## 5.1 Inspect Gazetteer File
 
-```{r}
+```{r, include=FALSE}
 gazetteer_zip <- "data/2024_Gaz_tracts_national.zip"
 
 print(unzip(gazetteer_zip, list = TRUE))
@@ -358,7 +373,7 @@ print(unzip(gazetteer_zip, list = TRUE))
 
 ## 5.2 Extract and Read Gazetteer File
 
-```{r}
+```{r, include=FALSE}
 unzip(
   gazetteer_zip,
   exdir = "data"
@@ -374,7 +389,7 @@ names(gazetteer_raw)
 
 ## 5.3 Filter Manhattan Census Tracts and Calculate Land Area
 
-```{r}
+```{r, include=FALSE}
 gazetteer_clean <- gazetteer_raw %>%
   filter(str_starts(GEOID, "36061")) %>%
   transmute(
@@ -395,7 +410,7 @@ sum(is.na(gazetteer_clean$land_area_km2))
 
 ## 5.4 Calculate Population Density
 
-```{r}
+```{r, include=FALSE}
 population_density_clean <- population_clean %>%
   left_join(gazetteer_clean, by = "GEOID") %>%
   mutate(
@@ -417,7 +432,7 @@ summary(population_density_clean$population_density)
 
 ## 5.5 Save Population Density Dataset
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   population_density_clean,
   "data/population_density_vyp2105.csv"
@@ -430,7 +445,7 @@ Population density was calculated by dividing the total population of each censu
 
 ## 6.1 Merge All Socioeconomic Datasets
 
-```{r}
+```{r, include=FALSE}
 socioeconomic_clean <- population_density_clean %>%
   select(
     GEOID,
@@ -467,7 +482,7 @@ sum(duplicated(socioeconomic_clean$GEOID))
 
 ## 6.2 Save Combined Socioeconomic Dataset
 
-```{r}
+```{r, include=FALSE}
 write_csv(
   socioeconomic_clean,
   "data/socioeconomic_clean_vyp2105.csv"
@@ -476,7 +491,7 @@ write_csv(
 
 ## 6.3 Check Missing Values
 
-```{r}
+```{r, include=FALSE}
 socioeconomic_clean %>%
   summarise(
     across(
@@ -499,7 +514,7 @@ Some socioeconomic variables contain missing values because of unavailable or no
 
 ## 7.1 Import and Prepare Census Tract Boundaries
 
-```{r}
+```{r, include=FALSE}
 
 tract_boundaries_raw <- st_read(
   "data/2020_Census_Tracts_20261207.geojson"
@@ -527,7 +542,7 @@ sum(duplicated(tract_boundaries_clean$GEOID))
 
 ## 7.2 Check Geographic Identifiers
 
-```{r}
+```{r, include=FALSE}
 tract_boundaries_clean %>%
   summarise(
     total_tracts = n(),
@@ -545,7 +560,7 @@ The geographic dataset contains 310 Manhattan census tracts. Each tract has a un
 ## 8.1 Import Rodent Inspection Dataset
 
 
-```{r}
+```{r, include=FALSE}
 rodent_raw <- read_csv(
   "data/Rodent_Inspection_20261207.csv",
   show_col_types = FALSE
@@ -561,7 +576,7 @@ glimpse(rodent_raw)
 
 ## 8.2 Explore Rodent Inspection Data
 
-```{r}
+```{r, include=FALSE}
 # Check inspection years
 rodent_raw %>%
   mutate(inspection_date = mdy_hms(inspection_date)) %>%
@@ -586,7 +601,7 @@ rodent_raw %>%
 
 ## 8.3 Check Boroughs and Census Tract Identifiers
 
-```{r}
+```{r, include=FALSE}
 # Check how many records belong to each borough
 rodent_raw %>%
   count(borough, sort = TRUE)
@@ -615,7 +630,7 @@ rodent_manhattan %>%
 
 ## 8.4 Inspect Census Tract Identifier Format
 
-```{r}
+```{r, include=FALSE}
 # Examine the structure and range of census tract identifiers
 rodent_manhattan %>%
   summarise(
@@ -640,7 +655,7 @@ rodent_manhattan %>%
 
 ### 8.5.1 Prepare Manhattan Census Tract Boundaries
 
-```{r}
+```{r, include=FALSE}
 # Keep only Manhattan census tract boundaries
 tract_boundaries_clean <- tract_boundaries_raw %>%
   filter(boroname == "Manhattan") %>%
@@ -672,7 +687,7 @@ tract_boundaries_clean %>%
 
 ### 8.5.2 Inspect Rodent Census Tract Identifiers
 
-```{r}
+```{r, include=FALSE}
 # Examine the most frequently reported census tract values
 rodent_manhattan %>%
   count(census_tract, sort = TRUE) %>%
@@ -696,7 +711,7 @@ rodent_manhattan %>%
 
 ### 8.5.3 Standardize Rodent Census Tract Identifiers
 
-```{r}
+```{r, include=FALSE}
 # Convert rodent census tract identifiers into standardized GEOIDs
 rodent_manhattan <- rodent_manhattan %>%
   mutate(
@@ -722,7 +737,7 @@ rodent_manhattan %>%
 
 ### 8.5.4 Match Rodent Records to Census Tract Boundaries
 
-```{r}
+```{r, include=FALSE}
 # Identify rodent records whose GEOIDs match Manhattan boundaries
 rodent_manhattan <- rodent_manhattan %>%
   mutate(
@@ -750,7 +765,7 @@ geoid_match_summary
 
 ### 8.5.5 Identify Unmatched Census Tracts
 
-```{r}
+```{r, include=FALSE}
 # Examine census tract identifiers that did not match
 unmatched_tracts <- rodent_manhattan %>%
   filter(!is.na(GEOID), !geoid_matched) %>%
@@ -768,7 +783,7 @@ unmatched_tracts %>%
 
 ### 8.5.6 Create the Matched Rodent Dataset
 
-```{r}
+```{r, include=FALSE}
 # Retain only rodent records successfully matched to Manhattan boundaries
 rodent_matched <- rodent_manhattan %>%
   filter(geoid_matched)
@@ -791,7 +806,7 @@ write_csv(
 
 ### 8.6, Classify Rodent Activity
 
-```{r}
+```{r, include=FALSE}
 # Load the matched rodent dataset
 rodent_matched = read_csv(
   "data/rodent_matched_vyp2105.csv",
@@ -819,7 +834,7 @@ rodent_matched %>%
   count(result, rat_activity, sort = TRUE)
 ```
 
-```{r}
+```{r, include=FALSE}
 
 # Calculate rodent activity counts for each census tract
 
@@ -864,7 +879,7 @@ write_csv(
 
 ```
 
-```{r}
+```{r, include=FALSE}
 # Standardize census tract GEOIDs
 rodent_tract_summary = rodent_tract_summary %>%
   mutate(
@@ -885,11 +900,12 @@ The rodent inspection dataset contains 285,321 inspection records from 2020 thro
 
 There were 5,679 records with missing census tract identifiers. After standardizing the available tract identifiers, 277,803 records were matched to census tract GEOIDs, while 1,839 records remained unmatched. These unmatched records represent a limitation in the geographic linkage and should be considered when interpreting the results.
 
+
 # 9. Integration and Exploratory Analysis
 
 ## 9.1 Combining Rodent Activity and Socioeconomic Data
 
-```{r}
+```{r, include=FALSE}
 ### 9.1, Combine Rodent Activity and Socioeconomic Data
 
 # Load the socioeconomic and rodent activity datasets
@@ -933,7 +949,7 @@ sum(is.na(analysis_data$rat_activity_rate))
 
 ### 9.2 Check and Summarize the Combined Dataset
 
-```{r}
+```{r, include=FALSE}
 # Check the number of census tracts and duplicate GEOIDs
 analysis_data %>%
   summarise(
@@ -964,8 +980,9 @@ analysis_data %>%
 
 
 ```
+-->
 
-# Create a descriptive statistics table for the analysis variables
+## Descriptive Statistics
 
 ```{r}
 analysis_data %>%
@@ -1001,10 +1018,10 @@ The descriptive statistics show variation across Manhattan census tracts. The me
 
 
 
-### 9.3, Explore Socioeconomic Factors and Rodent Activity
+## Associations Between Socioeconomic Factors and Rodent Activity
 
-```{r}
-# Examine the relationship between population density and rodent activity
+### Population Density
+```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = population_density, y = rat_activity_rate)) +
   geom_point(alpha = 0.6) +
@@ -1017,10 +1034,11 @@ analysis_data %>%
   theme_minimal()
 
 ```
+
 The scatterplot shows a slight positive association between population density and rodent activity. Census tracts with higher population density tend to have somewhat higher rodent activity rates. However, the points are widely scattered, suggesting that the relationship is weak and that population density alone does not explain differences in rodent activity across census tracts.
 
-```{r}
-# Examine the relationship between poverty rate and rodent activity
+### Poverty Rate
+```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = poverty_rate, y = rat_activity_rate)) +
   geom_point(alpha = 0.6) +
@@ -1035,8 +1053,8 @@ analysis_data %>%
 
 The scatterplot shows a positive association between poverty rate and rodent activity across Manhattan census tracts. Census tracts with higher poverty rates generally tend to have higher rodent activity rates. However, the points are widely dispersed, indicating substantial variation across census tracts. Some tracts with relatively high poverty rates have low rodent activity, while others have considerably higher activity.
 
-```{r}
-# Examine the relationship between median household income and rodent activity
+### Median Household Income
+```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = median_income, y = rat_activity_rate)) +
   geom_point(alpha = 0.6) +
@@ -1051,8 +1069,8 @@ analysis_data %>%
 
 The scatterplot shows a negative association between median household income and rodent activity. Census tracts with higher median household incomes generally tend to have lower rodent activity rates. However, there is considerable variation among census tracts, particularly those with lower household incomes.
 
-```{r}
-# Examine the relationship between household crowding and rodent activity
+### Household Crowding
+```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = crowding_rate, y = rat_activity_rate)) +
   geom_point(alpha = 0.6) +
@@ -1067,8 +1085,9 @@ analysis_data %>%
 
 The scatterplot shows a slight positive association between household crowding and rodent activity. Census tracts with higher percentages of overcrowded households tend to have somewhat higher rodent activity rates. However, the widely dispersed points suggest that the relationship is relatively weak.
 
-```{r}
-### Calculate correlations between socioeconomic characteristics and rodent activity
+```{r, include=FALSE}
+
+## Correlation Analysis
 
 
 # Population density and rodent activity
@@ -1144,7 +1163,10 @@ cor.test(
 )
 
 ```
-# Create a table of correlation results
+
+
+
+## Correlation Analysis
 
 ```{r}
 correlation_results = bind_rows(
