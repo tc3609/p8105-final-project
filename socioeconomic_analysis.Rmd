@@ -2,7 +2,11 @@
 title: "Socioeconomic Analysis"
 author: "Vidhi Patel"
 date: "2026-12-07"
-output: html_document
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
 ---
 
 # Setup

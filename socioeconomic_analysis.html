@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="Vidhi Patel" />
+
+<meta name="date" content="2026-12-07" />
+
+<title>Socioeconomic Analysis</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+.sourceCode .row {
+  width: 100%;
+}
+.sourceCode {
+  overflow-x: auto;
+}
+.code-folding-btn {
+  margin-right: -30px;
+}
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NYC Rodent Activity</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Analysis
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="geographic_analysis.html">Geographic Analysis</a>
+    </li>
+    <li>
+      <a href="complaints_inspections_sri2121.html">Complaints and Inspections</a>
+    </li>
+    <li>
+      <a href="p8105_final_project_vyp2105.html">Additional Analysis</a>
+    </li>
+    <li>
+      <a href="temporal_trends.html">Temporal Trends</a>
+    </li>
+    <li>
+      <a href="rmz_analysis.html">Rat Mitigation Zones</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://github.com/tc3609/p8105-final-project">
+    <span class="fa fa-github"></span>
+     
+    GitHub
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Socioeconomic Analysis</h1>
+<h4 class="author">Vidhi Patel</h4>
+<h4 class="date">2026-12-07</h4>
+
+</div>
+
+
+<div id="setup" class="section level1">
+<h1>Setup</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<pre><code>## ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+## ✔ dplyr     1.2.1     ✔ readr     2.2.0
+## ✔ forcats   1.0.1     ✔ stringr   1.6.0
+## ✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+## ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+## ✔ purrr     1.2.2     
+## ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+## ✖ dplyr::filter() masks stats::filter()
+## ✖ dplyr::lag()    masks stats::lag()
+## ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code></pre></div>
+<pre><code>## 
+## Attaching package: &#39;janitor&#39;
+## 
+## The following objects are masked from &#39;package:stats&#39;:
+## 
+##     chisq.test, fisher.test</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code></pre></div>
+<pre><code>## Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code></pre></div>
+</div>
+<div id="population-data-import-and-cleaning" class="section level1">
+<h1>1. Population Data Import and Cleaning</h1>
+<div id="import-population-data" class="section level2">
+<h2>1.1, Import Population Data</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>population_raw <span class="ot">=</span> <span class="fu">read_csv</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="st">&quot;data/ACSDT5Y2024.B01003-Data.csv&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## New names:
+## • `` -&gt; `...5`</code></pre>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">glimpse</span>(population_raw)</span></code></pre></div>
+<pre><code>## Rows: 313
+## Columns: 5
+## $ GEO_ID      &lt;chr&gt; &quot;Geography&quot;, &quot;0400000US36&quot;, &quot;0500000US36061&quot;, &quot;1400000US36…
+## $ NAME        &lt;chr&gt; &quot;Geographic Area Name&quot;, &quot;New York&quot;, &quot;New York County, New …
+## $ B01003_001E &lt;chr&gt; &quot;Estimate!!Total&quot;, &quot;19852366&quot;, &quot;1629477&quot;, &quot;0&quot;, &quot;2666&quot;, &quot;67…
+## $ B01003_001M &lt;chr&gt; &quot;Margin of Error!!Total&quot;, &quot;*****&quot;, &quot;*****&quot;, &quot;14&quot;, &quot;1277&quot;, …
+## $ ...5        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…</code></pre>
+</div>
+<div id="inspect-population-variables" class="section level2">
+<h2>1.2, Inspect Population Variables</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>population_raw <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">select</span>(GEO_ID, NAME, B01003_001E, B01003_001M) <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 10 × 4
+##    GEO_ID               NAME                             B01003_001E B01003_001M
+##    &lt;chr&gt;                &lt;chr&gt;                            &lt;chr&gt;       &lt;chr&gt;      
+##  1 Geography            Geographic Area Name             Estimate!!… Margin of …
+##  2 0400000US36          New York                         19852366    *****      
+##  3 0500000US36061       New York County, New York        1629477     *****      
+##  4 1400000US36061000100 Census Tract 1; New York County… 0           14         
+##  5 1400000US36061000201 Census Tract 2.01; New York Cou… 2666        1277       
+##  6 1400000US36061000202 Census Tract 2.02; New York Cou… 6763        777        
+##  7 1400000US36061000500 Census Tract 5; New York County… 0           14         
+##  8 1400000US36061000600 Census Tract 6; New York County… 10302       1393       
+##  9 1400000US36061000700 Census Tract 7; New York County… 9134        1087       
+## 10 1400000US36061000800 Census Tract 8; New York County… 8747        1467</code></pre>
+</div>
+<div id="clean-population-data" class="section level2">
+<h2>1.3, Clean Population Data</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>population_clean <span class="ot">=</span> population_raw <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(GEO_ID, <span class="st">&quot;^1400000US36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">str_remove</span>(GEO_ID, <span class="st">&quot;^1400000US&quot;</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>    <span class="at">tract_name =</span> NAME,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>    <span class="at">total_population =</span> <span class="fu">as.numeric</span>(B01003_001E),</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>    <span class="at">population_moe =</span> <span class="fu">as.numeric</span>(B01003_001M)</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  )</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="fu">glimpse</span>(population_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 4
+## $ GEOID            &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;3606100…
+## $ tract_name       &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;Census …
+## $ total_population &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, 1966, 1745, 6513…
+## $ population_moe   &lt;dbl&gt; 14, 1277, 777, 14, 1393, 1087, 1467, 288, 211, 862, 5…</code></pre>
+</div>
+<div id="check-population-data" class="section level2">
+<h2>1.4, Check Population Data</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>population_clean <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>    <span class="at">number_of_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>    <span class="at">missing_population =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(total_population)),</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>    <span class="at">zero_population =</span> <span class="fu">sum</span>(total_population <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   number_of_tracts missing_population zero_population
+##              &lt;int&gt;              &lt;int&gt;           &lt;int&gt;
+## 1              310                  0               6</code></pre>
+</div>
+<div id="save-clean-population-data" class="section level2">
+<h2>1.5, Save Clean Population Data</h2>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  population_clean,</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="st">&quot;data/population_clean_vyp2105.csv&quot;</span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>The population dataset includes 310 Manhattan census tracts, with no
+missing population estimates. Six census tracts have a reported
+population of zero. These may represent areas with little or no
+residential population.</p>
+</div>
+</div>
+<div id="poverty-data-import-and-cleaning" class="section level1">
+<h1>2. Poverty Data Import and Cleaning</h1>
+<div id="import-poverty-data" class="section level3">
+<h3>2.1 Import Poverty Data</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>poverty_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="st">&quot;data/ACSDT5Y2024.B17001-Data.csv&quot;</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## New names:
+## • `` -&gt; `...121`</code></pre>
+</div>
+<div id="inspect-poverty-variables" class="section level3">
+<h3>2.2 Inspect Poverty Variables</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">names</span>(poverty_raw)</span></code></pre></div>
+<pre><code>##   [1] &quot;GEO_ID&quot;      &quot;NAME&quot;        &quot;B17001_001E&quot; &quot;B17001_001M&quot; &quot;B17001_002E&quot;
+##   [6] &quot;B17001_002M&quot; &quot;B17001_003E&quot; &quot;B17001_003M&quot; &quot;B17001_004E&quot; &quot;B17001_004M&quot;
+##  [11] &quot;B17001_005E&quot; &quot;B17001_005M&quot; &quot;B17001_006E&quot; &quot;B17001_006M&quot; &quot;B17001_007E&quot;
+##  [16] &quot;B17001_007M&quot; &quot;B17001_008E&quot; &quot;B17001_008M&quot; &quot;B17001_009E&quot; &quot;B17001_009M&quot;
+##  [21] &quot;B17001_010E&quot; &quot;B17001_010M&quot; &quot;B17001_011E&quot; &quot;B17001_011M&quot; &quot;B17001_012E&quot;
+##  [26] &quot;B17001_012M&quot; &quot;B17001_013E&quot; &quot;B17001_013M&quot; &quot;B17001_014E&quot; &quot;B17001_014M&quot;
+##  [31] &quot;B17001_015E&quot; &quot;B17001_015M&quot; &quot;B17001_016E&quot; &quot;B17001_016M&quot; &quot;B17001_017E&quot;
+##  [36] &quot;B17001_017M&quot; &quot;B17001_018E&quot; &quot;B17001_018M&quot; &quot;B17001_019E&quot; &quot;B17001_019M&quot;
+##  [41] &quot;B17001_020E&quot; &quot;B17001_020M&quot; &quot;B17001_021E&quot; &quot;B17001_021M&quot; &quot;B17001_022E&quot;
+##  [46] &quot;B17001_022M&quot; &quot;B17001_023E&quot; &quot;B17001_023M&quot; &quot;B17001_024E&quot; &quot;B17001_024M&quot;
+##  [51] &quot;B17001_025E&quot; &quot;B17001_025M&quot; &quot;B17001_026E&quot; &quot;B17001_026M&quot; &quot;B17001_027E&quot;
+##  [56] &quot;B17001_027M&quot; &quot;B17001_028E&quot; &quot;B17001_028M&quot; &quot;B17001_029E&quot; &quot;B17001_029M&quot;
+##  [61] &quot;B17001_030E&quot; &quot;B17001_030M&quot; &quot;B17001_031E&quot; &quot;B17001_031M&quot; &quot;B17001_032E&quot;
+##  [66] &quot;B17001_032M&quot; &quot;B17001_033E&quot; &quot;B17001_033M&quot; &quot;B17001_034E&quot; &quot;B17001_034M&quot;
+##  [71] &quot;B17001_035E&quot; &quot;B17001_035M&quot; &quot;B17001_036E&quot; &quot;B17001_036M&quot; &quot;B17001_037E&quot;
+##  [76] &quot;B17001_037M&quot; &quot;B17001_038E&quot; &quot;B17001_038M&quot; &quot;B17001_039E&quot; &quot;B17001_039M&quot;
+##  [81] &quot;B17001_040E&quot; &quot;B17001_040M&quot; &quot;B17001_041E&quot; &quot;B17001_041M&quot; &quot;B17001_042E&quot;
+##  [86] &quot;B17001_042M&quot; &quot;B17001_043E&quot; &quot;B17001_043M&quot; &quot;B17001_044E&quot; &quot;B17001_044M&quot;
+##  [91] &quot;B17001_045E&quot; &quot;B17001_045M&quot; &quot;B17001_046E&quot; &quot;B17001_046M&quot; &quot;B17001_047E&quot;
+##  [96] &quot;B17001_047M&quot; &quot;B17001_048E&quot; &quot;B17001_048M&quot; &quot;B17001_049E&quot; &quot;B17001_049M&quot;
+## [101] &quot;B17001_050E&quot; &quot;B17001_050M&quot; &quot;B17001_051E&quot; &quot;B17001_051M&quot; &quot;B17001_052E&quot;
+## [106] &quot;B17001_052M&quot; &quot;B17001_053E&quot; &quot;B17001_053M&quot; &quot;B17001_054E&quot; &quot;B17001_054M&quot;
+## [111] &quot;B17001_055E&quot; &quot;B17001_055M&quot; &quot;B17001_056E&quot; &quot;B17001_056M&quot; &quot;B17001_057E&quot;
+## [116] &quot;B17001_057M&quot; &quot;B17001_058E&quot; &quot;B17001_058M&quot; &quot;B17001_059E&quot; &quot;B17001_059M&quot;
+## [121] &quot;...121&quot;</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>poverty_raw <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>    GEO_ID,</span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>    NAME,</span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>    B17001_001E,</span>
+<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a>    B17001_001M,</span>
+<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a>    B17001_002E,</span>
+<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>    B17001_002M</span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 6
+##   GEO_ID               NAME      B17001_001E B17001_001M B17001_002E B17001_002M
+##   &lt;chr&gt;                &lt;chr&gt;     &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;      
+## 1 Geography            Geograph… Estimate!!… Margin of … Estimate!!… Margin of …
+## 2 0500000US36061       New York… 1578522     1168        260843      7811       
+## 3 1400000US36061000100 Census T… 0           14          0           14         
+## 4 1400000US36061000201 Census T… 2642        1278        1357        1264       
+## 5 1400000US36061000202 Census T… 6601        711         1892        514</code></pre>
+</div>
+<div id="clean-poverty-data" class="section level3">
+<h3>2.3 Clean Poverty Data</h3>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>poverty_clean <span class="ot">&lt;-</span> poverty_raw <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(GEO_ID, <span class="st">&quot;^1400000US36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">str_remove</span>(GEO_ID, <span class="st">&quot;^1400000US&quot;</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>    <span class="at">tract_name =</span> NAME,</span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>    <span class="at">poverty_total_original =</span> B17001_001E,</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>    <span class="at">below_poverty_original =</span> B17001_002E,</span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>    <span class="at">poverty_total_moe_original =</span> B17001_001M,</span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a>    <span class="at">below_poverty_moe_original =</span> B17001_002M,</span>
+<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a>    <span class="at">poverty_total =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a>      <span class="fu">na_if</span>(poverty_total_original, <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb25-12"><a href="#cb25-12" tabindex="-1"></a>    ),</span>
+<span id="cb25-13"><a href="#cb25-13" tabindex="-1"></a>    <span class="at">below_poverty =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb25-14"><a href="#cb25-14" tabindex="-1"></a>      <span class="fu">na_if</span>(below_poverty_original, <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb25-15"><a href="#cb25-15" tabindex="-1"></a>    ),</span>
+<span id="cb25-16"><a href="#cb25-16" tabindex="-1"></a>    <span class="at">poverty_rate =</span> <span class="fu">if_else</span>(</span>
+<span id="cb25-17"><a href="#cb25-17" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(poverty_total) <span class="sc">&amp;</span> poverty_total <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span></span>
+<span id="cb25-18"><a href="#cb25-18" tabindex="-1"></a>        <span class="sc">!</span><span class="fu">is.na</span>(below_poverty),</span>
+<span id="cb25-19"><a href="#cb25-19" tabindex="-1"></a>      below_poverty <span class="sc">/</span> poverty_total <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb25-20"><a href="#cb25-20" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
+<span id="cb25-21"><a href="#cb25-21" tabindex="-1"></a>    ),</span>
+<span id="cb25-22"><a href="#cb25-22" tabindex="-1"></a>    <span class="at">poverty_total_moe =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb25-23"><a href="#cb25-23" tabindex="-1"></a>      <span class="fu">na_if</span>(poverty_total_moe_original, <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb25-24"><a href="#cb25-24" tabindex="-1"></a>    ),</span>
+<span id="cb25-25"><a href="#cb25-25" tabindex="-1"></a>    <span class="at">below_poverty_moe =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb25-26"><a href="#cb25-26" tabindex="-1"></a>      <span class="fu">na_if</span>(below_poverty_moe_original, <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb25-27"><a href="#cb25-27" tabindex="-1"></a>    )</span>
+<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a>  )</span>
+<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a></span>
+<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a><span class="fu">glimpse</span>(poverty_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 11
+## $ GEOID                      &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;…
+## $ tract_name                 &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;…
+## $ poverty_total_original     &lt;chr&gt; &quot;0&quot;, &quot;2642&quot;, &quot;6601&quot;, &quot;0&quot;, &quot;10068&quot;, &quot;9134&quot;, …
+## $ below_poverty_original     &lt;chr&gt; &quot;0&quot;, &quot;1357&quot;, &quot;1892&quot;, &quot;0&quot;, &quot;3492&quot;, &quot;344&quot;, &quot;3…
+## $ poverty_total_moe_original &lt;chr&gt; &quot;14&quot;, &quot;1278&quot;, &quot;711&quot;, &quot;14&quot;, &quot;1394&quot;, &quot;1087&quot;, …
+## $ below_poverty_moe_original &lt;chr&gt; &quot;14&quot;, &quot;1264&quot;, &quot;514&quot;, &quot;14&quot;, &quot;1083&quot;, &quot;293&quot;, &quot;…
+## $ poverty_total              &lt;dbl&gt; 0, 2642, 6601, 0, 10068, 9134, 8729, 1938, …
+## $ below_poverty              &lt;dbl&gt; 0, 1357, 1892, 0, 3492, 344, 3460, 128, 69,…
+## $ poverty_rate               &lt;dbl&gt; NA, 51.3626041, 28.6623239, NA, 34.6841478,…
+## $ poverty_total_moe          &lt;dbl&gt; 14, 1278, 711, 14, 1394, 1087, 1468, 290, 2…
+## $ below_poverty_moe          &lt;dbl&gt; 14, 1264, 514, 14, 1083, 293, 1333, 69, 66,…</code></pre>
+</div>
+<div id="check-poverty-data" class="section level3">
+<h3>2.4, Check Poverty Data</h3>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>poverty_clean <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>    <span class="at">number_of_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>    <span class="at">missing_poverty_rate =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(poverty_rate)),</span>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a>    <span class="at">minimum_poverty_rate =</span> <span class="fu">min</span>(poverty_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a>    <span class="at">median_poverty_rate =</span> <span class="fu">median</span>(poverty_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-7"><a href="#cb27-7" tabindex="-1"></a>    <span class="at">maximum_poverty_rate =</span> <span class="fu">max</span>(poverty_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-8"><a href="#cb27-8" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 5
+##   number_of_tracts missing_poverty_rate minimum_poverty_rate median_poverty_rate
+##              &lt;int&gt;                &lt;int&gt;                &lt;dbl&gt;               &lt;dbl&gt;
+## 1              310                    8                0.927                12.8
+## # ℹ 1 more variable: maximum_poverty_rate &lt;dbl&gt;</code></pre>
+</div>
+<div id="save-clean-poverty-data" class="section level3">
+<h3>2.5 Save Clean Poverty Data</h3>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>  poverty_clean,</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>  <span class="st">&quot;data/poverty_clean_vyp2105.csv&quot;</span></span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>The poverty dataset includes 310 Manhattan census tracts, with eight
+missing poverty rates. The median poverty rate is 12.8%, while the
+minimum is approximately 0.93%. This indicates considerable variation in
+poverty levels across Manhattan neighborhoods. The missing values occur
+where a valid poverty rate could not be calculated, including tracts
+with zero population estimates.</p>
+</div>
+</div>
+<div id="median-household-income-data-import-and-cleaning"
+class="section level1">
+<h1>3. Median Household Income Data Import and Cleaning</h1>
+<div id="import-median-household-income-data" class="section level2">
+<h2>3.1 Import Median Household Income Data</h2>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>income_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>  <span class="st">&quot;data/ACSDT5Y2024.B19013-Data.csv&quot;</span>,</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## New names:
+## • `` -&gt; `...5`</code></pre>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="fu">glimpse</span>(income_raw)</span></code></pre></div>
+<pre><code>## Rows: 5,398
+## Columns: 5
+## $ GEO_ID      &lt;chr&gt; &quot;Geography&quot;, &quot;1400000US36001000100&quot;, &quot;1400000US36001000201…
+## $ NAME        &lt;chr&gt; &quot;Geographic Area Name&quot;, &quot;Census Tract 1; Albany County; Ne…
+## $ B19013_001E &lt;chr&gt; &quot;Estimate!!Median household income in the past 12 months (…
+## $ B19013_001M &lt;chr&gt; &quot;Margin of Error!!Median household income in the past 12 m…
+## $ ...5        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…</code></pre>
+</div>
+<div id="inspect-income-variables" class="section level2">
+<h2>3.2 Inspect Income Variables</h2>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>income_raw <span class="sc">%&gt;%</span></span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>  <span class="fu">select</span>(GEO_ID, NAME, B19013_001E, B19013_001M) <span class="sc">%&gt;%</span></span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 10 × 4
+##    GEO_ID               NAME                             B19013_001E B19013_001M
+##    &lt;chr&gt;                &lt;chr&gt;                            &lt;chr&gt;       &lt;chr&gt;      
+##  1 Geography            Geographic Area Name             Estimate!!… Margin of …
+##  2 1400000US36001000100 Census Tract 1; Albany County; … 51551       6925       
+##  3 1400000US36001000201 Census Tract 2.01; Albany Count… 54013       32681      
+##  4 1400000US36001000202 Census Tract 2.02; Albany Count… 41952       26468      
+##  5 1400000US36001000301 Census Tract 3.01; Albany Count… 42912       16296      
+##  6 1400000US36001000302 Census Tract 3.02; Albany Count… 44730       21748      
+##  7 1400000US36001000401 Census Tract 4.01; Albany Count… 83359       15606      
+##  8 1400000US36001000403 Census Tract 4.03; Albany Count… 111646      36373      
+##  9 1400000US36001000404 Census Tract 4.04; Albany Count… -           **         
+## 10 1400000US36001000501 Census Tract 5.01; Albany Count… 28311       12601</code></pre>
+</div>
+<div id="clean-median-household-income-data" class="section level2">
+<h2>3.3 Clean Median Household Income Data</h2>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>income_clean <span class="ot">&lt;-</span> income_raw <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(GEO_ID, <span class="st">&quot;^1400000US36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">str_remove</span>(GEO_ID, <span class="st">&quot;^1400000US&quot;</span>),</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>    <span class="at">tract_name =</span> NAME,</span>
+<span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a>    <span class="at">income_original =</span> B19013_001E,</span>
+<span id="cb36-7"><a href="#cb36-7" tabindex="-1"></a>    <span class="at">income_moe_original =</span> B19013_001M</span>
+<span id="cb36-8"><a href="#cb36-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb36-9"><a href="#cb36-9" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb36-10"><a href="#cb36-10" tabindex="-1"></a>    <span class="at">median_income =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb36-11"><a href="#cb36-11" tabindex="-1"></a>      <span class="fu">na_if</span>(income_original, <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb36-12"><a href="#cb36-12" tabindex="-1"></a>    ),</span>
+<span id="cb36-13"><a href="#cb36-13" tabindex="-1"></a>    <span class="at">income_250k_plus =</span> income_original <span class="sc">==</span> <span class="st">&quot;250,000+&quot;</span>,</span>
+<span id="cb36-14"><a href="#cb36-14" tabindex="-1"></a>    <span class="at">income_moe =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb36-15"><a href="#cb36-15" tabindex="-1"></a>      <span class="fu">if_else</span>(</span>
+<span id="cb36-16"><a href="#cb36-16" tabindex="-1"></a>        <span class="fu">str_detect</span>(income_moe_original, <span class="st">&quot;^</span><span class="sc">\\</span><span class="st">*+$&quot;</span>),</span>
+<span id="cb36-17"><a href="#cb36-17" tabindex="-1"></a>        <span class="cn">NA_character_</span>,</span>
+<span id="cb36-18"><a href="#cb36-18" tabindex="-1"></a>        income_moe_original</span>
+<span id="cb36-19"><a href="#cb36-19" tabindex="-1"></a>      )</span>
+<span id="cb36-20"><a href="#cb36-20" tabindex="-1"></a>    )</span>
+<span id="cb36-21"><a href="#cb36-21" tabindex="-1"></a>  )</span>
+<span id="cb36-22"><a href="#cb36-22" tabindex="-1"></a></span>
+<span id="cb36-23"><a href="#cb36-23" tabindex="-1"></a><span class="fu">glimpse</span>(income_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 7
+## $ GEOID               &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;3606…
+## $ tract_name          &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;Cens…
+## $ income_original     &lt;chr&gt; &quot;-&quot;, &quot;37353&quot;, &quot;36688&quot;, &quot;-&quot;, &quot;36893&quot;, &quot;190388&quot;, &quot;31…
+## $ income_moe_original &lt;chr&gt; &quot;**&quot;, &quot;14485&quot;, &quot;8786&quot;, &quot;**&quot;, &quot;6442&quot;, &quot;26676&quot;, &quot;120…
+## $ median_income       &lt;dbl&gt; NA, 37353, 36688, NA, 36893, 190388, 31262, 250000…
+## $ income_250k_plus    &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, T…
+## $ income_moe          &lt;dbl&gt; NA, 14485, 8786, NA, 6442, 26676, 12081, NA, 18461…</code></pre>
+</div>
+<div id="check-median-household-income-data" class="section level2">
+<h2>3.4 Check Median Household Income Data</h2>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a>income_clean <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a>    <span class="at">number_of_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a>    <span class="at">missing_income =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(median_income)),</span>
+<span id="cb38-5"><a href="#cb38-5" tabindex="-1"></a>    <span class="at">top_coded_tracts =</span> <span class="fu">sum</span>(income_250k_plus, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb38-6"><a href="#cb38-6" tabindex="-1"></a>    <span class="at">missing_income_moe =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(income_moe)),</span>
+<span id="cb38-7"><a href="#cb38-7" tabindex="-1"></a>    <span class="at">minimum_income =</span> <span class="fu">min</span>(median_income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb38-8"><a href="#cb38-8" tabindex="-1"></a>    <span class="at">maximum_income =</span> <span class="fu">max</span>(median_income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb38-9"><a href="#cb38-9" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 6
+##   number_of_tracts missing_income top_coded_tracts missing_income_moe
+##              &lt;int&gt;          &lt;int&gt;            &lt;int&gt;              &lt;int&gt;
+## 1              310             12               10                 22
+## # ℹ 2 more variables: minimum_income &lt;dbl&gt;, maximum_income &lt;dbl&gt;</code></pre>
+</div>
+<div id="save-clean-median-household-income-data"
+class="section level2">
+<h2>3.5 Save Clean Median Household Income Data</h2>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb40-2"><a href="#cb40-2" tabindex="-1"></a>  income_clean,</span>
+<span id="cb40-3"><a href="#cb40-3" tabindex="-1"></a>  <span class="st">&quot;data/income_clean_vyp2105.csv&quot;</span></span>
+<span id="cb40-4"><a href="#cb40-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>Median household income varies considerably across Manhattan census
+tracts. Twelve tracts have missing income estimates, and ten estimates
+are reported as $250,000 or more. These top-coded values are treated as
+$250,000 in the analysis, although the actual median income in those
+tracts may be higher.</p>
+</div>
+<div id="household-crowding-data-import-and-cleaning"
+class="section level2">
+<h2>4. Household Crowding Data Import and Cleaning</h2>
+<div id="import-household-crowding-data" class="section level3">
+<h3>4.1 Import Household Crowding Data</h3>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>crowding_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a>  <span class="st">&quot;data/ACSDT5Y2024.B25014-Data.csv&quot;</span>,</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## New names:
+## • `` -&gt; `...29`</code></pre>
+</div>
+<div id="inspect-household-crowding-variables" class="section level3">
+<h3>4.2 Inspect Household Crowding Variables</h3>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a><span class="fu">names</span>(crowding_raw)</span></code></pre></div>
+<pre><code>##  [1] &quot;GEO_ID&quot;      &quot;NAME&quot;        &quot;B25014_001E&quot; &quot;B25014_001M&quot; &quot;B25014_002E&quot;
+##  [6] &quot;B25014_002M&quot; &quot;B25014_003E&quot; &quot;B25014_003M&quot; &quot;B25014_004E&quot; &quot;B25014_004M&quot;
+## [11] &quot;B25014_005E&quot; &quot;B25014_005M&quot; &quot;B25014_006E&quot; &quot;B25014_006M&quot; &quot;B25014_007E&quot;
+## [16] &quot;B25014_007M&quot; &quot;B25014_008E&quot; &quot;B25014_008M&quot; &quot;B25014_009E&quot; &quot;B25014_009M&quot;
+## [21] &quot;B25014_010E&quot; &quot;B25014_010M&quot; &quot;B25014_011E&quot; &quot;B25014_011M&quot; &quot;B25014_012E&quot;
+## [26] &quot;B25014_012M&quot; &quot;B25014_013E&quot; &quot;B25014_013M&quot; &quot;...29&quot;</code></pre>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a>crowding_raw <span class="sc">%&gt;%</span></span>
+<span id="cb45-2"><a href="#cb45-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(GEO_ID, <span class="st">&quot;^1400000US36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb45-3"><a href="#cb45-3" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb45-4"><a href="#cb45-4" tabindex="-1"></a>    GEO_ID, NAME,</span>
+<span id="cb45-5"><a href="#cb45-5" tabindex="-1"></a>    B25014_001E,</span>
+<span id="cb45-6"><a href="#cb45-6" tabindex="-1"></a>    B25014_005E, B25014_006E, B25014_007E,</span>
+<span id="cb45-7"><a href="#cb45-7" tabindex="-1"></a>    B25014_011E, B25014_012E, B25014_013E</span>
+<span id="cb45-8"><a href="#cb45-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb45-9"><a href="#cb45-9" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 9
+##   GEO_ID       NAME  B25014_001E B25014_005E B25014_006E B25014_007E B25014_011E
+##   &lt;chr&gt;        &lt;chr&gt; &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;      
+## 1 1400000US36… Cens… 0           0           0           0           0          
+## 2 1400000US36… Cens… 852         0           0           0           12         
+## 3 1400000US36… Cens… 3163        0           0           89          66         
+## 4 1400000US36… Cens… 0           0           0           0           0          
+## 5 1400000US36… Cens… 5393        11          0           0           191        
+## # ℹ 2 more variables: B25014_012E &lt;chr&gt;, B25014_013E &lt;chr&gt;</code></pre>
+</div>
+<div id="clean-household-crowding-data" class="section level3">
+<h3>4.3 Clean Household Crowding Data</h3>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a>crowding_clean <span class="ot">&lt;-</span> crowding_raw <span class="sc">%&gt;%</span></span>
+<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(GEO_ID, <span class="st">&quot;^1400000US36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb47-4"><a href="#cb47-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">str_remove</span>(GEO_ID, <span class="st">&quot;^1400000US&quot;</span>),</span>
+<span id="cb47-5"><a href="#cb47-5" tabindex="-1"></a>    <span class="at">tract_name =</span> NAME,</span>
+<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a></span>
+<span id="cb47-7"><a href="#cb47-7" tabindex="-1"></a>    <span class="at">total_occupied =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-8"><a href="#cb47-8" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_001E)</span>
+<span id="cb47-9"><a href="#cb47-9" tabindex="-1"></a>    ),</span>
+<span id="cb47-10"><a href="#cb47-10" tabindex="-1"></a></span>
+<span id="cb47-11"><a href="#cb47-11" tabindex="-1"></a>    <span class="at">owner_1_01_to_1_50 =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-12"><a href="#cb47-12" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_005E)</span>
+<span id="cb47-13"><a href="#cb47-13" tabindex="-1"></a>    ),</span>
+<span id="cb47-14"><a href="#cb47-14" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" tabindex="-1"></a>    <span class="at">owner_1_51_to_2_00 =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-16"><a href="#cb47-16" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_006E)</span>
+<span id="cb47-17"><a href="#cb47-17" tabindex="-1"></a>    ),</span>
+<span id="cb47-18"><a href="#cb47-18" tabindex="-1"></a></span>
+<span id="cb47-19"><a href="#cb47-19" tabindex="-1"></a>    <span class="at">owner_2_01_plus =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-20"><a href="#cb47-20" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_007E)</span>
+<span id="cb47-21"><a href="#cb47-21" tabindex="-1"></a>    ),</span>
+<span id="cb47-22"><a href="#cb47-22" tabindex="-1"></a></span>
+<span id="cb47-23"><a href="#cb47-23" tabindex="-1"></a>    <span class="at">renter_1_01_to_1_50 =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-24"><a href="#cb47-24" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_011E)</span>
+<span id="cb47-25"><a href="#cb47-25" tabindex="-1"></a>    ),</span>
+<span id="cb47-26"><a href="#cb47-26" tabindex="-1"></a></span>
+<span id="cb47-27"><a href="#cb47-27" tabindex="-1"></a>    <span class="at">renter_1_51_to_2_00 =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-28"><a href="#cb47-28" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_012E)</span>
+<span id="cb47-29"><a href="#cb47-29" tabindex="-1"></a>    ),</span>
+<span id="cb47-30"><a href="#cb47-30" tabindex="-1"></a></span>
+<span id="cb47-31"><a href="#cb47-31" tabindex="-1"></a>    <span class="at">renter_2_01_plus =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(</span>
+<span id="cb47-32"><a href="#cb47-32" tabindex="-1"></a>      <span class="fu">as.character</span>(B25014_013E)</span>
+<span id="cb47-33"><a href="#cb47-33" tabindex="-1"></a>    )</span>
+<span id="cb47-34"><a href="#cb47-34" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb47-35"><a href="#cb47-35" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb47-36"><a href="#cb47-36" tabindex="-1"></a>    <span class="at">overcrowded_households =</span></span>
+<span id="cb47-37"><a href="#cb47-37" tabindex="-1"></a>      owner_1_01_to_1_50 <span class="sc">+</span></span>
+<span id="cb47-38"><a href="#cb47-38" tabindex="-1"></a>      owner_1_51_to_2_00 <span class="sc">+</span></span>
+<span id="cb47-39"><a href="#cb47-39" tabindex="-1"></a>      owner_2_01_plus <span class="sc">+</span></span>
+<span id="cb47-40"><a href="#cb47-40" tabindex="-1"></a>      renter_1_01_to_1_50 <span class="sc">+</span></span>
+<span id="cb47-41"><a href="#cb47-41" tabindex="-1"></a>      renter_1_51_to_2_00 <span class="sc">+</span></span>
+<span id="cb47-42"><a href="#cb47-42" tabindex="-1"></a>      renter_2_01_plus,</span>
+<span id="cb47-43"><a href="#cb47-43" tabindex="-1"></a></span>
+<span id="cb47-44"><a href="#cb47-44" tabindex="-1"></a>    <span class="at">crowding_rate =</span> <span class="fu">if_else</span>(</span>
+<span id="cb47-45"><a href="#cb47-45" tabindex="-1"></a>      total_occupied <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb47-46"><a href="#cb47-46" tabindex="-1"></a>      overcrowded_households <span class="sc">/</span> total_occupied <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb47-47"><a href="#cb47-47" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
+<span id="cb47-48"><a href="#cb47-48" tabindex="-1"></a>    )</span>
+<span id="cb47-49"><a href="#cb47-49" tabindex="-1"></a>  )</span>
+<span id="cb47-50"><a href="#cb47-50" tabindex="-1"></a></span>
+<span id="cb47-51"><a href="#cb47-51" tabindex="-1"></a><span class="fu">glimpse</span>(crowding_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 11
+## $ GEOID                  &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;3…
+## $ tract_name             &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;C…
+## $ total_occupied         &lt;dbl&gt; 0, 852, 3163, 0, 5393, 5224, 4355, 893, 812, 25…
+## $ owner_1_01_to_1_50     &lt;dbl&gt; 0, 0, 0, 0, 11, 52, 0, 68, 17, 0, 10, 0, 0, 9, …
+## $ owner_1_51_to_2_00     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 58, 1, 0, 0, 10, 12, 0, 0, 41…
+## $ owner_2_01_plus        &lt;dbl&gt; 0, 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, …
+## $ renter_1_01_to_1_50    &lt;dbl&gt; 0, 12, 66, 0, 191, 61, 282, 21, 0, 174, 0, 64, …
+## $ renter_1_51_to_2_00    &lt;dbl&gt; 0, 107, 38, 0, 246, 203, 96, 0, 0, 3, 11, 93, 0…
+## $ renter_2_01_plus       &lt;dbl&gt; 0, 10, 22, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0,…
+## $ overcrowded_households &lt;dbl&gt; 0, 129, 215, 0, 448, 341, 436, 90, 17, 177, 31,…
+## $ crowding_rate          &lt;dbl&gt; NA, 15.1408451, 6.7973443, NA, 8.3070647, 6.527…</code></pre>
+</div>
+<div id="check-household-crowding-data" class="section level3">
+<h3>4.4 Check Household Crowding Data</h3>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a>crowding_clean <span class="sc">%&gt;%</span></span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>    <span class="at">number_of_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a>    <span class="at">missing_total_occupied =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(total_occupied)),</span>
+<span id="cb49-5"><a href="#cb49-5" tabindex="-1"></a>    <span class="at">missing_overcrowded_households =</span></span>
+<span id="cb49-6"><a href="#cb49-6" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">is.na</span>(overcrowded_households)),</span>
+<span id="cb49-7"><a href="#cb49-7" tabindex="-1"></a>    <span class="at">missing_crowding_rate =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(crowding_rate)),</span>
+<span id="cb49-8"><a href="#cb49-8" tabindex="-1"></a>    <span class="at">minimum_crowding_rate =</span></span>
+<span id="cb49-9"><a href="#cb49-9" tabindex="-1"></a>      <span class="fu">min</span>(crowding_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb49-10"><a href="#cb49-10" tabindex="-1"></a>    <span class="at">median_crowding_rate =</span></span>
+<span id="cb49-11"><a href="#cb49-11" tabindex="-1"></a>      <span class="fu">median</span>(crowding_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb49-12"><a href="#cb49-12" tabindex="-1"></a>    <span class="at">maximum_crowding_rate =</span></span>
+<span id="cb49-13"><a href="#cb49-13" tabindex="-1"></a>      <span class="fu">max</span>(crowding_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb49-14"><a href="#cb49-14" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 7
+##   number_of_tracts missing_total_occupied missing_overcrowded_households
+##              &lt;int&gt;                  &lt;int&gt;                          &lt;int&gt;
+## 1              310                      0                              0
+## # ℹ 4 more variables: missing_crowding_rate &lt;int&gt;, minimum_crowding_rate &lt;dbl&gt;,
+## #   median_crowding_rate &lt;dbl&gt;, maximum_crowding_rate &lt;dbl&gt;</code></pre>
+</div>
+<div id="save-clean-household-crowding-data" class="section level3">
+<h3>4.5 Save Clean Household Crowding Data</h3>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a>  crowding_clean,</span>
+<span id="cb51-3"><a href="#cb51-3" tabindex="-1"></a>  <span class="st">&quot;data/crowding_clean_vyp2105.csv&quot;</span></span>
+<span id="cb51-4"><a href="#cb51-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>Household crowding was measured as the percentage of occupied
+households with more than one person per room. The dataset includes 310
+census tracts, with nine missing crowding rates. The results show that
+crowding varies across Manhattan, suggesting differences in residential
+living conditions.</p>
+</div>
+</div>
+</div>
+<div id="census-tract-land-area" class="section level1">
+<h1>5. Census Tract Land Area</h1>
+<div id="inspect-gazetteer-file" class="section level2">
+<h2>5.1 Inspect Gazetteer File</h2>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a>gazetteer_zip <span class="ot">&lt;-</span> <span class="st">&quot;data/2024_Gaz_tracts_national.zip&quot;</span></span>
+<span id="cb52-2"><a href="#cb52-2" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">unzip</span>(gazetteer_zip, <span class="at">list =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<pre><code>##                           Name   Length                Date
+## 1 2024_Gaz_tracts_national.txt 17164787 2024-08-21 14:24:00</code></pre>
+</div>
+<div id="extract-and-read-gazetteer-file" class="section level2">
+<h2>5.2 Extract and Read Gazetteer File</h2>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a><span class="fu">unzip</span>(</span>
+<span id="cb54-2"><a href="#cb54-2" tabindex="-1"></a>  gazetteer_zip,</span>
+<span id="cb54-3"><a href="#cb54-3" tabindex="-1"></a>  <span class="at">exdir =</span> <span class="st">&quot;data&quot;</span></span>
+<span id="cb54-4"><a href="#cb54-4" tabindex="-1"></a>)</span>
+<span id="cb54-5"><a href="#cb54-5" tabindex="-1"></a></span>
+<span id="cb54-6"><a href="#cb54-6" tabindex="-1"></a>gazetteer_raw <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb54-7"><a href="#cb54-7" tabindex="-1"></a>  <span class="st">&quot;data/2024_Gaz_tracts_national.txt&quot;</span>,</span>
+<span id="cb54-8"><a href="#cb54-8" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb54-9"><a href="#cb54-9" tabindex="-1"></a>)</span>
+<span id="cb54-10"><a href="#cb54-10" tabindex="-1"></a></span>
+<span id="cb54-11"><a href="#cb54-11" tabindex="-1"></a><span class="fu">names</span>(gazetteer_raw)</span></code></pre></div>
+<pre><code>## [1] &quot;USPS&quot;        &quot;GEOID&quot;       &quot;ALAND&quot;       &quot;AWATER&quot;      &quot;ALAND_SQMI&quot; 
+## [6] &quot;AWATER_SQMI&quot; &quot;INTPTLAT&quot;    &quot;INTPTLONG&quot;</code></pre>
+</div>
+<div id="filter-manhattan-census-tracts-and-calculate-land-area"
+class="section level2">
+<h2>5.3 Filter Manhattan Census Tracts and Calculate Land Area</h2>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" tabindex="-1"></a>gazetteer_clean <span class="ot">&lt;-</span> gazetteer_raw <span class="sc">%&gt;%</span></span>
+<span id="cb56-2"><a href="#cb56-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_starts</span>(GEOID, <span class="st">&quot;36061&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb56-3"><a href="#cb56-3" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb56-4"><a href="#cb56-4" tabindex="-1"></a>    <span class="at">GEOID =</span> GEOID,</span>
+<span id="cb56-5"><a href="#cb56-5" tabindex="-1"></a>    <span class="at">land_area_sqmi =</span> ALAND_SQMI,</span>
+<span id="cb56-6"><a href="#cb56-6" tabindex="-1"></a>    <span class="at">land_area_km2 =</span> ALAND <span class="sc">/</span> <span class="dv">1000000</span></span>
+<span id="cb56-7"><a href="#cb56-7" tabindex="-1"></a>  )</span>
+<span id="cb56-8"><a href="#cb56-8" tabindex="-1"></a></span>
+<span id="cb56-9"><a href="#cb56-9" tabindex="-1"></a><span class="co"># Check the cleaned data</span></span>
+<span id="cb56-10"><a href="#cb56-10" tabindex="-1"></a><span class="fu">glimpse</span>(gazetteer_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 3
+## $ GEOID          &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;360610005…
+## $ land_area_sqmi &lt;dbl&gt; 0.029, 0.035, 0.120, 0.326, 0.093, 0.098, 0.085, 0.115,…
+## $ land_area_km2  &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.240406, 0.253…</code></pre>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="co"># Check number of Manhattan census tracts</span></span>
+<span id="cb58-2"><a href="#cb58-2" tabindex="-1"></a><span class="fu">nrow</span>(gazetteer_clean)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a><span class="co"># Check for missing land area</span></span>
+<span id="cb60-2"><a href="#cb60-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(gazetteer_clean<span class="sc">$</span>land_area_km2))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="calculate-population-density" class="section level2">
+<h2>5.4 Calculate Population Density</h2>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" tabindex="-1"></a>population_density_clean <span class="ot">&lt;-</span> population_clean <span class="sc">%&gt;%</span></span>
+<span id="cb62-2"><a href="#cb62-2" tabindex="-1"></a>  <span class="fu">left_join</span>(gazetteer_clean, <span class="at">by =</span> <span class="st">&quot;GEOID&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-3"><a href="#cb62-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb62-4"><a href="#cb62-4" tabindex="-1"></a>    <span class="at">population_density =</span> total_population <span class="sc">/</span> land_area_km2</span>
+<span id="cb62-5"><a href="#cb62-5" tabindex="-1"></a>  )</span>
+<span id="cb62-6"><a href="#cb62-6" tabindex="-1"></a></span>
+<span id="cb62-7"><a href="#cb62-7" tabindex="-1"></a><span class="co"># Check the resulting dataset</span></span>
+<span id="cb62-8"><a href="#cb62-8" tabindex="-1"></a><span class="fu">glimpse</span>(population_density_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 7
+## $ GEOID              &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;36061…
+## $ tract_name         &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;Censu…
+## $ total_population   &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, 1966, 1745, 65…
+## $ population_moe     &lt;dbl&gt; 14, 1277, 777, 14, 1393, 1087, 1467, 288, 211, 862,…
+## $ land_area_sqmi     &lt;dbl&gt; 0.029, 0.035, 0.120, 0.326, 0.093, 0.098, 0.085, 0.…
+## $ land_area_km2      &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.240406, 0…
+## $ population_density &lt;dbl&gt; 0.000, 29545.732, 21813.314, 0.000, 42852.508, 3607…</code></pre>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" tabindex="-1"></a><span class="co"># Check number of tracts</span></span>
+<span id="cb64-2"><a href="#cb64-2" tabindex="-1"></a><span class="fu">nrow</span>(population_density_clean)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" tabindex="-1"></a><span class="co"># Check missing population density</span></span>
+<span id="cb66-2"><a href="#cb66-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(population_density_clean<span class="sc">$</span>population_density))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" tabindex="-1"></a><span class="co"># Summary of population density</span></span>
+<span id="cb68-2"><a href="#cb68-2" tabindex="-1"></a><span class="fu">summary</span>(population_density_clean<span class="sc">$</span>population_density)</span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##       0   21992   35483   34925   44812  112956</code></pre>
+</div>
+<div id="save-population-density-dataset" class="section level2">
+<h2>5.5 Save Population Density Dataset</h2>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb70-2"><a href="#cb70-2" tabindex="-1"></a>  population_density_clean,</span>
+<span id="cb70-3"><a href="#cb70-3" tabindex="-1"></a>  <span class="st">&quot;data/population_density_vyp2105.csv&quot;</span></span>
+<span id="cb70-4"><a href="#cb70-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>Population density was calculated by dividing the total population of
+each census tract by its land area in square kilometers. Across the 310
+census tracts, the median population density was approximately 35,483
+people per square kilometer, while the mean was approximately 34,925.
+Density ranged from zero to approximately 112,956 people per square
+kilometer, demonstrating substantial differences in population
+concentration across Manhattan.</p>
+</div>
+</div>
+<div id="combine-socioeconomic-variables" class="section level1">
+<h1>6. Combine Socioeconomic Variables</h1>
+<div id="merge-all-socioeconomic-datasets" class="section level2">
+<h2>6.1 Merge All Socioeconomic Datasets</h2>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a>socioeconomic_clean <span class="ot">&lt;-</span> population_density_clean <span class="sc">%&gt;%</span></span>
+<span id="cb71-2"><a href="#cb71-2" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb71-3"><a href="#cb71-3" tabindex="-1"></a>    GEOID,</span>
+<span id="cb71-4"><a href="#cb71-4" tabindex="-1"></a>    tract_name,</span>
+<span id="cb71-5"><a href="#cb71-5" tabindex="-1"></a>    total_population,</span>
+<span id="cb71-6"><a href="#cb71-6" tabindex="-1"></a>    land_area_km2,</span>
+<span id="cb71-7"><a href="#cb71-7" tabindex="-1"></a>    population_density</span>
+<span id="cb71-8"><a href="#cb71-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb71-9"><a href="#cb71-9" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb71-10"><a href="#cb71-10" tabindex="-1"></a>    poverty_clean <span class="sc">%&gt;%</span></span>
+<span id="cb71-11"><a href="#cb71-11" tabindex="-1"></a>      <span class="fu">select</span>(GEOID, poverty_total, below_poverty, poverty_rate),</span>
+<span id="cb71-12"><a href="#cb71-12" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;GEOID&quot;</span></span>
+<span id="cb71-13"><a href="#cb71-13" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb71-14"><a href="#cb71-14" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb71-15"><a href="#cb71-15" tabindex="-1"></a>    income_clean <span class="sc">%&gt;%</span></span>
+<span id="cb71-16"><a href="#cb71-16" tabindex="-1"></a>      <span class="fu">select</span>(GEOID, median_income, income_250k_plus),</span>
+<span id="cb71-17"><a href="#cb71-17" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;GEOID&quot;</span></span>
+<span id="cb71-18"><a href="#cb71-18" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb71-19"><a href="#cb71-19" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb71-20"><a href="#cb71-20" tabindex="-1"></a>    crowding_clean <span class="sc">%&gt;%</span></span>
+<span id="cb71-21"><a href="#cb71-21" tabindex="-1"></a>      <span class="fu">select</span>(GEOID, total_occupied, overcrowded_households, crowding_rate),</span>
+<span id="cb71-22"><a href="#cb71-22" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;GEOID&quot;</span></span>
+<span id="cb71-23"><a href="#cb71-23" tabindex="-1"></a>  )</span>
+<span id="cb71-24"><a href="#cb71-24" tabindex="-1"></a></span>
+<span id="cb71-25"><a href="#cb71-25" tabindex="-1"></a><span class="co"># Inspect the combined dataset</span></span>
+<span id="cb71-26"><a href="#cb71-26" tabindex="-1"></a><span class="fu">glimpse</span>(socioeconomic_clean)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 13
+## $ GEOID                  &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;36061000202&quot;, &quot;3…
+## $ tract_name             &lt;chr&gt; &quot;Census Tract 1; New York County; New York&quot;, &quot;C…
+## $ total_population       &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, 1966, 1745…
+## $ land_area_km2          &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.843918, 0.24040…
+## $ population_density     &lt;dbl&gt; 0.000, 29545.732, 21813.314, 0.000, 42852.508, …
+## $ poverty_total          &lt;dbl&gt; 0, 2642, 6601, 0, 10068, 9134, 8729, 1938, 1745…
+## $ below_poverty          &lt;dbl&gt; 0, 1357, 1892, 0, 3492, 344, 3460, 128, 69, 309…
+## $ poverty_rate           &lt;dbl&gt; NA, 51.3626041, 28.6623239, NA, 34.6841478, 3.7…
+## $ median_income          &lt;dbl&gt; NA, 37353, 36688, NA, 36893, 190388, 31262, 250…
+## $ income_250k_plus       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE…
+## $ total_occupied         &lt;dbl&gt; 0, 852, 3163, 0, 5393, 5224, 4355, 893, 812, 25…
+## $ overcrowded_households &lt;dbl&gt; 0, 129, 215, 0, 448, 341, 436, 90, 17, 177, 31,…
+## $ crowding_rate          &lt;dbl&gt; NA, 15.1408451, 6.7973443, NA, 8.3070647, 6.527…</code></pre>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" tabindex="-1"></a><span class="co"># Check number of census tracts</span></span>
+<span id="cb73-2"><a href="#cb73-2" tabindex="-1"></a><span class="fu">nrow</span>(socioeconomic_clean)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a><span class="co"># Check for duplicate GEOIDs</span></span>
+<span id="cb75-2"><a href="#cb75-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(socioeconomic_clean<span class="sc">$</span>GEOID))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="save-combined-socioeconomic-dataset" class="section level2">
+<h2>6.2 Save Combined Socioeconomic Dataset</h2>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb77-2"><a href="#cb77-2" tabindex="-1"></a>  socioeconomic_clean,</span>
+<span id="cb77-3"><a href="#cb77-3" tabindex="-1"></a>  <span class="st">&quot;data/socioeconomic_clean_vyp2105.csv&quot;</span></span>
+<span id="cb77-4"><a href="#cb77-4" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="check-missing-values" class="section level2">
+<h2>6.3 Check Missing Values</h2>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" tabindex="-1"></a>socioeconomic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb78-2"><a href="#cb78-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb78-3"><a href="#cb78-3" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb78-4"><a href="#cb78-4" tabindex="-1"></a>      <span class="fu">c</span>(</span>
+<span id="cb78-5"><a href="#cb78-5" tabindex="-1"></a>        population_density,</span>
+<span id="cb78-6"><a href="#cb78-6" tabindex="-1"></a>        poverty_rate,</span>
+<span id="cb78-7"><a href="#cb78-7" tabindex="-1"></a>        median_income,</span>
+<span id="cb78-8"><a href="#cb78-8" tabindex="-1"></a>        crowding_rate</span>
+<span id="cb78-9"><a href="#cb78-9" tabindex="-1"></a>      ),</span>
+<span id="cb78-10"><a href="#cb78-10" tabindex="-1"></a>      <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.x))</span>
+<span id="cb78-11"><a href="#cb78-11" tabindex="-1"></a>    )</span>
+<span id="cb78-12"><a href="#cb78-12" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 4
+##   population_density poverty_rate median_income crowding_rate
+##                &lt;int&gt;        &lt;int&gt;         &lt;int&gt;         &lt;int&gt;
+## 1                  0            8            12             9</code></pre>
+<p>The four socioeconomic datasets were combined using census tract
+GEOIDs. The resulting dataset contains 310 Manhattan census tracts with
+no duplicate GEOIDs. The average population density was approximately
+34,925 people per square kilometer, the average poverty rate was 16.4%,
+the average median household income was $121,679, and the average
+household crowding rate was 5.18%.</p>
+<p>Some socioeconomic variables contain missing values because of
+unavailable or non-calculable estimates. These missing values were
+retained rather than replaced with assumed values.</p>
+</div>
+</div>
+<div id="census-tract-geographic-data" class="section level1">
+<h1>7. Census Tract Geographic Data</h1>
+<div id="import-and-prepare-census-tract-boundaries"
+class="section level2">
+<h2>7.1 Import and Prepare Census Tract Boundaries</h2>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" tabindex="-1"></a>tract_boundaries_raw <span class="ot">&lt;-</span> <span class="fu">st_read</span>(</span>
+<span id="cb80-2"><a href="#cb80-2" tabindex="-1"></a>  <span class="st">&quot;data/2020_Census_Tracts_20261207.geojson&quot;</span></span>
+<span id="cb80-3"><a href="#cb80-3" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## Reading layer `2020_Census_Tracts_20261207&#39; from data source 
+##   `/Users/vidhipatel/Desktop/p8105-final-project/data/2020_Census_Tracts_20261207.geojson&#39; 
+##   using driver `GeoJSON&#39;
+## Simple feature collection with 2325 features and 17 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -74.25559 ymin: 40.49613 xmax: -73.70001 ymax: 40.91553
+## Geodetic CRS:  WGS 84</code></pre>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" tabindex="-1"></a>tract_boundaries_clean <span class="ot">&lt;-</span> tract_boundaries_raw <span class="sc">%&gt;%</span></span>
+<span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>  <span class="fu">filter</span>(boroname <span class="sc">==</span> <span class="st">&quot;Manhattan&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb82-4"><a href="#cb82-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">as.character</span>(geoid)</span>
+<span id="cb82-5"><a href="#cb82-5" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb82-6"><a href="#cb82-6" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb82-7"><a href="#cb82-7" tabindex="-1"></a>    GEOID,</span>
+<span id="cb82-8"><a href="#cb82-8" tabindex="-1"></a>    ctlabel,</span>
+<span id="cb82-9"><a href="#cb82-9" tabindex="-1"></a>    nta2020,</span>
+<span id="cb82-10"><a href="#cb82-10" tabindex="-1"></a>    ntaname,</span>
+<span id="cb82-11"><a href="#cb82-11" tabindex="-1"></a>    cdta2020,</span>
+<span id="cb82-12"><a href="#cb82-12" tabindex="-1"></a>    cdtaname,</span>
+<span id="cb82-13"><a href="#cb82-13" tabindex="-1"></a>    geometry</span>
+<span id="cb82-14"><a href="#cb82-14" tabindex="-1"></a>  )</span>
+<span id="cb82-15"><a href="#cb82-15" tabindex="-1"></a></span>
+<span id="cb82-16"><a href="#cb82-16" tabindex="-1"></a><span class="co"># Check the dataset</span></span>
+<span id="cb82-17"><a href="#cb82-17" tabindex="-1"></a><span class="fu">nrow</span>(tract_boundaries_clean)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(tract_boundaries_clean<span class="sc">$</span>GEOID))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="check-geographic-identifiers" class="section level2">
+<h2>7.2 Check Geographic Identifiers</h2>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" tabindex="-1"></a>tract_boundaries_clean <span class="sc">%&gt;%</span></span>
+<span id="cb86-2"><a href="#cb86-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb86-3"><a href="#cb86-3" tabindex="-1"></a>    <span class="at">total_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb86-4"><a href="#cb86-4" tabindex="-1"></a>    <span class="at">missing_nta =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(nta2020)),</span>
+<span id="cb86-5"><a href="#cb86-5" tabindex="-1"></a>    <span class="at">missing_cdta =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(cdta2020)),</span>
+<span id="cb86-6"><a href="#cb86-6" tabindex="-1"></a>    <span class="at">unique_nta =</span> <span class="fu">n_distinct</span>(nta2020),</span>
+<span id="cb86-7"><a href="#cb86-7" tabindex="-1"></a>    <span class="at">unique_cdta =</span> <span class="fu">n_distinct</span>(cdta2020)</span>
+<span id="cb86-8"><a href="#cb86-8" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## Simple feature collection with 1 feature and 5 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -74.04773 ymin: 40.68292 xmax: -73.90665 ymax: 40.87904
+## Geodetic CRS:  WGS 84
+##   total_tracts missing_nta missing_cdta unique_nta unique_cdta
+## 1          310           0            0         39          14
+##                         geometry
+## 1 MULTIPOLYGON (((-73.96421 4...</code></pre>
+<p>The geographic dataset contains 310 Manhattan census tracts. Each
+tract has a unique GEOID, and the dataset includes neighborhood
+tabulation area (NTA) and community district tabulation area (CDTA)
+identifiers. These geographic identifiers provide the spatial framework
+for connecting socioeconomic characteristics with rodent inspection
+activity.</p>
+</div>
+</div>
+<div id="rodent-inspection-data" class="section level1">
+<h1>8. Rodent Inspection Data</h1>
+<div id="import-rodent-inspection-dataset" class="section level2">
+<h2>8.1 Import Rodent Inspection Dataset</h2>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" tabindex="-1"></a>rodent_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb88-2"><a href="#cb88-2" tabindex="-1"></a>  <span class="st">&quot;data/Rodent_Inspection_20261207.csv&quot;</span>,</span>
+<span id="cb88-3"><a href="#cb88-3" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb88-4"><a href="#cb88-4" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb88-5"><a href="#cb88-5" tabindex="-1"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb88-6"><a href="#cb88-6" tabindex="-1"></a></span>
+<span id="cb88-7"><a href="#cb88-7" tabindex="-1"></a><span class="fu">dim</span>(rodent_raw)</span></code></pre></div>
+<pre><code>## [1] 285321     24</code></pre>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" tabindex="-1"></a><span class="fu">glimpse</span>(rodent_raw)</span></code></pre></div>
+<pre><code>## Rows: 285,321
+## Columns: 24
+## $ job_id_case_id   &lt;chr&gt; &quot;PC7614429&quot;, &quot;PC7814696&quot;, &quot;PC7705978&quot;, &quot;PC8239745&quot;, &quot;…
+## $ inspection_date  &lt;chr&gt; &quot;07/06/2020 08:05:51 AM&quot;, &quot;03/04/2022 03:40:00 PM&quot;, &quot;…
+## $ inspection_type  &lt;chr&gt; &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;, &quot;Initial&quot;…
+## $ house_number     &lt;chr&gt; &quot;AVENUE&quot;, &quot;ISHAM&quot;, &quot;EAST&quot;, &quot;WEST&quot;, &quot;AVENUE&quot;, &quot;WEST&quot;, …
+## $ street_name      &lt;chr&gt; &quot;C&quot;, &quot;STREET&quot;, &quot;8 STREET&quot;, &quot;143 STREET&quot;, &quot;C&quot;, &quot;180 ST…
+## $ zip_code         &lt;dbl&gt; 10009, 10034, 10009, 10031, 10009, 10033, NA, 10034, …
+## $ borough          &lt;chr&gt; &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;Manhattan&quot;, &quot;…
+## $ result           &lt;chr&gt; &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Passed&quot;, &quot;Pa…
+## $ letter_type      &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ observations     &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ bbl              &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ boro_code        &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
+## $ block            &lt;dbl&gt; 379, 2243, 377, 2089, 379, 2177, 1201, 2199, 346, 375…
+## $ lot              &lt;dbl&gt; 1, 20, 18, 39, 2, 168, 6, 18, 75, 35, 79, 15, 30, 44,…
+## $ x_coord          &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ y_coord          &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ latitude         &lt;dbl&gt; NA, NA, NA, NA, NA, NA, 0, NA, NA, NA, NA, NA, NA, NA…
+## $ longitude        &lt;dbl&gt; NA, NA, NA, NA, NA, NA, 0, NA, NA, NA, NA, NA, NA, NA…
+## $ location         &lt;chr&gt; NA, NA, NA, NA, NA, NA, &quot;(0.0, 0.0)&quot;, NA, NA, NA, NA,…
+## $ community_board  &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 3, NA…
+## $ council_district &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 1, NA…
+## $ census_tract     &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 16, N…
+## $ bin              &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+## $ nta              &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, &quot;Chin…</code></pre>
+</div>
+<div id="explore-rodent-inspection-data" class="section level2">
+<h2>8.2 Explore Rodent Inspection Data</h2>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" tabindex="-1"></a><span class="co"># Check inspection years</span></span>
+<span id="cb92-2"><a href="#cb92-2" tabindex="-1"></a>rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb92-3"><a href="#cb92-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">inspection_date =</span> <span class="fu">mdy_hms</span>(inspection_date)) <span class="sc">%&gt;%</span></span>
+<span id="cb92-4"><a href="#cb92-4" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">year =</span> <span class="fu">year</span>(inspection_date), <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##    year     n
+##   &lt;dbl&gt; &lt;int&gt;
+## 1  2023 84148
+## 2  2024 76182
+## 3  2022 73714
+## 4  2021 32000
+## 5  2020 19277</code></pre>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" tabindex="-1"></a><span class="co"># Check inspection results</span></span>
+<span id="cb94-2"><a href="#cb94-2" tabindex="-1"></a>rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb94-3"><a href="#cb94-3" tabindex="-1"></a>  <span class="fu">count</span>(result, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 7 × 2
+##   result                                        n
+##   &lt;chr&gt;                                     &lt;int&gt;
+## 1 Passed                                   150459
+## 2 Failed for Rat Activity                   52143
+## 3 Bait applied                              44705
+## 4 Failed for Rat Activity and Other Reason  16407
+## 5 Failed for Other Reason                   12117
+## 6 Stoppage done                              5070
+## 7 Monitoring visit                           4420</code></pre>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" tabindex="-1"></a><span class="co"># Check inspection types</span></span>
+<span id="cb96-2"><a href="#cb96-2" tabindex="-1"></a>rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb96-3"><a href="#cb96-3" tabindex="-1"></a>  <span class="fu">count</span>(inspection_type, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 4 × 2
+##   inspection_type      n
+##   &lt;chr&gt;            &lt;int&gt;
+## 1 Initial         188591
+## 2 Treatments       49125
+## 3 Compliance       42535
+## 4 Stoppage          5070</code></pre>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" tabindex="-1"></a><span class="co"># Check census tract information</span></span>
+<span id="cb98-2"><a href="#cb98-2" tabindex="-1"></a>rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb98-3"><a href="#cb98-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb98-4"><a href="#cb98-4" tabindex="-1"></a>    <span class="at">total_records =</span> <span class="fu">n</span>(),</span>
+<span id="cb98-5"><a href="#cb98-5" tabindex="-1"></a>    <span class="at">missing_census_tract =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(census_tract)),</span>
+<span id="cb98-6"><a href="#cb98-6" tabindex="-1"></a>    <span class="at">unique_census_tracts =</span> <span class="fu">n_distinct</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb98-7"><a href="#cb98-7" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   total_records missing_census_tract unique_census_tracts
+##           &lt;int&gt;                &lt;int&gt;                &lt;int&gt;
+## 1        285321                 5679                  311</code></pre>
+</div>
+<div id="check-boroughs-and-census-tract-identifiers"
+class="section level2">
+<h2>8.3 Check Boroughs and Census Tract Identifiers</h2>
+<div class="sourceCode" id="cb100"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" tabindex="-1"></a><span class="co"># Check how many records belong to each borough</span></span>
+<span id="cb100-2"><a href="#cb100-2" tabindex="-1"></a>rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb100-3"><a href="#cb100-3" tabindex="-1"></a>  <span class="fu">count</span>(borough, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##   borough        n
+##   &lt;chr&gt;      &lt;int&gt;
+## 1 Manhattan 285321</code></pre>
+<div class="sourceCode" id="cb102"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" tabindex="-1"></a><span class="co"># Keep Manhattan records only</span></span>
+<span id="cb102-2"><a href="#cb102-2" tabindex="-1"></a>rodent_manhattan <span class="ot">&lt;-</span> rodent_raw <span class="sc">%&gt;%</span></span>
+<span id="cb102-3"><a href="#cb102-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_to_upper</span>(borough) <span class="sc">==</span> <span class="st">&quot;MANHATTAN&quot;</span>)</span>
+<span id="cb102-4"><a href="#cb102-4" tabindex="-1"></a></span>
+<span id="cb102-5"><a href="#cb102-5" tabindex="-1"></a><span class="co"># Check the Manhattan dataset</span></span>
+<span id="cb102-6"><a href="#cb102-6" tabindex="-1"></a><span class="fu">nrow</span>(rodent_manhattan)</span></code></pre></div>
+<pre><code>## [1] 285321</code></pre>
+<div class="sourceCode" id="cb104"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" tabindex="-1"></a><span class="co"># Check missing and unique census tract values</span></span>
+<span id="cb104-2"><a href="#cb104-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb104-3"><a href="#cb104-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb104-4"><a href="#cb104-4" tabindex="-1"></a>    <span class="at">total_records =</span> <span class="fu">n</span>(),</span>
+<span id="cb104-5"><a href="#cb104-5" tabindex="-1"></a>    <span class="at">missing_census_tract =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(census_tract) <span class="sc">|</span> census_tract <span class="sc">==</span> <span class="st">&quot;&quot;</span>),</span>
+<span id="cb104-6"><a href="#cb104-6" tabindex="-1"></a>    <span class="at">unique_census_tracts =</span> <span class="fu">n_distinct</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb104-7"><a href="#cb104-7" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   total_records missing_census_tract unique_census_tracts
+##           &lt;int&gt;                &lt;int&gt;                &lt;int&gt;
+## 1        285321                 5679                  311</code></pre>
+<div class="sourceCode" id="cb106"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" tabindex="-1"></a><span class="co"># Inspect census tract values</span></span>
+<span id="cb106-2"><a href="#cb106-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb106-3"><a href="#cb106-3" tabindex="-1"></a>  <span class="fu">distinct</span>(census_tract) <span class="sc">%&gt;%</span></span>
+<span id="cb106-4"><a href="#cb106-4" tabindex="-1"></a>  <span class="fu">arrange</span>(census_tract) <span class="sc">%&gt;%</span></span>
+<span id="cb106-5"><a href="#cb106-5" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 312 × 1
+##    census_tract
+##           &lt;dbl&gt;
+##  1            6
+##  2            7
+##  3            8
+##  4            9
+##  5           12
+##  6           13
+##  7           16
+##  8           18
+##  9           20
+## 10           21
+## 11           24
+## 12           25
+## 13           27
+## 14           28
+## 15           31
+## 16           32
+## 17           33
+## 18           34
+## 19           37
+## 20           38
+## # ℹ 292 more rows</code></pre>
+</div>
+<div id="inspect-census-tract-identifier-format" class="section level2">
+<h2>8.4 Inspect Census Tract Identifier Format</h2>
+<div class="sourceCode" id="cb108"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" tabindex="-1"></a><span class="co"># Examine the structure and range of census tract identifiers</span></span>
+<span id="cb108-2"><a href="#cb108-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb108-3"><a href="#cb108-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb108-4"><a href="#cb108-4" tabindex="-1"></a>    <span class="at">minimum_tract =</span> <span class="fu">min</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb108-5"><a href="#cb108-5" tabindex="-1"></a>    <span class="at">maximum_tract =</span> <span class="fu">max</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb108-6"><a href="#cb108-6" tabindex="-1"></a>    <span class="at">number_of_unique_tracts =</span> <span class="fu">n_distinct</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb108-7"><a href="#cb108-7" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   minimum_tract maximum_tract number_of_unique_tracts
+##           &lt;dbl&gt;         &lt;dbl&gt;                   &lt;int&gt;
+## 1             6         31704                     311</code></pre>
+<div class="sourceCode" id="cb110"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" tabindex="-1"></a><span class="co"># Inspect the most frequent census tract identifiers</span></span>
+<span id="cb110-2"><a href="#cb110-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb110-3"><a href="#cb110-3" tabindex="-1"></a>  <span class="fu">count</span>(census_tract, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb110-4"><a href="#cb110-4" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 20 × 2
+##    census_tract     n
+##           &lt;dbl&gt; &lt;int&gt;
+##  1           NA  5679
+##  2           38  5232
+##  3           34  4464
+##  4          220  4437
+##  5           32  4160
+##  6          232  4058
+##  7           18  3623
+##  8          188  3383
+##  9           73  3368
+## 10           16  3362
+## 11          172  3323
+## 12          218  3160
+## 13            8  3129
+## 14          228  3128
+## 15          216  3090
+## 16          230  2908
+## 17          166  2823
+## 18          127  2792
+## 19          169  2729
+## 20         2602  2709</code></pre>
+<div class="sourceCode" id="cb112"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" tabindex="-1"></a><span class="co"># Check whether census tract identifiers contain decimals</span></span>
+<span id="cb112-2"><a href="#cb112-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb112-3"><a href="#cb112-3" tabindex="-1"></a>  <span class="fu">distinct</span>(census_tract) <span class="sc">%&gt;%</span></span>
+<span id="cb112-4"><a href="#cb112-4" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(census_tract)) <span class="sc">%&gt;%</span></span>
+<span id="cb112-5"><a href="#cb112-5" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">30</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 312 × 1
+##    census_tract
+##           &lt;dbl&gt;
+##  1        31704
+##  2        31703
+##  3        24302
+##  4        24301
+##  5        23804
+##  6        23803
+##  7        23802
+##  8        23502
+##  9        23501
+## 10        22302
+## 11        22301
+## 12        22102
+## 13        21703
+## 14        21303
+## 15        20901
+## 16        20702
+## 17        20701
+## 18        20102
+## 19        20101
+## 20        19702
+## 21        19701
+## 22        18501
+## 23        17402
+## 24        17401
+## 25        16002
+## 26        16001
+## 27        15802
+## 28        15801
+## 29        15602
+## 30        15601
+## # ℹ 282 more rows</code></pre>
+</div>
+<div id="standardize-and-validate-census-tract-geoids"
+class="section level2">
+<h2>8.5 Standardize and Validate Census Tract GEOIDs</h2>
+<div id="prepare-manhattan-census-tract-boundaries"
+class="section level3">
+<h3>8.5.1 Prepare Manhattan Census Tract Boundaries</h3>
+<div class="sourceCode" id="cb114"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" tabindex="-1"></a><span class="co"># Keep only Manhattan census tract boundaries</span></span>
+<span id="cb114-2"><a href="#cb114-2" tabindex="-1"></a>tract_boundaries_clean <span class="ot">&lt;-</span> tract_boundaries_raw <span class="sc">%&gt;%</span></span>
+<span id="cb114-3"><a href="#cb114-3" tabindex="-1"></a>  <span class="fu">filter</span>(boroname <span class="sc">==</span> <span class="st">&quot;Manhattan&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb114-4"><a href="#cb114-4" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb114-5"><a href="#cb114-5" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">as.character</span>(geoid)</span>
+<span id="cb114-6"><a href="#cb114-6" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb114-7"><a href="#cb114-7" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb114-8"><a href="#cb114-8" tabindex="-1"></a>    GEOID,</span>
+<span id="cb114-9"><a href="#cb114-9" tabindex="-1"></a>    ctlabel,</span>
+<span id="cb114-10"><a href="#cb114-10" tabindex="-1"></a>    nta2020,</span>
+<span id="cb114-11"><a href="#cb114-11" tabindex="-1"></a>    ntaname,</span>
+<span id="cb114-12"><a href="#cb114-12" tabindex="-1"></a>    cdta2020,</span>
+<span id="cb114-13"><a href="#cb114-13" tabindex="-1"></a>    cdtaname,</span>
+<span id="cb114-14"><a href="#cb114-14" tabindex="-1"></a>    geometry</span>
+<span id="cb114-15"><a href="#cb114-15" tabindex="-1"></a>  )</span>
+<span id="cb114-16"><a href="#cb114-16" tabindex="-1"></a></span>
+<span id="cb114-17"><a href="#cb114-17" tabindex="-1"></a><span class="co"># Check the cleaned boundary dataset</span></span>
+<span id="cb114-18"><a href="#cb114-18" tabindex="-1"></a><span class="fu">nrow</span>(tract_boundaries_clean)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb116"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(tract_boundaries_clean<span class="sc">$</span>GEOID))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb118"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" tabindex="-1"></a>tract_boundaries_clean <span class="sc">%&gt;%</span></span>
+<span id="cb118-2"><a href="#cb118-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb118-3"><a href="#cb118-3" tabindex="-1"></a>    <span class="at">total_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb118-4"><a href="#cb118-4" tabindex="-1"></a>    <span class="at">missing_GEOID =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(GEOID)),</span>
+<span id="cb118-5"><a href="#cb118-5" tabindex="-1"></a>    <span class="at">unique_GEOIDs =</span> <span class="fu">n_distinct</span>(GEOID)</span>
+<span id="cb118-6"><a href="#cb118-6" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## Simple feature collection with 1 feature and 3 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -74.04773 ymin: 40.68292 xmax: -73.90665 ymax: 40.87904
+## Geodetic CRS:  WGS 84
+##   total_tracts missing_GEOID unique_GEOIDs                       geometry
+## 1          310             0           310 MULTIPOLYGON (((-73.96421 4...</code></pre>
+</div>
+<div id="inspect-rodent-census-tract-identifiers"
+class="section level3">
+<h3>8.5.2 Inspect Rodent Census Tract Identifiers</h3>
+<div class="sourceCode" id="cb120"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" tabindex="-1"></a><span class="co"># Examine the most frequently reported census tract values</span></span>
+<span id="cb120-2"><a href="#cb120-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb120-3"><a href="#cb120-3" tabindex="-1"></a>  <span class="fu">count</span>(census_tract, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb120-4"><a href="#cb120-4" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 20 × 2
+##    census_tract     n
+##           &lt;dbl&gt; &lt;int&gt;
+##  1           NA  5679
+##  2           38  5232
+##  3           34  4464
+##  4          220  4437
+##  5           32  4160
+##  6          232  4058
+##  7           18  3623
+##  8          188  3383
+##  9           73  3368
+## 10           16  3362
+## 11          172  3323
+## 12          218  3160
+## 13            8  3129
+## 14          228  3128
+## 15          216  3090
+## 16          230  2908
+## 17          166  2823
+## 18          127  2792
+## 19          169  2729
+## 20         2602  2709</code></pre>
+<div class="sourceCode" id="cb122"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" tabindex="-1"></a><span class="co"># Examine the distinct census tract identifiers</span></span>
+<span id="cb122-2"><a href="#cb122-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb122-3"><a href="#cb122-3" tabindex="-1"></a>  <span class="fu">distinct</span>(census_tract) <span class="sc">%&gt;%</span></span>
+<span id="cb122-4"><a href="#cb122-4" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(census_tract)) <span class="sc">%&gt;%</span></span>
+<span id="cb122-5"><a href="#cb122-5" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">30</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 312 × 1
+##    census_tract
+##           &lt;dbl&gt;
+##  1        31704
+##  2        31703
+##  3        24302
+##  4        24301
+##  5        23804
+##  6        23803
+##  7        23802
+##  8        23502
+##  9        23501
+## 10        22302
+## 11        22301
+## 12        22102
+## 13        21703
+## 14        21303
+## 15        20901
+## 16        20702
+## 17        20701
+## 18        20102
+## 19        20101
+## 20        19702
+## 21        19701
+## 22        18501
+## 23        17402
+## 24        17401
+## 25        16002
+## 26        16001
+## 27        15802
+## 28        15801
+## 29        15602
+## 30        15601
+## # ℹ 282 more rows</code></pre>
+<div class="sourceCode" id="cb124"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" tabindex="-1"></a><span class="co"># Check the range and number of unique identifiers</span></span>
+<span id="cb124-2"><a href="#cb124-2" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb124-3"><a href="#cb124-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb124-4"><a href="#cb124-4" tabindex="-1"></a>    <span class="at">minimum_tract =</span> <span class="fu">min</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-5"><a href="#cb124-5" tabindex="-1"></a>    <span class="at">maximum_tract =</span> <span class="fu">max</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-6"><a href="#cb124-6" tabindex="-1"></a>    <span class="at">number_of_unique_tracts =</span> <span class="fu">n_distinct</span>(census_tract, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-7"><a href="#cb124-7" tabindex="-1"></a>    <span class="at">missing_tracts =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(census_tract))</span>
+<span id="cb124-8"><a href="#cb124-8" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 4
+##   minimum_tract maximum_tract number_of_unique_tracts missing_tracts
+##           &lt;dbl&gt;         &lt;dbl&gt;                   &lt;int&gt;          &lt;int&gt;
+## 1             6         31704                     311           5679</code></pre>
+</div>
+<div id="standardize-rodent-census-tract-identifiers"
+class="section level3">
+<h3>8.5.3 Standardize Rodent Census Tract Identifiers</h3>
+<div class="sourceCode" id="cb126"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" tabindex="-1"></a><span class="co"># Convert rodent census tract identifiers into standardized GEOIDs</span></span>
+<span id="cb126-2"><a href="#cb126-2" tabindex="-1"></a>rodent_manhattan <span class="ot">&lt;-</span> rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb126-3"><a href="#cb126-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb126-4"><a href="#cb126-4" tabindex="-1"></a>    <span class="at">tract_code =</span> <span class="fu">case_when</span>(</span>
+<span id="cb126-5"><a href="#cb126-5" tabindex="-1"></a>      <span class="fu">is.na</span>(census_tract) <span class="sc">~</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb126-6"><a href="#cb126-6" tabindex="-1"></a>      census_tract <span class="sc">&lt;</span> <span class="dv">1000</span> <span class="sc">~</span> <span class="fu">round</span>(census_tract <span class="sc">*</span> <span class="dv">100</span>),</span>
+<span id="cb126-7"><a href="#cb126-7" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> census_tract</span>
+<span id="cb126-8"><a href="#cb126-8" tabindex="-1"></a>    ),</span>
+<span id="cb126-9"><a href="#cb126-9" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">if_else</span>(</span>
+<span id="cb126-10"><a href="#cb126-10" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(tract_code),</span>
+<span id="cb126-11"><a href="#cb126-11" tabindex="-1"></a>      <span class="fu">paste0</span>(<span class="st">&quot;36061&quot;</span>, <span class="fu">sprintf</span>(<span class="st">&quot;%06d&quot;</span>, <span class="fu">as.integer</span>(tract_code))),</span>
+<span id="cb126-12"><a href="#cb126-12" tabindex="-1"></a>      <span class="cn">NA_character_</span></span>
+<span id="cb126-13"><a href="#cb126-13" tabindex="-1"></a>    )</span>
+<span id="cb126-14"><a href="#cb126-14" tabindex="-1"></a>  )</span>
+<span id="cb126-15"><a href="#cb126-15" tabindex="-1"></a></span>
+<span id="cb126-16"><a href="#cb126-16" tabindex="-1"></a><span class="co"># Inspect the standardized identifiers</span></span>
+<span id="cb126-17"><a href="#cb126-17" tabindex="-1"></a>rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb126-18"><a href="#cb126-18" tabindex="-1"></a>  <span class="fu">select</span>(census_tract, tract_code, GEOID) <span class="sc">%&gt;%</span></span>
+<span id="cb126-19"><a href="#cb126-19" tabindex="-1"></a>  <span class="fu">distinct</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb126-20"><a href="#cb126-20" tabindex="-1"></a>  <span class="fu">arrange</span>(census_tract) <span class="sc">%&gt;%</span></span>
+<span id="cb126-21"><a href="#cb126-21" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 312 × 3
+##    census_tract tract_code GEOID      
+##           &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;      
+##  1            6        600 36061000600
+##  2            7        700 36061000700
+##  3            8        800 36061000800
+##  4            9        900 36061000900
+##  5           12       1200 36061001200
+##  6           13       1300 36061001300
+##  7           16       1600 36061001600
+##  8           18       1800 36061001800
+##  9           20       2000 36061002000
+## 10           21       2100 36061002100
+## 11           24       2400 36061002400
+## 12           25       2500 36061002500
+## 13           27       2700 36061002700
+## 14           28       2800 36061002800
+## 15           31       3100 36061003100
+## 16           32       3200 36061003200
+## 17           33       3300 36061003300
+## 18           34       3400 36061003400
+## 19           37       3700 36061003700
+## 20           38       3800 36061003800
+## # ℹ 292 more rows</code></pre>
+</div>
+<div id="match-rodent-records-to-census-tract-boundaries"
+class="section level3">
+<h3>8.5.4 Match Rodent Records to Census Tract Boundaries</h3>
+<div class="sourceCode" id="cb128"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" tabindex="-1"></a><span class="co"># Identify rodent records whose GEOIDs match Manhattan boundaries</span></span>
+<span id="cb128-2"><a href="#cb128-2" tabindex="-1"></a>rodent_manhattan <span class="ot">&lt;-</span> rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb128-3"><a href="#cb128-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb128-4"><a href="#cb128-4" tabindex="-1"></a>    <span class="at">geoid_matched =</span> <span class="sc">!</span><span class="fu">is.na</span>(GEOID) <span class="sc">&amp;</span></span>
+<span id="cb128-5"><a href="#cb128-5" tabindex="-1"></a>      GEOID <span class="sc">%in%</span> tract_boundaries_clean<span class="sc">$</span>GEOID</span>
+<span id="cb128-6"><a href="#cb128-6" tabindex="-1"></a>  )</span>
+<span id="cb128-7"><a href="#cb128-7" tabindex="-1"></a></span>
+<span id="cb128-8"><a href="#cb128-8" tabindex="-1"></a><span class="co"># Summarize GEOID matching results</span></span>
+<span id="cb128-9"><a href="#cb128-9" tabindex="-1"></a>geoid_match_summary <span class="ot">&lt;-</span> rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb128-10"><a href="#cb128-10" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb128-11"><a href="#cb128-11" tabindex="-1"></a>    <span class="at">total_records =</span> <span class="fu">n</span>(),</span>
+<span id="cb128-12"><a href="#cb128-12" tabindex="-1"></a>    <span class="at">records_with_geoid =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(GEOID)),</span>
+<span id="cb128-13"><a href="#cb128-13" tabindex="-1"></a>    <span class="at">matched_records =</span> <span class="fu">sum</span>(geoid_matched),</span>
+<span id="cb128-14"><a href="#cb128-14" tabindex="-1"></a>    <span class="at">unmatched_records =</span> <span class="fu">sum</span>(</span>
+<span id="cb128-15"><a href="#cb128-15" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(GEOID) <span class="sc">&amp;</span> <span class="sc">!</span>geoid_matched</span>
+<span id="cb128-16"><a href="#cb128-16" tabindex="-1"></a>    ),</span>
+<span id="cb128-17"><a href="#cb128-17" tabindex="-1"></a>    <span class="at">records_without_geoid =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(GEOID)),</span>
+<span id="cb128-18"><a href="#cb128-18" tabindex="-1"></a>    <span class="at">match_percentage =</span> <span class="fu">round</span>(</span>
+<span id="cb128-19"><a href="#cb128-19" tabindex="-1"></a>      matched_records <span class="sc">/</span> records_with_geoid <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span></span>
+<span id="cb128-20"><a href="#cb128-20" tabindex="-1"></a>    )</span>
+<span id="cb128-21"><a href="#cb128-21" tabindex="-1"></a>  )</span>
+<span id="cb128-22"><a href="#cb128-22" tabindex="-1"></a></span>
+<span id="cb128-23"><a href="#cb128-23" tabindex="-1"></a>geoid_match_summary</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 6
+##   total_records records_with_geoid matched_records unmatched_records
+##           &lt;int&gt;              &lt;int&gt;           &lt;int&gt;             &lt;int&gt;
+## 1        285321             279642          277803              1839
+## # ℹ 2 more variables: records_without_geoid &lt;int&gt;, match_percentage &lt;dbl&gt;</code></pre>
+</div>
+<div id="identify-unmatched-census-tracts" class="section level3">
+<h3>8.5.5 Identify Unmatched Census Tracts</h3>
+<div class="sourceCode" id="cb130"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" tabindex="-1"></a><span class="co"># Examine census tract identifiers that did not match</span></span>
+<span id="cb130-2"><a href="#cb130-2" tabindex="-1"></a>unmatched_tracts <span class="ot">&lt;-</span> rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb130-3"><a href="#cb130-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(GEOID), <span class="sc">!</span>geoid_matched) <span class="sc">%&gt;%</span></span>
+<span id="cb130-4"><a href="#cb130-4" tabindex="-1"></a>  <span class="fu">count</span>(census_tract, tract_code, GEOID, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb130-5"><a href="#cb130-5" tabindex="-1"></a></span>
+<span id="cb130-6"><a href="#cb130-6" tabindex="-1"></a>unmatched_tracts</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 4
+##   census_tract tract_code GEOID           n
+##          &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;       &lt;int&gt;
+## 1          202      20200 36061020200   890
+## 2          201      20100 36061020100   512
+## 3        20702      20702 36061020702   419
+## 4        11702      11702 36061011702    10
+## 5           51       5100 36061005100     5
+## 6        18501      18501 36061018501     3</code></pre>
+<div class="sourceCode" id="cb132"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" tabindex="-1"></a><span class="co"># Summarize unmatched identifiers</span></span>
+<span id="cb132-2"><a href="#cb132-2" tabindex="-1"></a>unmatched_tracts <span class="sc">%&gt;%</span></span>
+<span id="cb132-3"><a href="#cb132-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb132-4"><a href="#cb132-4" tabindex="-1"></a>    <span class="at">number_of_unmatched_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb132-5"><a href="#cb132-5" tabindex="-1"></a>    <span class="at">records_in_unmatched_tracts =</span> <span class="fu">sum</span>(n)</span>
+<span id="cb132-6"><a href="#cb132-6" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##   number_of_unmatched_tracts records_in_unmatched_tracts
+##                        &lt;int&gt;                       &lt;int&gt;
+## 1                          6                        1839</code></pre>
+</div>
+<div id="create-the-matched-rodent-dataset" class="section level3">
+<h3>8.5.6 Create the Matched Rodent Dataset</h3>
+<div class="sourceCode" id="cb134"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" tabindex="-1"></a><span class="co"># Retain only rodent records successfully matched to Manhattan boundaries</span></span>
+<span id="cb134-2"><a href="#cb134-2" tabindex="-1"></a>rodent_matched <span class="ot">&lt;-</span> rodent_manhattan <span class="sc">%&gt;%</span></span>
+<span id="cb134-3"><a href="#cb134-3" tabindex="-1"></a>  <span class="fu">filter</span>(geoid_matched)</span>
+<span id="cb134-4"><a href="#cb134-4" tabindex="-1"></a></span>
+<span id="cb134-5"><a href="#cb134-5" tabindex="-1"></a><span class="co"># Confirm the matched dataset</span></span>
+<span id="cb134-6"><a href="#cb134-6" tabindex="-1"></a>rodent_matched <span class="sc">%&gt;%</span></span>
+<span id="cb134-7"><a href="#cb134-7" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb134-8"><a href="#cb134-8" tabindex="-1"></a>    <span class="at">matched_records =</span> <span class="fu">n</span>(),</span>
+<span id="cb134-9"><a href="#cb134-9" tabindex="-1"></a>    <span class="at">unique_matched_tracts =</span> <span class="fu">n_distinct</span>(GEOID),</span>
+<span id="cb134-10"><a href="#cb134-10" tabindex="-1"></a>    <span class="at">missing_GEOIDs =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(GEOID))</span>
+<span id="cb134-11"><a href="#cb134-11" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   matched_records unique_matched_tracts missing_GEOIDs
+##             &lt;int&gt;                 &lt;int&gt;          &lt;int&gt;
+## 1          277803                   305              0</code></pre>
+<div class="sourceCode" id="cb136"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" tabindex="-1"></a><span class="co"># Save the matched rodent dataset</span></span>
+<span id="cb136-2"><a href="#cb136-2" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb136-3"><a href="#cb136-3" tabindex="-1"></a>  rodent_matched,</span>
+<span id="cb136-4"><a href="#cb136-4" tabindex="-1"></a>  <span class="st">&quot;data/rodent_matched_vyp2105.csv&quot;</span></span>
+<span id="cb136-5"><a href="#cb136-5" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="classify-rodent-activity" class="section level3">
+<h3>8.6, Classify Rodent Activity</h3>
+<div class="sourceCode" id="cb137"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" tabindex="-1"></a><span class="co"># Load the matched rodent dataset</span></span>
+<span id="cb137-2"><a href="#cb137-2" tabindex="-1"></a>rodent_matched <span class="ot">=</span> <span class="fu">read_csv</span>(</span>
+<span id="cb137-3"><a href="#cb137-3" tabindex="-1"></a>  <span class="st">&quot;data/rodent_matched_vyp2105.csv&quot;</span>,</span>
+<span id="cb137-4"><a href="#cb137-4" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb137-5"><a href="#cb137-5" tabindex="-1"></a>)</span>
+<span id="cb137-6"><a href="#cb137-6" tabindex="-1"></a></span>
+<span id="cb137-7"><a href="#cb137-7" tabindex="-1"></a><span class="co"># Classify inspection results according to rodent activity</span></span>
+<span id="cb137-8"><a href="#cb137-8" tabindex="-1"></a>rodent_matched <span class="ot">=</span> rodent_matched <span class="sc">%&gt;%</span></span>
+<span id="cb137-9"><a href="#cb137-9" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb137-10"><a href="#cb137-10" tabindex="-1"></a>    <span class="at">rat_activity =</span> <span class="fu">case_when</span>(</span>
+<span id="cb137-11"><a href="#cb137-11" tabindex="-1"></a>      result <span class="sc">%in%</span> <span class="fu">c</span>(</span>
+<span id="cb137-12"><a href="#cb137-12" tabindex="-1"></a>        <span class="st">&quot;Failed for Rat Activity&quot;</span>,</span>
+<span id="cb137-13"><a href="#cb137-13" tabindex="-1"></a>        <span class="st">&quot;Failed for Rat Activity and Other Reason&quot;</span></span>
+<span id="cb137-14"><a href="#cb137-14" tabindex="-1"></a>      ) <span class="sc">~</span> <span class="cn">TRUE</span>,</span>
+<span id="cb137-15"><a href="#cb137-15" tabindex="-1"></a>      result <span class="sc">%in%</span> <span class="fu">c</span>(</span>
+<span id="cb137-16"><a href="#cb137-16" tabindex="-1"></a>        <span class="st">&quot;Passed&quot;</span>,</span>
+<span id="cb137-17"><a href="#cb137-17" tabindex="-1"></a>        <span class="st">&quot;Failed for Other Reason&quot;</span></span>
+<span id="cb137-18"><a href="#cb137-18" tabindex="-1"></a>      ) <span class="sc">~</span> <span class="cn">FALSE</span>,</span>
+<span id="cb137-19"><a href="#cb137-19" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA</span></span>
+<span id="cb137-20"><a href="#cb137-20" tabindex="-1"></a>    )</span>
+<span id="cb137-21"><a href="#cb137-21" tabindex="-1"></a>  )</span>
+<span id="cb137-22"><a href="#cb137-22" tabindex="-1"></a></span>
+<span id="cb137-23"><a href="#cb137-23" tabindex="-1"></a><span class="co"># Check the distribution of rodent activity results</span></span>
+<span id="cb137-24"><a href="#cb137-24" tabindex="-1"></a>rodent_matched <span class="sc">%&gt;%</span></span>
+<span id="cb137-25"><a href="#cb137-25" tabindex="-1"></a>  <span class="fu">count</span>(result, rat_activity, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 7 × 3
+##   result                                   rat_activity      n
+##   &lt;chr&gt;                                    &lt;lgl&gt;         &lt;int&gt;
+## 1 Passed                                   FALSE        147036
+## 2 Failed for Rat Activity                  TRUE          50018
+## 3 Bait applied                             NA            43682
+## 4 Failed for Rat Activity and Other Reason TRUE          15986
+## 5 Failed for Other Reason                  FALSE         11856
+## 6 Stoppage done                            NA             4971
+## 7 Monitoring visit                         NA             4254</code></pre>
+<div class="sourceCode" id="cb139"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" tabindex="-1"></a><span class="co"># Calculate rodent activity counts for each census tract</span></span>
+<span id="cb139-2"><a href="#cb139-2" tabindex="-1"></a></span>
+<span id="cb139-3"><a href="#cb139-3" tabindex="-1"></a>rodent_tract_summary <span class="ot">&lt;-</span> rodent_matched <span class="sc">%&gt;%</span></span>
+<span id="cb139-4"><a href="#cb139-4" tabindex="-1"></a>  <span class="fu">group_by</span>(GEOID) <span class="sc">%&gt;%</span></span>
+<span id="cb139-5"><a href="#cb139-5" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb139-6"><a href="#cb139-6" tabindex="-1"></a>    <span class="at">total_inspections =</span> <span class="fu">n</span>(),</span>
+<span id="cb139-7"><a href="#cb139-7" tabindex="-1"></a>    <span class="at">valid_inspections =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(rat_activity)),</span>
+<span id="cb139-8"><a href="#cb139-8" tabindex="-1"></a>    <span class="at">inspections_with_rat_activity =</span></span>
+<span id="cb139-9"><a href="#cb139-9" tabindex="-1"></a>      <span class="fu">sum</span>(rat_activity <span class="sc">==</span> <span class="cn">TRUE</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb139-10"><a href="#cb139-10" tabindex="-1"></a>    <span class="at">inspections_without_rat_activity =</span></span>
+<span id="cb139-11"><a href="#cb139-11" tabindex="-1"></a>      <span class="fu">sum</span>(rat_activity <span class="sc">==</span> <span class="cn">FALSE</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb139-12"><a href="#cb139-12" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb139-13"><a href="#cb139-13" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb139-14"><a href="#cb139-14" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb139-15"><a href="#cb139-15" tabindex="-1"></a>    <span class="at">rat_activity_rate =</span> <span class="fu">if_else</span>(</span>
+<span id="cb139-16"><a href="#cb139-16" tabindex="-1"></a>      valid_inspections <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb139-17"><a href="#cb139-17" tabindex="-1"></a>      inspections_with_rat_activity <span class="sc">/</span></span>
+<span id="cb139-18"><a href="#cb139-18" tabindex="-1"></a>        valid_inspections <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb139-19"><a href="#cb139-19" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
+<span id="cb139-20"><a href="#cb139-20" tabindex="-1"></a>    )</span>
+<span id="cb139-21"><a href="#cb139-21" tabindex="-1"></a>  )</span>
+<span id="cb139-22"><a href="#cb139-22" tabindex="-1"></a></span>
+<span id="cb139-23"><a href="#cb139-23" tabindex="-1"></a><span class="co"># Inspect the tract-level summary</span></span>
+<span id="cb139-24"><a href="#cb139-24" tabindex="-1"></a></span>
+<span id="cb139-25"><a href="#cb139-25" tabindex="-1"></a><span class="fu">glimpse</span>(rodent_tract_summary)</span></code></pre></div>
+<pre><code>## Rows: 305
+## Columns: 6
+## $ GEOID                            &lt;dbl&gt; 3.6061e+10, 3.6061e+10, 3.6061e+10, 3…
+## $ total_inspections                &lt;int&gt; 1946, 168, 3129, 139, 36, 147, 468, 1…
+## $ valid_inspections                &lt;int&gt; 1700, 134, 2598, 116, 33, 143, 421, 9…
+## $ inspections_with_rat_activity    &lt;int&gt; 412, 44, 731, 56, 14, 67, 113, 35, 49…
+## $ inspections_without_rat_activity &lt;int&gt; 1288, 90, 1867, 60, 19, 76, 308, 59, …
+## $ rat_activity_rate                &lt;dbl&gt; 24.23529, 32.83582, 28.13703, 48.2758…</code></pre>
+<div class="sourceCode" id="cb141"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" tabindex="-1"></a><span class="co"># Check the number of census tracts</span></span>
+<span id="cb141-2"><a href="#cb141-2" tabindex="-1"></a></span>
+<span id="cb141-3"><a href="#cb141-3" tabindex="-1"></a><span class="fu">nrow</span>(rodent_tract_summary)</span></code></pre></div>
+<pre><code>## [1] 305</code></pre>
+<div class="sourceCode" id="cb143"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" tabindex="-1"></a><span class="co"># Check for duplicate GEOIDs</span></span>
+<span id="cb143-2"><a href="#cb143-2" tabindex="-1"></a></span>
+<span id="cb143-3"><a href="#cb143-3" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(rodent_tract_summary<span class="sc">$</span>GEOID))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb145"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" tabindex="-1"></a><span class="co"># Save the summary</span></span>
+<span id="cb145-2"><a href="#cb145-2" tabindex="-1"></a></span>
+<span id="cb145-3"><a href="#cb145-3" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb145-4"><a href="#cb145-4" tabindex="-1"></a>  rodent_tract_summary,</span>
+<span id="cb145-5"><a href="#cb145-5" tabindex="-1"></a>  <span class="st">&quot;data/rodent_tract_summary_vyp2105.csv&quot;</span></span>
+<span id="cb145-6"><a href="#cb145-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb146"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" tabindex="-1"></a><span class="co"># Standardize census tract GEOIDs</span></span>
+<span id="cb146-2"><a href="#cb146-2" tabindex="-1"></a>rodent_tract_summary <span class="ot">=</span> rodent_tract_summary <span class="sc">%&gt;%</span></span>
+<span id="cb146-3"><a href="#cb146-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb146-4"><a href="#cb146-4" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">as.character</span>(GEOID)</span>
+<span id="cb146-5"><a href="#cb146-5" tabindex="-1"></a>  )</span>
+<span id="cb146-6"><a href="#cb146-6" tabindex="-1"></a></span>
+<span id="cb146-7"><a href="#cb146-7" tabindex="-1"></a><span class="co"># Check for duplicate census tract GEOIDs</span></span>
+<span id="cb146-8"><a href="#cb146-8" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(rodent_tract_summary<span class="sc">$</span>GEOID))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb148"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="#cb148-1" tabindex="-1"></a><span class="co"># Save the tract-level rodent activity summary</span></span>
+<span id="cb148-2"><a href="#cb148-2" tabindex="-1"></a><span class="fu">write_csv</span>(</span>
+<span id="cb148-3"><a href="#cb148-3" tabindex="-1"></a>  rodent_tract_summary,</span>
+<span id="cb148-4"><a href="#cb148-4" tabindex="-1"></a>  <span class="st">&quot;data/rodent_tract_summary_vyp2105.csv&quot;</span></span>
+<span id="cb148-5"><a href="#cb148-5" tabindex="-1"></a>)</span></code></pre></div>
+<p>The rodent inspection dataset contains 285,321 inspection records
+from 2020 through 2024. The records include different inspection types
+and outcomes. Rat activity was classified as present when an inspection
+resulted in either “Failed for Rat Activity” or “Failed for Rat Activity
+and Other Reason.” Inspections classified as “Passed” or “Failed for
+Other Reason” were classified as having no rat activity. Other outcomes
+were excluded from the calculation of the rat activity rate because they
+did not establish whether rat activity was present.</p>
+<p>There were 5,679 records with missing census tract identifiers. After
+standardizing the available tract identifiers, 277,803 records were
+matched to census tract GEOIDs, while 1,839 records remained unmatched.
+These unmatched records represent a limitation in the geographic linkage
+and should be considered when interpreting the results.</p>
+</div>
+</div>
+</div>
+<div id="integration-and-exploratory-analysis" class="section level1">
+<h1>9. Integration and Exploratory Analysis</h1>
+<div id="combining-rodent-activity-and-socioeconomic-data"
+class="section level2">
+<h2>9.1 Combining Rodent Activity and Socioeconomic Data</h2>
+<div class="sourceCode" id="cb149"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" tabindex="-1"></a><span class="do">### 9.1, Combine Rodent Activity and Socioeconomic Data</span></span>
+<span id="cb149-2"><a href="#cb149-2" tabindex="-1"></a></span>
+<span id="cb149-3"><a href="#cb149-3" tabindex="-1"></a><span class="co"># Load the socioeconomic and rodent activity datasets</span></span>
+<span id="cb149-4"><a href="#cb149-4" tabindex="-1"></a>socioeconomic_clean <span class="ot">=</span> <span class="fu">read_csv</span>(</span>
+<span id="cb149-5"><a href="#cb149-5" tabindex="-1"></a>  <span class="st">&quot;data/socioeconomic_clean_vyp2105.csv&quot;</span>,</span>
+<span id="cb149-6"><a href="#cb149-6" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb149-7"><a href="#cb149-7" tabindex="-1"></a>)</span>
+<span id="cb149-8"><a href="#cb149-8" tabindex="-1"></a></span>
+<span id="cb149-9"><a href="#cb149-9" tabindex="-1"></a>rodent_tract_summary <span class="ot">=</span> <span class="fu">read_csv</span>(</span>
+<span id="cb149-10"><a href="#cb149-10" tabindex="-1"></a>  <span class="st">&quot;data/rodent_tract_summary_vyp2105.csv&quot;</span>,</span>
+<span id="cb149-11"><a href="#cb149-11" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb149-12"><a href="#cb149-12" tabindex="-1"></a>)</span>
+<span id="cb149-13"><a href="#cb149-13" tabindex="-1"></a></span>
+<span id="cb149-14"><a href="#cb149-14" tabindex="-1"></a><span class="co"># Standardize census tract GEOIDs</span></span>
+<span id="cb149-15"><a href="#cb149-15" tabindex="-1"></a>socioeconomic_clean <span class="ot">=</span> socioeconomic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb149-16"><a href="#cb149-16" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb149-17"><a href="#cb149-17" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">as.character</span>(GEOID)</span>
+<span id="cb149-18"><a href="#cb149-18" tabindex="-1"></a>  )</span>
+<span id="cb149-19"><a href="#cb149-19" tabindex="-1"></a></span>
+<span id="cb149-20"><a href="#cb149-20" tabindex="-1"></a>rodent_tract_summary <span class="ot">=</span> rodent_tract_summary <span class="sc">%&gt;%</span></span>
+<span id="cb149-21"><a href="#cb149-21" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb149-22"><a href="#cb149-22" tabindex="-1"></a>    <span class="at">GEOID =</span> <span class="fu">as.character</span>(GEOID)</span>
+<span id="cb149-23"><a href="#cb149-23" tabindex="-1"></a>  )</span>
+<span id="cb149-24"><a href="#cb149-24" tabindex="-1"></a></span>
+<span id="cb149-25"><a href="#cb149-25" tabindex="-1"></a><span class="co"># Combine socioeconomic characteristics with rodent activity</span></span>
+<span id="cb149-26"><a href="#cb149-26" tabindex="-1"></a>analysis_data <span class="ot">=</span> socioeconomic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb149-27"><a href="#cb149-27" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb149-28"><a href="#cb149-28" tabindex="-1"></a>    rodent_tract_summary,</span>
+<span id="cb149-29"><a href="#cb149-29" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">&quot;GEOID&quot;</span></span>
+<span id="cb149-30"><a href="#cb149-30" tabindex="-1"></a>  )</span>
+<span id="cb149-31"><a href="#cb149-31" tabindex="-1"></a></span>
+<span id="cb149-32"><a href="#cb149-32" tabindex="-1"></a><span class="co"># Inspect the combined dataset</span></span>
+<span id="cb149-33"><a href="#cb149-33" tabindex="-1"></a><span class="fu">glimpse</span>(analysis_data)</span></code></pre></div>
+<pre><code>## Rows: 310
+## Columns: 18
+## $ GEOID                            &lt;chr&gt; &quot;36061000100&quot;, &quot;36061000201&quot;, &quot;360610…
+## $ tract_name                       &lt;chr&gt; &quot;Census Tract 1; New York County; New…
+## $ total_population                 &lt;dbl&gt; 0, 2666, 6763, 0, 10302, 9134, 8747, …
+## $ land_area_km2                    &lt;dbl&gt; 0.076389, 0.090233, 0.310040, 0.84391…
+## $ population_density               &lt;dbl&gt; 0.000, 29545.732, 21813.314, 0.000, 4…
+## $ poverty_total                    &lt;dbl&gt; 0, 2642, 6601, 0, 10068, 9134, 8729, …
+## $ below_poverty                    &lt;dbl&gt; 0, 1357, 1892, 0, 3492, 344, 3460, 12…
+## $ poverty_rate                     &lt;dbl&gt; NA, 51.3626041, 28.6623239, NA, 34.68…
+## $ median_income                    &lt;dbl&gt; NA, 37353, 36688, NA, 36893, 190388, …
+## $ income_250k_plus                 &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FA…
+## $ total_occupied                   &lt;dbl&gt; 0, 852, 3163, 0, 5393, 5224, 4355, 89…
+## $ overcrowded_households           &lt;dbl&gt; 0, 129, 215, 0, 448, 341, 436, 90, 17…
+## $ crowding_rate                    &lt;dbl&gt; NA, 15.1408451, 6.7973443, NA, 8.3070…
+## $ total_inspections                &lt;dbl&gt; NA, NA, NA, NA, 1946, 168, 3129, 139,…
+## $ valid_inspections                &lt;dbl&gt; NA, NA, NA, NA, 1700, 134, 2598, 116,…
+## $ inspections_with_rat_activity    &lt;dbl&gt; NA, NA, NA, NA, 412, 44, 731, 56, 14,…
+## $ inspections_without_rat_activity &lt;dbl&gt; NA, NA, NA, NA, 1288, 90, 1867, 60, 1…
+## $ rat_activity_rate                &lt;dbl&gt; NA, NA, NA, NA, 24.23529, 32.83582, 2…</code></pre>
+<div class="sourceCode" id="cb151"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1" tabindex="-1"></a><span class="co"># Check the number of census tracts</span></span>
+<span id="cb151-2"><a href="#cb151-2" tabindex="-1"></a><span class="fu">nrow</span>(analysis_data)</span></code></pre></div>
+<pre><code>## [1] 310</code></pre>
+<div class="sourceCode" id="cb153"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="#cb153-1" tabindex="-1"></a><span class="co"># Check missing rodent activity rates</span></span>
+<span id="cb153-2"><a href="#cb153-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(analysis_data<span class="sc">$</span>rat_activity_rate))</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<div id="check-and-summarize-the-combined-dataset"
+class="section level3">
+<h3>9.2 Check and Summarize the Combined Dataset</h3>
+<div class="sourceCode" id="cb155"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1" tabindex="-1"></a><span class="co"># Check the number of census tracts and duplicate GEOIDs</span></span>
+<span id="cb155-2"><a href="#cb155-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb155-3"><a href="#cb155-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb155-4"><a href="#cb155-4" tabindex="-1"></a>    <span class="at">total_tracts =</span> <span class="fu">n</span>(),</span>
+<span id="cb155-5"><a href="#cb155-5" tabindex="-1"></a>    <span class="at">unique_tracts =</span> <span class="fu">n_distinct</span>(GEOID),</span>
+<span id="cb155-6"><a href="#cb155-6" tabindex="-1"></a>    <span class="at">duplicate_GEOIDs =</span> <span class="fu">sum</span>(<span class="fu">duplicated</span>(GEOID))</span>
+<span id="cb155-7"><a href="#cb155-7" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   total_tracts unique_tracts duplicate_GEOIDs
+##          &lt;int&gt;         &lt;int&gt;            &lt;int&gt;
+## 1          310           310                0</code></pre>
+<div class="sourceCode" id="cb157"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" tabindex="-1"></a><span class="co"># Check missing values in the analysis variables</span></span>
+<span id="cb157-2"><a href="#cb157-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb157-3"><a href="#cb157-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb157-4"><a href="#cb157-4" tabindex="-1"></a>    <span class="at">missing_population_density =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(population_density)),</span>
+<span id="cb157-5"><a href="#cb157-5" tabindex="-1"></a>    <span class="at">missing_poverty_rate =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(poverty_rate)),</span>
+<span id="cb157-6"><a href="#cb157-6" tabindex="-1"></a>    <span class="at">missing_median_income =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(median_income)),</span>
+<span id="cb157-7"><a href="#cb157-7" tabindex="-1"></a>    <span class="at">missing_crowding_rate =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(crowding_rate)),</span>
+<span id="cb157-8"><a href="#cb157-8" tabindex="-1"></a>    <span class="at">missing_rodent_activity_rate =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(rat_activity_rate))</span>
+<span id="cb157-9"><a href="#cb157-9" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 5
+##   missing_population_density missing_poverty_rate missing_median_income
+##                        &lt;int&gt;                &lt;int&gt;                 &lt;int&gt;
+## 1                          0                    8                    12
+## # ℹ 2 more variables: missing_crowding_rate &lt;int&gt;,
+## #   missing_rodent_activity_rate &lt;int&gt;</code></pre>
+<div class="sourceCode" id="cb159"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" tabindex="-1"></a><span class="co"># Summarize the analysis variables</span></span>
+<span id="cb159-2"><a href="#cb159-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb159-3"><a href="#cb159-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb159-4"><a href="#cb159-4" tabindex="-1"></a>    <span class="at">mean_population_density =</span> <span class="fu">mean</span>(population_density, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb159-5"><a href="#cb159-5" tabindex="-1"></a>    <span class="at">mean_poverty_rate =</span> <span class="fu">mean</span>(poverty_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb159-6"><a href="#cb159-6" tabindex="-1"></a>    <span class="at">mean_median_income =</span> <span class="fu">mean</span>(median_income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb159-7"><a href="#cb159-7" tabindex="-1"></a>    <span class="at">mean_crowding_rate =</span> <span class="fu">mean</span>(crowding_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb159-8"><a href="#cb159-8" tabindex="-1"></a>    <span class="at">mean_rodent_activity_rate =</span> <span class="fu">mean</span>(rat_activity_rate, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb159-9"><a href="#cb159-9" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 5
+##   mean_population_dens…¹ mean_poverty_rate mean_median_income mean_crowding_rate
+##                    &lt;dbl&gt;             &lt;dbl&gt;              &lt;dbl&gt;              &lt;dbl&gt;
+## 1                 34925.              16.4            121679.               5.18
+## # ℹ abbreviated name: ¹​mean_population_density
+## # ℹ 1 more variable: mean_rodent_activity_rate &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</div>
+<div
+id="create-a-descriptive-statistics-table-for-the-analysis-variables"
+class="section level1">
+<h1>Create a descriptive statistics table for the analysis
+variables</h1>
+<div class="sourceCode" id="cb161"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb161-2"><a href="#cb161-2" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb161-3"><a href="#cb161-3" tabindex="-1"></a>    population_density,</span>
+<span id="cb161-4"><a href="#cb161-4" tabindex="-1"></a>    poverty_rate,</span>
+<span id="cb161-5"><a href="#cb161-5" tabindex="-1"></a>    median_income,</span>
+<span id="cb161-6"><a href="#cb161-6" tabindex="-1"></a>    crowding_rate,</span>
+<span id="cb161-7"><a href="#cb161-7" tabindex="-1"></a>    rat_activity_rate</span>
+<span id="cb161-8"><a href="#cb161-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb161-9"><a href="#cb161-9" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb161-10"><a href="#cb161-10" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb161-11"><a href="#cb161-11" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">&quot;variable&quot;</span>,</span>
+<span id="cb161-12"><a href="#cb161-12" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;value&quot;</span></span>
+<span id="cb161-13"><a href="#cb161-13" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb161-14"><a href="#cb161-14" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
+<span id="cb161-15"><a href="#cb161-15" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb161-16"><a href="#cb161-16" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(value)),</span>
+<span id="cb161-17"><a href="#cb161-17" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb161-18"><a href="#cb161-18" tabindex="-1"></a>    <span class="at">standard_deviation =</span> <span class="fu">sd</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb161-19"><a href="#cb161-19" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb161-20"><a href="#cb161-20" tabindex="-1"></a>    <span class="at">minimum =</span> <span class="fu">min</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb161-21"><a href="#cb161-21" tabindex="-1"></a>    <span class="at">maximum =</span> <span class="fu">max</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb161-22"><a href="#cb161-22" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb161-23"><a href="#cb161-23" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb161-24"><a href="#cb161-24" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb161-25"><a href="#cb161-25" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb161-26"><a href="#cb161-26" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Descriptive Statistics of Socioeconomic Characteristics and Rodent Activity&quot;</span></span>
+<span id="cb161-27"><a href="#cb161-27" tabindex="-1"></a>  )</span></code></pre></div>
+<table style="width:100%;">
+<caption>Descriptive Statistics of Socioeconomic Characteristics and
+Rodent Activity</caption>
+<colgroup>
+<col width="23%" />
+<col width="4%" />
+<col width="12%" />
+<col width="23%" />
+<col width="12%" />
+<col width="11%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">variable</th>
+<th align="right">n</th>
+<th align="right">mean</th>
+<th align="right">standard_deviation</th>
+<th align="right">median</th>
+<th align="right">minimum</th>
+<th align="right">maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">crowding_rate</td>
+<td align="right">301</td>
+<td align="right">5.18</td>
+<td align="right">4.30</td>
+<td align="right">4.39</td>
+<td align="right">0.00</td>
+<td align="right">31.94</td>
+</tr>
+<tr class="even">
+<td align="left">median_income</td>
+<td align="right">298</td>
+<td align="right">121679.26</td>
+<td align="right">63405.31</td>
+<td align="right">121760.50</td>
+<td align="right">11094.00</td>
+<td align="right">250000.00</td>
+</tr>
+<tr class="odd">
+<td align="left">population_density</td>
+<td align="right">310</td>
+<td align="right">34925.20</td>
+<td align="right">18328.14</td>
+<td align="right">35482.63</td>
+<td align="right">0.00</td>
+<td align="right">112956.40</td>
+</tr>
+<tr class="even">
+<td align="left">poverty_rate</td>
+<td align="right">302</td>
+<td align="right">16.37</td>
+<td align="right">12.49</td>
+<td align="right">12.80</td>
+<td align="right">0.93</td>
+<td align="right">69.76</td>
+</tr>
+<tr class="odd">
+<td align="left">rat_activity_rate</td>
+<td align="right">305</td>
+<td align="right">31.47</td>
+<td align="right">15.42</td>
+<td align="right">29.41</td>
+<td align="right">0.00</td>
+<td align="right">98.08</td>
+</tr>
+</tbody>
+</table>
+<p>The descriptive statistics show variation across Manhattan census
+tracts. The mean population density was approximately 34,925 people per
+square kilometer, and the mean poverty rate was 16.37%. The average
+median household income was $121,679, while the mean crowding rate was
+5.18%. The average rodent activity rate was 31.47%, ranging from 0% to
+98.08%.</p>
+<div id="explore-socioeconomic-factors-and-rodent-activity"
+class="section level3">
+<h3>9.3, Explore Socioeconomic Factors and Rodent Activity</h3>
+<div class="sourceCode" id="cb162"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="#cb162-1" tabindex="-1"></a><span class="co"># Examine the relationship between population density and rodent activity</span></span>
+<span id="cb162-2"><a href="#cb162-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb162-3"><a href="#cb162-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> population_density, <span class="at">y =</span> rat_activity_rate)) <span class="sc">+</span></span>
+<span id="cb162-4"><a href="#cb162-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb162-5"><a href="#cb162-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb162-6"><a href="#cb162-6" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb162-7"><a href="#cb162-7" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Population Density and Rodent Activity in Manhattan&quot;</span>,</span>
+<span id="cb162-8"><a href="#cb162-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Population Density (people per km²)&quot;</span>,</span>
+<span id="cb162-9"><a href="#cb162-9" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Rodent Activity Rate (%)&quot;</span></span>
+<span id="cb162-10"><a href="#cb162-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb162-11"><a href="#cb162-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<pre><code>## Warning: Removed 5 rows containing non-finite outside the scale range
+## (`stat_smooth()`).</code></pre>
+<pre><code>## Warning: Removed 5 rows containing missing values or values outside the scale range
+## (`geom_point()`).</code></pre>
+<p><img src="socioeconomic_analysis_files/figure-html/unnamed-chunk-48-1.png" alt="" width="672" />
+The scatterplot shows a slight positive association between population
+density and rodent activity. Census tracts with higher population
+density tend to have somewhat higher rodent activity rates. However, the
+points are widely scattered, suggesting that the relationship is weak
+and that population density alone does not explain differences in rodent
+activity across census tracts.</p>
+<div class="sourceCode" id="cb166"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="#cb166-1" tabindex="-1"></a><span class="co"># Examine the relationship between poverty rate and rodent activity</span></span>
+<span id="cb166-2"><a href="#cb166-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb166-3"><a href="#cb166-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> poverty_rate, <span class="at">y =</span> rat_activity_rate)) <span class="sc">+</span></span>
+<span id="cb166-4"><a href="#cb166-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb166-5"><a href="#cb166-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb166-6"><a href="#cb166-6" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb166-7"><a href="#cb166-7" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Poverty Rate and Rodent Activity in Manhattan&quot;</span>,</span>
+<span id="cb166-8"><a href="#cb166-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Population Below Poverty Level (%)&quot;</span>,</span>
+<span id="cb166-9"><a href="#cb166-9" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Rodent Activity Rate (%)&quot;</span></span>
+<span id="cb166-10"><a href="#cb166-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb166-11"><a href="#cb166-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<pre><code>## Warning: Removed 10 rows containing non-finite outside the scale range
+## (`stat_smooth()`).</code></pre>
+<pre><code>## Warning: Removed 10 rows containing missing values or values outside the scale range
+## (`geom_point()`).</code></pre>
+<p><img src="socioeconomic_analysis_files/figure-html/unnamed-chunk-49-1.png" alt="" width="672" /></p>
+<p>The scatterplot shows a positive association between poverty rate and
+rodent activity across Manhattan census tracts. Census tracts with
+higher poverty rates generally tend to have higher rodent activity
+rates. However, the points are widely dispersed, indicating substantial
+variation across census tracts. Some tracts with relatively high poverty
+rates have low rodent activity, while others have considerably higher
+activity.</p>
+<div class="sourceCode" id="cb170"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" tabindex="-1"></a><span class="co"># Examine the relationship between median household income and rodent activity</span></span>
+<span id="cb170-2"><a href="#cb170-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb170-3"><a href="#cb170-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> median_income, <span class="at">y =</span> rat_activity_rate)) <span class="sc">+</span></span>
+<span id="cb170-4"><a href="#cb170-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb170-5"><a href="#cb170-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb170-6"><a href="#cb170-6" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb170-7"><a href="#cb170-7" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Median Household Income and Rodent Activity in Manhattan&quot;</span>,</span>
+<span id="cb170-8"><a href="#cb170-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Median Household Income ($)&quot;</span>,</span>
+<span id="cb170-9"><a href="#cb170-9" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Rodent Activity Rate (%)&quot;</span></span>
+<span id="cb170-10"><a href="#cb170-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb170-11"><a href="#cb170-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<pre><code>## Warning: Removed 14 rows containing non-finite outside the scale range
+## (`stat_smooth()`).</code></pre>
+<pre><code>## Warning: Removed 14 rows containing missing values or values outside the scale range
+## (`geom_point()`).</code></pre>
+<p><img src="socioeconomic_analysis_files/figure-html/unnamed-chunk-50-1.png" alt="" width="672" /></p>
+<p>The scatterplot shows a negative association between median household
+income and rodent activity. Census tracts with higher median household
+incomes generally tend to have lower rodent activity rates. However,
+there is considerable variation among census tracts, particularly those
+with lower household incomes.</p>
+<div class="sourceCode" id="cb174"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="#cb174-1" tabindex="-1"></a><span class="co"># Examine the relationship between household crowding and rodent activity</span></span>
+<span id="cb174-2"><a href="#cb174-2" tabindex="-1"></a>analysis_data <span class="sc">%&gt;%</span></span>
+<span id="cb174-3"><a href="#cb174-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> crowding_rate, <span class="at">y =</span> rat_activity_rate)) <span class="sc">+</span></span>
+<span id="cb174-4"><a href="#cb174-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb174-5"><a href="#cb174-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb174-6"><a href="#cb174-6" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb174-7"><a href="#cb174-7" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Household Crowding and Rodent Activity in Manhattan&quot;</span>,</span>
+<span id="cb174-8"><a href="#cb174-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Households with More Than One Person per Room (%)&quot;</span>,</span>
+<span id="cb174-9"><a href="#cb174-9" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Rodent Activity Rate (%)&quot;</span></span>
+<span id="cb174-10"><a href="#cb174-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb174-11"><a href="#cb174-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<pre><code>## Warning: Removed 11 rows containing non-finite outside the scale range
+## (`stat_smooth()`).</code></pre>
+<pre><code>## Warning: Removed 11 rows containing missing values or values outside the scale range
+## (`geom_point()`).</code></pre>
+<p><img src="socioeconomic_analysis_files/figure-html/unnamed-chunk-51-1.png" alt="" width="672" /></p>
+<p>The scatterplot shows a slight positive association between household
+crowding and rodent activity. Census tracts with higher percentages of
+overcrowded households tend to have somewhat higher rodent activity
+rates. However, the widely dispersed points suggest that the
+relationship is relatively weak.</p>
+<div class="sourceCode" id="cb178"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="#cb178-1" tabindex="-1"></a><span class="do">### Calculate correlations between socioeconomic characteristics and rodent activity</span></span>
+<span id="cb178-2"><a href="#cb178-2" tabindex="-1"></a></span>
+<span id="cb178-3"><a href="#cb178-3" tabindex="-1"></a></span>
+<span id="cb178-4"><a href="#cb178-4" tabindex="-1"></a><span class="co"># Population density and rodent activity</span></span>
+<span id="cb178-5"><a href="#cb178-5" tabindex="-1"></a></span>
+<span id="cb178-6"><a href="#cb178-6" tabindex="-1"></a><span class="fu">cor.test</span>(</span>
+<span id="cb178-7"><a href="#cb178-7" tabindex="-1"></a>  analysis_data<span class="sc">$</span>population_density[</span>
+<span id="cb178-8"><a href="#cb178-8" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb178-9"><a href="#cb178-9" tabindex="-1"></a>      analysis_data<span class="sc">$</span>population_density,</span>
+<span id="cb178-10"><a href="#cb178-10" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb178-11"><a href="#cb178-11" tabindex="-1"></a>    )</span>
+<span id="cb178-12"><a href="#cb178-12" tabindex="-1"></a>  ],</span>
+<span id="cb178-13"><a href="#cb178-13" tabindex="-1"></a>  analysis_data<span class="sc">$</span>rat_activity_rate[</span>
+<span id="cb178-14"><a href="#cb178-14" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb178-15"><a href="#cb178-15" tabindex="-1"></a>      analysis_data<span class="sc">$</span>population_density,</span>
+<span id="cb178-16"><a href="#cb178-16" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb178-17"><a href="#cb178-17" tabindex="-1"></a>    )</span>
+<span id="cb178-18"><a href="#cb178-18" tabindex="-1"></a>  ],</span>
+<span id="cb178-19"><a href="#cb178-19" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span></span>
+<span id="cb178-20"><a href="#cb178-20" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## 
+##  Pearson&#39;s product-moment correlation
+## 
+## data:  analysis_data$population_density[complete.cases(analysis_data$population_density, analysis_data$rat_activity_rate)] and analysis_data$rat_activity_rate[complete.cases(analysis_data$population_density, analysis_data$rat_activity_rate)]
+## t = 1.9878, df = 303, p-value = 0.04773
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  0.001166037 0.222925547
+## sample estimates:
+##       cor 
+## 0.1134587</code></pre>
+<div class="sourceCode" id="cb180"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="#cb180-1" tabindex="-1"></a><span class="co"># Poverty rate and rodent activity</span></span>
+<span id="cb180-2"><a href="#cb180-2" tabindex="-1"></a></span>
+<span id="cb180-3"><a href="#cb180-3" tabindex="-1"></a><span class="fu">cor.test</span>(</span>
+<span id="cb180-4"><a href="#cb180-4" tabindex="-1"></a>  analysis_data<span class="sc">$</span>poverty_rate[</span>
+<span id="cb180-5"><a href="#cb180-5" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb180-6"><a href="#cb180-6" tabindex="-1"></a>      analysis_data<span class="sc">$</span>poverty_rate,</span>
+<span id="cb180-7"><a href="#cb180-7" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb180-8"><a href="#cb180-8" tabindex="-1"></a>    )</span>
+<span id="cb180-9"><a href="#cb180-9" tabindex="-1"></a>  ],</span>
+<span id="cb180-10"><a href="#cb180-10" tabindex="-1"></a>  analysis_data<span class="sc">$</span>rat_activity_rate[</span>
+<span id="cb180-11"><a href="#cb180-11" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb180-12"><a href="#cb180-12" tabindex="-1"></a>      analysis_data<span class="sc">$</span>poverty_rate,</span>
+<span id="cb180-13"><a href="#cb180-13" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb180-14"><a href="#cb180-14" tabindex="-1"></a>    )</span>
+<span id="cb180-15"><a href="#cb180-15" tabindex="-1"></a>  ],</span>
+<span id="cb180-16"><a href="#cb180-16" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span></span>
+<span id="cb180-17"><a href="#cb180-17" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## 
+##  Pearson&#39;s product-moment correlation
+## 
+## data:  analysis_data$poverty_rate[complete.cases(analysis_data$poverty_rate, analysis_data$rat_activity_rate)] and analysis_data$rat_activity_rate[complete.cases(analysis_data$poverty_rate, analysis_data$rat_activity_rate)]
+## t = 5.3797, df = 298, p-value = 1.512e-07
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  0.1907082 0.3973763
+## sample estimates:
+##       cor 
+## 0.2975238</code></pre>
+<div class="sourceCode" id="cb182"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="#cb182-1" tabindex="-1"></a><span class="co"># Median income and rodent activity</span></span>
+<span id="cb182-2"><a href="#cb182-2" tabindex="-1"></a></span>
+<span id="cb182-3"><a href="#cb182-3" tabindex="-1"></a><span class="fu">cor.test</span>(</span>
+<span id="cb182-4"><a href="#cb182-4" tabindex="-1"></a>  analysis_data<span class="sc">$</span>median_income[</span>
+<span id="cb182-5"><a href="#cb182-5" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb182-6"><a href="#cb182-6" tabindex="-1"></a>      analysis_data<span class="sc">$</span>median_income,</span>
+<span id="cb182-7"><a href="#cb182-7" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb182-8"><a href="#cb182-8" tabindex="-1"></a>    )</span>
+<span id="cb182-9"><a href="#cb182-9" tabindex="-1"></a>  ],</span>
+<span id="cb182-10"><a href="#cb182-10" tabindex="-1"></a>  analysis_data<span class="sc">$</span>rat_activity_rate[</span>
+<span id="cb182-11"><a href="#cb182-11" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb182-12"><a href="#cb182-12" tabindex="-1"></a>      analysis_data<span class="sc">$</span>median_income,</span>
+<span id="cb182-13"><a href="#cb182-13" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb182-14"><a href="#cb182-14" tabindex="-1"></a>    )</span>
+<span id="cb182-15"><a href="#cb182-15" tabindex="-1"></a>  ],</span>
+<span id="cb182-16"><a href="#cb182-16" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span></span>
+<span id="cb182-17"><a href="#cb182-17" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## 
+##  Pearson&#39;s product-moment correlation
+## 
+## data:  analysis_data$median_income[complete.cases(analysis_data$median_income, analysis_data$rat_activity_rate)] and analysis_data$rat_activity_rate[complete.cases(analysis_data$median_income, analysis_data$rat_activity_rate)]
+## t = -6.7763, df = 294, p-value = 6.731e-11
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  -0.4621803 -0.2646255
+## sample estimates:
+##        cor 
+## -0.3675418</code></pre>
+<div class="sourceCode" id="cb184"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="#cb184-1" tabindex="-1"></a><span class="co"># Household crowding and rodent activity</span></span>
+<span id="cb184-2"><a href="#cb184-2" tabindex="-1"></a></span>
+<span id="cb184-3"><a href="#cb184-3" tabindex="-1"></a><span class="fu">cor.test</span>(</span>
+<span id="cb184-4"><a href="#cb184-4" tabindex="-1"></a>  analysis_data<span class="sc">$</span>crowding_rate[</span>
+<span id="cb184-5"><a href="#cb184-5" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb184-6"><a href="#cb184-6" tabindex="-1"></a>      analysis_data<span class="sc">$</span>crowding_rate,</span>
+<span id="cb184-7"><a href="#cb184-7" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb184-8"><a href="#cb184-8" tabindex="-1"></a>    )</span>
+<span id="cb184-9"><a href="#cb184-9" tabindex="-1"></a>  ],</span>
+<span id="cb184-10"><a href="#cb184-10" tabindex="-1"></a>  analysis_data<span class="sc">$</span>rat_activity_rate[</span>
+<span id="cb184-11"><a href="#cb184-11" tabindex="-1"></a>    <span class="fu">complete.cases</span>(</span>
+<span id="cb184-12"><a href="#cb184-12" tabindex="-1"></a>      analysis_data<span class="sc">$</span>crowding_rate,</span>
+<span id="cb184-13"><a href="#cb184-13" tabindex="-1"></a>      analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb184-14"><a href="#cb184-14" tabindex="-1"></a>    )</span>
+<span id="cb184-15"><a href="#cb184-15" tabindex="-1"></a>  ],</span>
+<span id="cb184-16"><a href="#cb184-16" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span></span>
+<span id="cb184-17"><a href="#cb184-17" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## 
+##  Pearson&#39;s product-moment correlation
+## 
+## data:  analysis_data$crowding_rate[complete.cases(analysis_data$crowding_rate, analysis_data$rat_activity_rate)] and analysis_data$rat_activity_rate[complete.cases(analysis_data$crowding_rate, analysis_data$rat_activity_rate)]
+## t = 2.236, df = 297, p-value = 0.0261
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  0.01546062 0.23861317
+## sample estimates:
+##       cor 
+## 0.1286653</code></pre>
+</div>
+</div>
+<div id="create-a-table-of-correlation-results" class="section level1">
+<h1>Create a table of correlation results</h1>
+<div class="sourceCode" id="cb186"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="#cb186-1" tabindex="-1"></a>correlation_results <span class="ot">=</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb186-2"><a href="#cb186-2" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
+<span id="cb186-3"><a href="#cb186-3" tabindex="-1"></a>    analysis_data<span class="sc">$</span>population_density,</span>
+<span id="cb186-4"><a href="#cb186-4" tabindex="-1"></a>    analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb186-5"><a href="#cb186-5" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb186-6"><a href="#cb186-6" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">variable =</span> <span class="st">&quot;Population Density&quot;</span>),</span>
+<span id="cb186-7"><a href="#cb186-7" tabindex="-1"></a></span>
+<span id="cb186-8"><a href="#cb186-8" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
+<span id="cb186-9"><a href="#cb186-9" tabindex="-1"></a>    analysis_data<span class="sc">$</span>poverty_rate,</span>
+<span id="cb186-10"><a href="#cb186-10" tabindex="-1"></a>    analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb186-11"><a href="#cb186-11" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb186-12"><a href="#cb186-12" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">variable =</span> <span class="st">&quot;Poverty Rate&quot;</span>),</span>
+<span id="cb186-13"><a href="#cb186-13" tabindex="-1"></a></span>
+<span id="cb186-14"><a href="#cb186-14" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
+<span id="cb186-15"><a href="#cb186-15" tabindex="-1"></a>    analysis_data<span class="sc">$</span>median_income,</span>
+<span id="cb186-16"><a href="#cb186-16" tabindex="-1"></a>    analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb186-17"><a href="#cb186-17" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb186-18"><a href="#cb186-18" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">variable =</span> <span class="st">&quot;Median Household Income&quot;</span>),</span>
+<span id="cb186-19"><a href="#cb186-19" tabindex="-1"></a></span>
+<span id="cb186-20"><a href="#cb186-20" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
+<span id="cb186-21"><a href="#cb186-21" tabindex="-1"></a>    analysis_data<span class="sc">$</span>crowding_rate,</span>
+<span id="cb186-22"><a href="#cb186-22" tabindex="-1"></a>    analysis_data<span class="sc">$</span>rat_activity_rate</span>
+<span id="cb186-23"><a href="#cb186-23" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb186-24"><a href="#cb186-24" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">variable =</span> <span class="st">&quot;Household Crowding&quot;</span>)</span>
+<span id="cb186-25"><a href="#cb186-25" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb186-26"><a href="#cb186-26" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb186-27"><a href="#cb186-27" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">c</span>(</span>
+<span id="cb186-28"><a href="#cb186-28" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">complete.cases</span>(analysis_data<span class="sc">$</span>population_density, analysis_data<span class="sc">$</span>rat_activity_rate)),</span>
+<span id="cb186-29"><a href="#cb186-29" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">complete.cases</span>(analysis_data<span class="sc">$</span>poverty_rate, analysis_data<span class="sc">$</span>rat_activity_rate)),</span>
+<span id="cb186-30"><a href="#cb186-30" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">complete.cases</span>(analysis_data<span class="sc">$</span>median_income, analysis_data<span class="sc">$</span>rat_activity_rate)),</span>
+<span id="cb186-31"><a href="#cb186-31" tabindex="-1"></a>      <span class="fu">sum</span>(<span class="fu">complete.cases</span>(analysis_data<span class="sc">$</span>crowding_rate, analysis_data<span class="sc">$</span>rat_activity_rate))</span>
+<span id="cb186-32"><a href="#cb186-32" tabindex="-1"></a>    )</span>
+<span id="cb186-33"><a href="#cb186-33" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb186-34"><a href="#cb186-34" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb186-35"><a href="#cb186-35" tabindex="-1"></a>    variable,</span>
+<span id="cb186-36"><a href="#cb186-36" tabindex="-1"></a>    n,</span>
+<span id="cb186-37"><a href="#cb186-37" tabindex="-1"></a>    <span class="at">correlation =</span> estimate,</span>
+<span id="cb186-38"><a href="#cb186-38" tabindex="-1"></a>    <span class="at">p_value =</span> p.value</span>
+<span id="cb186-39"><a href="#cb186-39" tabindex="-1"></a>  )</span>
+<span id="cb186-40"><a href="#cb186-40" tabindex="-1"></a></span>
+<span id="cb186-41"><a href="#cb186-41" tabindex="-1"></a>correlation_results <span class="sc">%&gt;%</span></span>
+<span id="cb186-42"><a href="#cb186-42" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb186-43"><a href="#cb186-43" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb186-44"><a href="#cb186-44" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Correlation Between Socioeconomic Characteristics and Rodent Activity&quot;</span></span>
+<span id="cb186-45"><a href="#cb186-45" tabindex="-1"></a>  )</span></code></pre></div>
+<table>
+<caption>Correlation Between Socioeconomic Characteristics and Rodent
+Activity</caption>
+<thead>
+<tr class="header">
+<th align="left">variable</th>
+<th align="right">n</th>
+<th align="right">correlation</th>
+<th align="right">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Population Density</td>
+<td align="right">305</td>
+<td align="right">0.113</td>
+<td align="right">0.048</td>
+</tr>
+<tr class="even">
+<td align="left">Poverty Rate</td>
+<td align="right">300</td>
+<td align="right">0.298</td>
+<td align="right">0.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Median Household Income</td>
+<td align="right">296</td>
+<td align="right">-0.368</td>
+<td align="right">0.000</td>
+</tr>
+<tr class="even">
+<td align="left">Household Crowding</td>
+<td align="right">299</td>
+<td align="right">0.129</td>
+<td align="right">0.026</td>
+</tr>
+</tbody>
+</table>
+<p>All four socioeconomic variables showed statistically significant
+correlations with rodent activity at the 0.05 significance level. Median
+household income had the strongest association, with a negative
+correlation (r = -0.368), suggesting that census tracts with higher
+median household incomes tended to have lower rodent activity rates.
+Poverty rate showed a positive association (r = 0.298), indicating that
+higher poverty rates tended to correspond with higher rodent activity.
+Population density and household crowding showed much weaker positive
+associations. Overall, these findings suggest that socioeconomic
+characteristics are related to differences in rodent activity across
+Manhattan, although the correlations do not establish causation.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
