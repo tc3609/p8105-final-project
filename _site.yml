@@ -20,7 +20,7 @@ navbar:
 
   right:
     - text: "Project Report"
-      href: Final_Report.docx
+      href: project_report.html
     - icon: fa-github
       href: https://github.com/tc3609/p8105-final-project
 
