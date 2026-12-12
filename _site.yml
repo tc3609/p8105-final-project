@@ -10,15 +10,10 @@ navbar:
         - text: "Geographic Analysis"
           href: geographic_analysis.html
         - text: "Complaints and Inspections"
-<<<<<<< HEAD
           href: complaints_analysis_sri2121.html
-        - text: "Additional Analysis"
-          href: p8105_final_project_vyp2105.html
-=======
           href: complaints_inspections_sri2121.html
         - text: "Socioeconomic and Population Density Analysis"
           href: socioeconomic_analysis.html
->>>>>>> 7dc712aa281779dcd2023427b7bad8a513a68622
         - text: "Temporal Trends"
           href: temporal_trends.html
         - text: "Rat Mitigation Zones"
