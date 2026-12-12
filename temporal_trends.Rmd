@@ -272,21 +272,9 @@ heatmap =
 ggplotly(heatmap, tooltip = "text")
 ```
 
-## 1. Initial Questions
+## 1. Data Source and Preparation
 
-I was interested in understanding how the frequency of rodent complaints changed over time and whether there were noticeable differences across months and seasons.
-
-I initially focused on the following questions:
-
-- How have the number of rodent complaints in Manhattan changed from 2014 through 2024?
-- Are rodent complaints more frequent during certain months of the year?
-- Which season has the highest number of reported rodent complaints?
-
-As I explored the data, I became interested in whether monthly patterns were consistent across individual years or whether certain years experienced unusually high complaint volumes. This led me to expand my analysis to compare monthly and seasonal complaint patterns across years.
-
-## 2. Data Source and Preparation
-
-The data for this project came from New York City's 311 Service Requests dataset, available through NYC Open Data. Because the original dataset contained millions of service requests across New York City's five boroughs and numerous complaint categories, I narrowed the scope before downloading the data. Specifically, I filtered the dataset to include only requests with a problem category of "Rodent" and a borough of "MANHATTAN." This allowed me to focus on the geographic area and type of complaint relevant to my research questions while reducing the amount of data that needed to be processed.
+The data for this analysis came from New York City's 311 Service Requests dataset, available through NYC Open Data. Because the original dataset contained millions of service requests across New York City's five boroughs and numerous complaint categories, I narrowed the scope before downloading the data. Specifically, I filtered the dataset to include only requests with a problem category of "Rodent" and a borough of "MANHATTAN." This allowed me to focus on the geographic area and type of complaint relevant to my research questions while reducing the amount of data that needed to be processed.
 
 The data were obtained from two CSV files covering different periods: 2010–2019 and 2020–present. I imported the files into R, selected the variables relevant to the analysis, and combined them into a single dataset. The selected variables included the unique request identifier, created date, closed date, problem category, problem detail, and borough.
 
@@ -294,7 +282,7 @@ I then prepared the dataset for analysis by cleaning the column names and checki
 
 For the analysis, I restricted the study period to 2014–2024. The final dataset contained 33,748 rodent complaints.
 
-## 3. Exploratory Analysis
+## 2. Exploratory Analysis
 
 I began by examining annual complaint totals to understand how reported rodent complaints changed over the study period. I summarized the number of complaints by year and created a line graph to visualize the overall trend. This approach allowed me to identify years with particularly high or low complaint volumes and determine whether complaints generally increased or decreased over time.
 
@@ -306,7 +294,7 @@ Finally, I created a year-by-month heatmap. This visualization allowed me to exa
 
 These visualizations expanded my original analysis from examining general annual and seasonal trends to investigating how those patterns varied across individual years.
 
-## 4. Additional Analysis
+## 3. Additional Analysis
 
 The additional analyses focused on comparing complaint totals across different time periods. In particular, I examined the distribution of complaints by month and season and compared these patterns across individual years.
 
@@ -314,7 +302,7 @@ To account for the fact that winter spans two calendar years, I assigned Decembe
 
 The analysis was primarily descriptive and exploratory. I used grouped summaries, complaint counts, and graphical comparisons rather than formal hypothesis testing or regression modeling. This approach was appropriate for identifying temporal patterns and generating questions for potential future analyses.
 
-## 5. Discussion
+## 4. Discussion
 
 A total of 33,748 rodent complaints were recorded in Manhattan between 2014 and 2024. Annual complaint counts varied throughout the study period. Complaints increased from 2,242 in 2014 to 2,944 in 2017, followed by a decline through 2020, when 2,502 complaints were recorded. Complaints then increased substantially in 2021, reaching 3,952, and peaked in 2022 at 4,199. Following this peak, complaints declined to 3,647 in 2023 and 3,124 in 2024.
 
