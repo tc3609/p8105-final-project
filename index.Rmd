@@ -69,7 +69,7 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 <div class="analysis-card">
   <h3>Geographic Distribution</h3>
   <p>Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.</p>
-  <a href="geographic_analysis.html">Explore analysis →</a>
+  <a href="./geographic_analysis/geographic_analysis.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
