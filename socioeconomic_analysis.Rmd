@@ -1,19 +1,18 @@
 ---
-title: "Socioeconomic and Population Density Associations with Rodent Activity in Manhattan"
+title: "Socioeconomic and Population Density Associations"
 author: "Vidhi Patel"
 output:
   html_document:
     toc: true
     toc_float: true
-    toc_depth: 2
-    code_folding: hide
+    toc_depth: 3
 ---
 
-# Introduction
+## Introduction
 
 This section examines the relationship between socioeconomic characteristics, population density, and rodent activity across Manhattan census tracts from 2020–2024. We focus on population density, poverty, median household income, and household crowding to identify factors associated with differences in rodent activity.
 
-# Data Preparation
+## Data Preparation
 
 We analyzed 285,321 NYC rodent inspection records from 2020–2024 and combined them with socioeconomic data from the 2020–2024 American Community Survey (ACS). Population, poverty, median household income, and household crowding measures were obtained at the census-tract level. Population density was calculated using population estimates and land area from the 2024 Census Gazetteer. The datasets were linked using census tract GEOIDs, resulting in 310 Manhattan census tracts, of which 305 had available rodent activity rates.
 
@@ -980,9 +979,9 @@ analysis_data %>%
 ```
 -->
 
-# Data Analysis
+## Data Analysis
 
-## Descriptive Statistics
+### Descriptive Statistics
 
 ```{r}
 analysis_data %>%
@@ -1018,9 +1017,9 @@ The descriptive statistics show variation across Manhattan census tracts. The me
 
 
 
-## Associations Between Socioeconomic Factors and Rodent Activity
+### Associations Between Socioeconomic Factors and Rodent Activity
 
-### Population Density
+#### Population Density
 ```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = population_density, y = rat_activity_rate)) +
@@ -1037,7 +1036,7 @@ analysis_data %>%
 
 The scatterplot shows a slight positive association between population density and rodent activity. Census tracts with higher population density tend to have somewhat higher rodent activity rates. However, the points are widely scattered, suggesting that the relationship is weak and that population density alone does not explain differences in rodent activity across census tracts.
 
-### Poverty Rate
+#### Poverty Rate
 ```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = poverty_rate, y = rat_activity_rate)) +
@@ -1053,7 +1052,7 @@ analysis_data %>%
 
 The scatterplot shows a positive association between poverty rate and rodent activity across Manhattan census tracts. Census tracts with higher poverty rates generally tend to have higher rodent activity rates. However, the points are widely dispersed, indicating substantial variation across census tracts. Some tracts with relatively high poverty rates have low rodent activity, while others have considerably higher activity.
 
-### Median Household Income
+#### Median Household Income
 ```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = median_income, y = rat_activity_rate)) +
@@ -1069,7 +1068,7 @@ analysis_data %>%
 
 The scatterplot shows a negative association between median household income and rodent activity. Census tracts with higher median household incomes generally tend to have lower rodent activity rates. However, there is considerable variation among census tracts, particularly those with lower household incomes.
 
-### Household Crowding
+#### Household Crowding
 ```{r, warning=FALSE, message=FALSE}
 analysis_data %>%
   ggplot(aes(x = crowding_rate, y = rat_activity_rate)) +
@@ -1166,7 +1165,7 @@ cor.test(
 
 
 
-## Correlation Analysis
+### Correlation Analysis
 
 ```{r}
 correlation_results = bind_rows(

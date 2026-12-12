@@ -1,9 +1,12 @@
 ---
-title: "Rat Mitigation Zones and Rodent Activity in Manhattan"
+title: "Rat Mitigation Zones and Rodent Activity"
 
-output: html_document
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
 ---
-
 
 ```{r libraries, message = FALSE}
 library(tidyverse)
@@ -12,9 +15,8 @@ library(leaflet)
 ```
 
 ## Introduction
+
 This analysis examines changes in reported rodent activity following the implementation of Rat Mitigation Zones (RMZs) in Manhattan in July 2023. Using 55,922 rodent complaints submitted through NYC's 311 reporting system, we compare trends within and outside mitigation zones, examine neighborhood-level changes, and evaluate reporting trends before and after implementation.
-
-
 
 ```{r load in data, message = FALSE, warning = FALSE, echo = FALSE}
 # Original data initial processing
