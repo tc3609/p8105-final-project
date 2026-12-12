@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Project Report</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NYC Rodent Activity</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Data Analysis
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="geographic_analysis.html">Geographic Distribution</a>
+    </li>
+    <li>
+      <a href="socioeconomic_analysis.html">Socioeconomic and Population Density</a>
+    </li>
+    <li>
+      <a href="complaints_analysis_sri2121.html">Complaints and Inspections</a>
+    </li>
+    <li>
+      <a href="rmz_analysis.html">Rat Mitigation Zones</a>
+    </li>
+    <li>
+      <a href="temporal_analysis.html">Temporal Patterns</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="project_report.html">Project Report</a>
+</li>
+<li>
+  <a href="https://github.com/tc3609/p8105-final-project">
+    <span class="fa fa-github"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Project Report</h1>
+
+</div>
+
+
+<div id="motivation" class="section level2">
+<h2>Motivation</h2>
+<p>Rodent activity is a persistent public health and quality-of-life
+concern in New York City, affecting residents, businesses, and the
+surrounding environment. Although the city has implemented various
+rodent control initiatives, the extent to which these efforts address
+rodent problems across different neighborhoods remains an important
+question. We were interested in understanding why certain neighborhoods
+experience more rodent activity than others and whether these
+differences are associated with socioeconomic conditions, seasonal
+patterns, or existing city policies. By combining NYC 311 complaints,
+official rodent inspection records, demographic and socioeconomic data,
+and Rat Mitigation Zone (RMZ) information, our project aims to identify
+geographic hotspots, examine the relationship between public complaints
+and confirmed rat activity, explore temporal trends, and evaluate the
+effectiveness of rodent control initiatives. Through this analysis, we
+hope to provide insights that can support more targeted, effective, and
+equitable rodent management strategies across New York City.</p>
+</div>
+<div id="related-work" class="section level2">
+<h2>Related Work</h2>
+<p>Existing research on urban rodent activity has explored the influence
+of socioeconomic conditions, population density, environmental
+characteristics, sanitation practices, and seasonal variation. In New
+York City, public reporting systems, rodent inspection programs, and
+targeted initiatives such as Rat Mitigation Zones provide opportunities
+to study these patterns and assess rodent management strategies. Our
+project builds on these approaches by combining multiple publicly
+available datasets to examine geographic and temporal patterns,
+investigate factors associated with rodent activity, and explore the
+relationship between public reporting, inspection outcomes, and targeted
+mitigation efforts across Manhattan.</p>
+</div>
+<div
+id="geographic-distribution-and-neighborhood-level-patterns-of-rodent-activity"
+class="section level2">
+<h2>Geographic Distribution and Neighborhood-Level Patterns of Rodent
+Activity</h2>
+<div id="research-questions" class="section level3">
+<h3>Research Questions</h3>
+<p>This analysis examines the geographic distribution of rodent activity
+across Manhattan in 2025, identifies neighborhood-level hotspots, and
+evaluates whether publicly reported rodent complaints reflect rat
+activity detected through official inspections. Population-adjusted
+complaint rates are also examined to account for differences in
+neighborhood population size.</p>
+<p>This part of the analysis focused on three research questions:</p>
+<ul>
+<li><p>Which Manhattan neighborhoods experience the highest levels of
+rodent activity?</p></li>
+<li><p>Are publicly reported rodent complaints consistent with confirmed
+rat activity from official inspections?</p></li>
+<li><p>How does adjusting for population size affect the identification
+of neighborhood-level rodent hotspots?</p></li>
+</ul>
+</div>
+<div id="data-collection-and-cleaning" class="section level3">
+<h3>Data Collection and Cleaning</h3>
+<p>We obtained 2025 rodent inspection records, 311 rodent complaints,
+and 2020 Neighborhood Tabulation Area (NTA) boundaries from NYC Open
+Data. Neighborhood population estimates were obtained from the 2020–2024
+American Community Survey (ACS) demographic profiles.</p>
+<p>The inspection data were restricted to initial inspections conducted
+in Manhattan. Inspections that failed due to rat activity were
+classified as positive. After filtering, the dataset contained 47,603
+initial inspections, of which 7,726 (16.23%) detected rat activity. The
+cleaned 311 dataset contained 8,631 unique rodent complaints. Records
+with missing or invalid geographic coordinates were removed, and spatial
+joins were performed to assign each observation to its corresponding
+NTA. Over 99.9% of records with valid coordinates were successfully
+matched.</p>
+<p>Of the 38 Manhattan NTAs, 32 standard neighborhoods were retained for
+neighborhood comparisons. Neighborhoods with fewer than 100 initial
+inspections were excluded from inspection rate comparisons to reduce the
+influence of unstable estimates, leaving 29 eligible neighborhoods.
+Population estimates were merged using NTA identifiers to calculate
+rodent complaints per 1,000 residents.</p>
+</div>
+<div id="exploratory-analysis" class="section level3">
+<h3>Exploratory Analysis</h3>
+<p>Point maps, choropleth maps, and neighborhood rankings revealed
+considerable geographic variation in rodent activity. East Harlem
+(North) recorded the highest number of rodent complaints (1,539),
+followed by Upper West Side (Central) (736) and Harlem (North) (665).
+However, neighborhoods with high complaint counts did not necessarily
+have high inspection positivity rates.</p>
+<p>East Harlem (North) was particularly interesting because its
+confirmed rat activity rate was 13.81%, below the overall Manhattan rate
+of 16.23%. Further investigation showed that 81.42% of its complaints
+involved signs of rodents, while only 13.97% were direct rat sightings.
+This unexpected finding led us to examine direct rat sightings
+separately from total complaints. We also introduced population-adjusted
+complaint rates to account for differences in neighborhood population
+size.</p>
+<p>After population adjustment, East Harlem (North) remained the
+highest-ranked neighborhood, with 24.33 complaints per 1,000 residents,
+followed by Harlem (South) at 12.16. Upper West Side (Central) dropped
+from second to eighth place, highlighting the importance of accounting
+for population size. An interactive Leaflet map was developed to allow
+users to explore and compare total rodent complaints, direct rat
+sightings, and confirmed rat activity rates across Manhattan.</p>
+</div>
+<div id="statistical-analysis" class="section level3">
+<h3>Statistical Analysis</h3>
+<p>We calculated Pearson and Spearman correlations to examine the
+relationship between reported rodent problems and confirmed rat activity
+across the 29 eligible neighborhoods.</p>
+<p>Complaint Measure Pearson Correlation Spearman Correlation Spearman
+p-value Total Rodent Complaints 0.0769 0.5855 0.0008 Direct Rat
+Sightings 0.1995 0.6432 0.0002</p>
+<p>While Pearson correlations indicated weak linear relationships,
+Spearman correlations revealed stronger positive rank associations.
+Direct rat sightings showed a stronger observed association with
+confirmed rat activity than total complaints.</p>
+<p>We conducted a sensitivity analysis excluding East Harlem (North) due
+to its unusually high complaint count. The Spearman correlation for
+total complaints increased from 0.5855 to 0.6336, while the correlation
+for rat sightings remained relatively stable. This suggests that the
+overall positive rank associations were not dependent on a single
+neighborhood.</p>
+</div>
+<div id="discussions-and-limitations" class="section level3">
+<h3>Discussions and Limitations</h3>
+<p>Our findings demonstrate that rodent activity varies considerably
+across Manhattan and that complaint counts alone may not adequately
+represent confirmed rat activity. Separating direct rat sightings from
+other complaint categories and accounting for population size provided a
+more informative comparison between neighborhoods. The differences
+between complaint-based and inspection-based rankings highlight the
+importance of using multiple indicators when identifying rodent
+hotspots.</p>
+<p>Several limitations should be considered. Public complaints depend on
+reporting behavior, while inspections may be concentrated in areas
+already identified as problematic. Inspection positivity therefore does
+not necessarily represent the true prevalence of rats across a
+neighborhood. Additionally, residential population estimates do not
+account for Manhattan’s commuter and tourist populations, and the ACS
+estimates cover 2020–2024 rather than 2025 specifically. Spatial
+dependence between neighborhoods was not formally evaluated, which may
+also affect statistical inference.</p>
+<p>Overall, the results should be interpreted as exploratory
+neighborhood-level associations. Combining complaint records, inspection
+results, and population-adjusted complaint rates may help identify
+neighborhoods requiring further investigation and support more informed
+rodent surveillance and prevention efforts.</p>
+</div>
+</div>
+<div
+id="socioeconomic-and-population-density-associations-with-rodent-activity-in-manhattan"
+class="section level2">
+<h2>Socioeconomic and Population Density Associations with Rodent
+Activity in Manhattan</h2>
+<div id="research-questions-1" class="section level3">
+<h3>Research Questions</h3>
+<p>This analysis examines the relationship between rodent activity and
+socioeconomic characteristics across Manhattan census tracts. While
+geographic patterns help identify areas with elevated rodent activity,
+socioeconomic characteristics may provide additional insight into
+differences between neighborhoods. We focused on population density,
+poverty, median household income, and household crowding to explore
+their associations with rodent activity.</p>
+<p>This part of the analysis focused on the following research
+questions:</p>
+<ul>
+<li><p>How is population density associated with rodent activity across
+Manhattan census tracts?</p></li>
+<li><p>Are poverty levels and household income associated with
+differences in rodent activity?</p></li>
+<li><p>Is household crowding associated with higher rodent
+activity?</p></li>
+</ul>
+</div>
+<div id="data-collection-and-cleaning-1" class="section level3">
+<h3>Data Collection and Cleaning</h3>
+<p>Population and socioeconomic data were obtained from the 2024
+American Community Survey (ACS) at the census tract level. The analysis
+included total population, poverty estimates, median household income,
+and household crowding. Census tract land area was obtained from the
+Census Gazetteer to calculate population density.</p>
+<p>Population density was calculated by dividing the total population of
+each census tract by its land area in square kilometers. Poverty rate
+was calculated as the percentage of the population below the poverty
+level. Household crowding was defined as the percentage of occupied
+households with more than one person per room.</p>
+<p>Rodent inspection records from 2020 through 2024 were obtained from
+NYC Open Data. Inspections indicating rat activity were classified as
+positive, while inspections that passed or failed for reasons other than
+rat activity were classified as negative. Other inspection outcomes were
+excluded from the calculation of rodent activity rates because they did
+not establish whether rat activity was present.</p>
+<p>The socioeconomic datasets were combined using census tract GEOIDs
+and then linked to the tract-level rodent activity summary. The combined
+dataset contained 310 Manhattan census tracts, of which 305 had matched
+rodent activity records.</p>
+</div>
+<div id="exploratory-analysis-1" class="section level3">
+<h3>Exploratory Analysis</h3>
+<p>Descriptive statistics revealed considerable variation in
+socioeconomic characteristics across Manhattan census tracts. The mean
+population density was approximately 34,925 people per square kilometer,
+with a median of 35,483 and a range from 0 to 112,956 people per square
+kilometer. The average poverty rate was 16.37%, while the mean median
+household income was approximately $121,679. The average household
+crowding rate was 5.18%. The mean rodent activity rate across census
+tracts was 31.47%.</p>
+<p>Scatterplots were created to examine the relationships between
+population density, poverty rate, median household income, household
+crowding, and rodent activity. Population density showed a weak positive
+association with rodent activity. Poverty rate also showed a positive
+association, while median household income showed a negative
+association. Household crowding demonstrated a weak positive
+relationship with rodent activity. The scatterplots also showed
+considerable variation between census tracts, suggesting that these
+socioeconomic characteristics alone do not explain differences in rodent
+activity.</p>
+</div>
+<div id="statistical-analysis-1" class="section level3">
+<h3>Statistical Analysis</h3>
+<p>Pearson correlation tests were conducted to assess the relationships
+between the four socioeconomic characteristics and rodent activity rates
+across Manhattan census tracts.</p>
+<p>Socioeconomic Factor Pearson Correlation (r) P-value Population
+Density 0.1135 0.0477 Poverty Rate 0.2975 0.00000015 Median Household
+Income −0.3675 &lt;0.001 Household Crowding 0.1287 0.0261</p>
+<p>Median household income had the strongest association with rodent
+activity (r = −0.3675, p &lt; 0.001), indicating that census tracts with
+higher median household incomes tended to have lower rodent activity
+rates. Poverty rate showed a positive association (r = 0.2975, p &lt;
+0.001). Population density (r = 0.1135, p = 0.0477) and household
+crowding (r = 0.1287, p = 0.0261) showed weaker positive
+associations.</p>
+<p>All four correlations were statistically significant at the 0.05
+level. However, the relatively small correlation coefficients for
+population density and household crowding indicate weak relationships.
+These findings suggest that socioeconomic characteristics, particularly
+household income and poverty, are associated with differences in rodent
+activity across Manhattan census tracts.</p>
+</div>
+<div id="discussions-and-limitations-1" class="section level3">
+<h3>Discussions and Limitations</h3>
+<p>The findings indicate that socioeconomic characteristics may be
+associated with rodent activity across Manhattan census tracts. Poverty
+rates showed a positive association with rodent activity, whereas median
+household income showed a negative association. Population density and
+household crowding demonstrated weaker positive associations. However,
+these findings should be interpreted as associations rather than
+evidence of causal relationships.</p>
+<p>Several limitations should be considered when interpreting the
+results:</p>
+<ul>
+<li><p>Time Period: The analysis used rodent inspection data from
+2020–2024 rather than data limited to 2025. Similarly, the ACS estimates
+represent the 2020–2024 period and may not reflect socioeconomic
+conditions in 2025 specifically.</p></li>
+<li><p>Measurement of Population Density: Population density was
+calculated using census tract population and geographic land area.
+Differences in land area and the distribution of residents within census
+tracts may not be fully captured by this measure.</p></li>
+<li><p>Statistical Analysis: Socioeconomic factors were examined
+individually, without adjustment for potential confounding variables. As
+a result, the observed associations may be influenced by other factors
+not included in the analysis. Spatial dependence between neighboring
+census tracts was also not formally assessed, which may affect
+statistical inference.</p></li>
+<li><p>Rodent Inspection Data: Inspection-based rodent activity rates
+may be influenced by differences in inspection frequency and geographic
+coverage. Therefore, these rates may not fully represent the underlying
+distribution of rodent activity across Manhattan.</p></li>
+</ul>
+<p>Despite these limitations, the analysis provides insight into how
+socioeconomic conditions and population density relate to rodent
+activity at the census tract level.</p>
+</div>
+</div>
+<div id="complaints-and-inspections" class="section level2">
+<h2>Complaints and Inspections</h2>
+<div id="research-questions-2" class="section level3">
+<h3>Research Questions</h3>
+<p>This analysis examines the relationship between 311 rat sighting
+complaints and inspection-confirmed rat activity across Manhattan from
+2014 to 2024. While public complaints provide a useful indicator of
+rodent activity, they may also reflect differences in reporting behavior
+rather than actual rat activity.</p>
+<p>This part of the analysis focused on three research questions:</p>
+<ul>
+<li><p>Do 311 rat sighting complaints and inspection positivity follow
+similar annual trends?</p></li>
+<li><p>Do areas with higher rat sighting complaint counts also exhibit
+higher inspection positivity rates?</p></li>
+<li><p>How has the geographic correspondence between public complaints
+and inspection-confirmed rat activity changed over time?</p></li>
+</ul>
+<p>As the analysis progressed, the focus shifted from all rodent
+complaints to direct rat sightings to better align with rat-related
+inspection outcomes. Inspection positivity was also used instead of raw
+counts of positive inspections to account for differences in inspection
+volume across geographic areas and years.</p>
+</div>
+<div id="data-collection-and-cleaning-2" class="section level3">
+<h3>Data Collection and Cleaning</h3>
+<p>Two NYC Open Data sources were downloaded through the Socrata API:
+311 service requests (2014–2019 and 2020–2024) and rodent inspection
+records. Both were filtered to Manhattan and 2014–2024. The first
+inspection download was incomplete, so the data were downloaded year by
+year and the totals were checked against the API. In all, there were
+92,531 complaint records and 676,689 inspection records. Of the
+complaints, 56,382 were Rat Sightings.</p>
+<p>Cleaning was done in R. For inspections:</p>
+<ul>
+<li><p>Only initial inspections were kept (471,351), dropping follow-up,
+treatment and cleanup visits;</p></li>
+<li><p>a pass was coded as 0 and a failure for rat activity as
+1;</p></li>
+<li><p>18,396 initial inspections that failed only for other reasons
+were dropped, along with 2 duplicate rows.</p></li>
+</ul>
+<p>This left 452,953 inspections, of which 75,308 (16.6%) were positive.
+Inspection positivity is 100 × positive inspections ÷ eligible
+inspections. It describes the inspections selected, not the share of
+buildings with rats.</p>
+<p>Malformed ZIP codes and BBLs, and zero coordinates, were treated as
+missing. These records stayed in the time-based analyses. The ZIP codes
+were not checked against official boundaries, so a correctly formatted
+ZIP code is not guaranteed to be correct.</p>
+</div>
+<div id="exploratory-analysis-2" class="section level3">
+<h3>Exploratory Analysis</h3>
+<p>Interactive map of geographic discrepancies: A leaflet map of the 42
+ZIP codes was built. Circle size shows the number of complaints and
+color shows the four groups described under geographic discrepancies
+below. Clicking a circle shows its counts and positivity. Circles sit at
+the average location of each ZIP code’s inspections, not at official ZIP
+centers, and the map combines all years. The background tiles need an
+internet connection, and there was trouble with one tile provider. The
+provider was switched, but it has not been confirmed that the new one
+works.</p>
+<p>Annual trends in public reporting and inspection positivity: To
+compare the two measures, each was set to 100 in 2014. Rat sighting
+complaints rose from 3,541 in 2014 to a peak of 7,455 in 2022, then fell
+to 5,824 in 2024. Positivity rose from 12.2% to 29.9% in 2020 and peaked
+at 32.6% in 2021, then fell to 20.4% in 2024. Both ended above their
+2014 levels. The yearly correlation was 0.675 (Pearson) and 0.427
+(Spearman). The 2020 jump should be treated with care: eligible
+inspections fell from 53,817 in 2019 to 12,466 in 2020, so changes in
+who was inspected may explain part of it. Month by month, the link was
+weaker (0.338 and 0.463 across 131 months; April 2020 had no
+inspections). Complaints peaked in August and positivity in October.
+Both were lowest in December.</p>
+<p>Geographic discrepancies in rat reporting: Of 77 ZIP codes, the 42
+with at least 100 eligible inspections were kept, to avoid unstable
+results from small numbers. Complaints and positivity were moderately
+related across these ZIP codes (Pearson 0.448, Spearman 0.453). The ZIP
+codes were then split at the median of each measure (1,012.5 complaints;
+14.70% positivity). 15 ZIP codes were high on both, 15 were low on both,
+6 had high complaints but low positivity, and 6 had low complaints but
+high positivity. So 30 of 42 (71.4%) matched and 12 (28.6%) did not.
+This does not prove that any area under- or over-reports.</p>
+<p>Changes in geographic correspondence over time: The area comparison
+was repeated separately for each year, using ZIP-years with at least 50
+eligible inspections (397 ZIP-years across 41 ZIP codes). The match was
+strongest in 2016–2018 (Pearson 0.45–0.49). It was weak or negative in
+2014–2015, and weak again after 2019, turning negative in 2023 (−0.137)
+and close to zero in 2024 (0.016). Across all ZIP-years the correlations
+were 0.224 (Pearson) and 0.319 (Spearman). The link between complaints
+and positivity was not steady over time.</p>
+</div>
+<div id="statistical-analysis-2" class="section level3">
+<h3>Statistical Analysis</h3>
+<p>The 50-inspection cutoff was a practical choice, so cutoffs of 25 and
+100 were also tried.</p>
+<p>Minimum inspections ZIP-years ZIP codes Pearson Spearman 25 417 42
+0.198 0.251 50 (main) 397 41 0.224 0.319 100 362 39 0.317 0.432</p>
+<p>The year-by-year pattern stayed the same across cutoffs, although the
+numbers shifted, especially in 2020 and 2024. A balanced set of 30 ZIP
+codes that met the 50-inspection cutoff in every year (330 ZIP-years)
+was also examined. It showed the same pattern: positive in 2016–2018,
+weaker later, and near zero in 2023. So a changing mix of ZIP codes does
+not explain the pattern by itself, although these 30 areas may be the
+ones inspected most often. Population-adjusted complaint rates were left
+out, as they are covered elsewhere in the group project. All
+correlations here are descriptive; no hypothesis tests or causal models
+were run.</p>
+</div>
+<div id="discussion-and-limitations" class="section level3">
+<h3>Discussion and Limitations</h3>
+<p>Complaints and inspection results share some patterns over time and
+across areas, but they do not line up fully, and the match changes from
+year to year. Areas with more complaints often had higher positivity, as
+would be expected. But the weak or negative years and the 12 mismatched
+ZIP codes show that complaint counts alone are a poor stand-in for
+inspection-confirmed rat activity.</p>
+<p>Main limitations:</p>
+<ul>
+<li><p>Complaint counts can reflect population size, foot traffic,
+awareness and repeat reports, not only rats.</p></li>
+<li><p>Inspections are not a random sample. They can be driven by
+complaints, targeted checks and agency priorities.</p></li>
+<li><p>Positivity is not the share of properties with rats, because
+inspections that failed for other reasons were dropped.</p></li>
+<li><p>ZIP codes are postal areas, not uniform neighborhoods, and
+dropping small ZIP codes may affect how representative the results
+are.</p></li>
+<li><p>It is not possible to tell whether a given complaint led to an
+inspection. Correlation is not causation, and repeated ZIP codes over
+time limit how far the pooled correlations can be interpreted.</p></li>
+</ul>
+<p>Overall, the two data sources complement each other, and using both
+gives a fuller picture than either alone. The results support further
+study of reporting behavior and inspection coverage. They do not show
+changes in the true number of rats or whether any intervention
+worked.</p>
+</div>
+</div>
+<div id="impact-of-rat-mitigation-zones-on-rodent-activity"
+class="section level2">
+<h2>Impact of Rat Mitigation Zones on Rodent Activity</h2>
+<div id="research-questions-3" class="section level3">
+<h3>Research Questions</h3>
+<p>This analysis examines changes in reported rodent activity following
+the implementation of Rat Mitigation Zones (RMZs) in Manhattan in July
+2023 to evaluate whether geographically targeted mitigation strategies
+are associated with reductions in rodent activity.</p>
+<p>This part of the analysis focused on the following research
+questions:</p>
+<ul>
+<li><p>Is there a difference in reported rodent activity within and
+outside the Rat Mitigation Zones?</p></li>
+<li><p>To what extent has reported rodent activity changed within the
+RMZs following their implementation?</p></li>
+<li><p>What are the potential policy implications of these
+findings?</p></li>
+</ul>
+</div>
+<div id="data-collection-and-cleaning-3" class="section level3">
+<h3>Data Collection and Cleaning</h3>
+<p>Rodent complaint data from January 2020 through November 2026 were
+obtained from NYC Open Data’s 311 Service Requests from 2020 to Present
+dataset. Due to the size of the original dataset, records were filtered
+before downloading by navigating to the Data tab, selecting Actions and
+Query Data, and applying the “is one of” filter to the “Problem
+(formerly Complaint Type)” column to retain rodent complaints. The
+filtered dataset was exported as a CSV file, renamed
+rodent_complaints_ryd.csv, and placed in the project’s data
+directory.</p>
+<p>The dataset was further filtered to retain reports within Manhattan.
+Incorrectly filed dates, observations outside the designated study
+period, missing or invalid ZIP codes, and complaints categorized as
+“Condition Attracting Rodents” were excluded. The resulting dataset
+contained 55,922 rodent reports.</p>
+<p>To identify areas within the RMZs, a data table was created
+containing the designated neighborhoods, corresponding community
+districts, and associated ZIP codes. The neighborhoods examined included
+Chinatown, East Village, Lower East Side, Morningside Heights, Hamilton
+Heights, West Harlem, Central Harlem, and East Harlem. Community
+districts were used to classify reports as occurring within or outside
+the RMZs, while ZIP codes were used to approximate neighborhood-level
+classifications.</p>
+</div>
+<div id="exploratory-analysis-3" class="section level3">
+<h3>Exploratory Analysis</h3>
+<p>Initially, rodent inspection data were considered as a measure of
+rodent activity. However, multiple inspections could be associated with
+the same case, and inspection frequency could be influenced by
+mitigation efforts. Consequently, the analysis was shifted toward rodent
+complaints submitted through NYC’s 311 reporting system.</p>
+<p>Preliminary summaries were generated by year, month, ZIP code, and
+community district. While ZIP codes were initially considered for
+normalizing rodent report counts, community districts were ultimately
+selected because of their closer association with the designated
+mitigation zones.</p>
+<p>Annual rodent reports were normalized using the following formula:
+Average Rodent Reports per District = Number of Rodent Reports / Number
+of Community Districts</p>
+<p>Preliminary visualizations indicated that RMZs generally experienced
+more rodent reports per community district than non-RMZ areas. A spike
+in reports was observed within the RMZs in 2024, followed by a more
+substantial decline than that observed outside the zones. Reports were
+included beginning in January 2023 to maintain a complete observation
+period for that year.</p>
+<p>Comparative bar charts were created to examine neighborhood-level
+changes before and after implementation. Annual neighborhood counts were
+divided by the number of months observed to account for unequal
+observation periods. January through July 2023 was classified as the
+before-RMZ period, while August onward was classified as the after-RMZ
+period.</p>
+<p>Most neighborhoods experienced an increase in rodent reports from
+2020 to 2021, with many maintaining similar levels in 2022. East Harlem
+continued to experience increasing reports before RMZ implementation,
+followed by a substantial decline. Central Harlem also experienced a
+reduction, continuing its gradual decline from 2021.</p>
+<p>Synchronized interactive geographic maps of rodent reports from 2021
+and 2025 were created to further examine changes in the spatial
+distribution of reported rodent activity. These exploratory findings
+motivated subsequent regression analyses to quantify temporal
+trends.</p>
+</div>
+<div id="statistical-analysis-3" class="section level3">
+<h3>Statistical Analysis</h3>
+<p>Separate linear regression models were developed to compare monthly
+rodent reporting trends per community district within and outside the
+RMZs and before and after their implementation.</p>
+<div id="comparison-of-monthly-reporting-trends-within-and-outside-rmzs"
+class="section level4">
+<h4>Comparison of Monthly Reporting Trends Within and Outside RMZs</h4>
+<p>RMZ Status Estimated Slope Standard Error P-value Within RMZ −1.137
+0.258 0.000063 Outside RMZ −0.463 0.076 &lt;0.001</p>
+<p>Monthly rodent reports per community district decreased by an
+estimated 1.137 reports for each additional month within the RMZs,
+compared with 0.463 reports outside the RMZs. Both trends were
+statistically significant (p &lt; 0.001), with the estimated rate of
+decline within RMZs approximately 2.5 times that observed outside these
+zones.</p>
+</div>
+<div
+id="comparison-of-monthly-reporting-trends-before-and-after-rmz-implementation"
+class="section level4">
+<h4>Comparison of Monthly Reporting Trends Before and After RMZ
+Implementation</h4>
+<p>Time Period Estimated Slope Standard Error P-value Before RMZ 1.201
+0.225 &lt;0.001 After RMZ −1.813 0.294 &lt;0.001</p>
+<p>Prior to implementation, monthly rodent reports per community
+district were increasing by an estimated 1.201 reports for each
+additional month. Following implementation, reports decreased by an
+estimated 1.813 reports per district for each additional month. Both
+trends were statistically significant (p &lt; 0.001).</p>
+<p>These findings, alongside the graphical analyses, suggest that RMZ
+implementation coincided with a reversal in previously increasing rodent
+reporting trends.</p>
+</div>
+</div>
+<div id="discussions-and-limitations-2" class="section level3">
+<h3>Discussions and Limitations</h3>
+<p>The findings indicate that RMZ implementation may be associated with
+reductions in reported rodent activity. Areas within the RMZs
+experienced a steeper estimated decline than areas outside the zones,
+while several designated neighborhoods experienced substantial
+reductions following implementation.</p>
+<p>Several limitations should be considered when interpreting the
+results:</p>
+<ul>
+<li><p>Time Period: Annual report counts for 2026 included only eleven
+months of observations and may therefore be comparatively smaller than
+those of preceding years.</p></li>
+<li><p>Rodent Complaint Data: NYC’s 311 complaints represent reported
+rodent activity rather than direct measurements of rodent populations.
+Changes in public awareness and reporting behavior may influence
+complaint counts, potentially contributing to the spike observed in
+2024.</p></li>
+<li><p>Geographic Classification: Community district and ZIP code
+boundaries do not necessarily align precisely with RMZ or neighborhood
+boundaries. Normalization by community district also does not account
+for differences in population density or geographic area.</p></li>
+<li><p>Potential Confounding Factors: Socioeconomic conditions,
+restaurant density, weather, and the availability of suitable rodent
+habitats may influence differences in reported rodent activity. These
+factors were not controlled for in the analysis.</p></li>
+<li><p>Statistical Analysis: Seasonality and potential temporal
+autocorrelation were not explicitly accounted for in the regression
+models. Additionally, differences between estimated slopes were not
+formally tested. Consequently, the observed trends cannot establish a
+causal relationship.</p></li>
+</ul>
+<p>The steeper estimated decline in rodent reports within RMZs and the
+reversal of reporting trends following implementation suggest that
+geographically targeted mitigation strategies warrant further
+evaluation. Differences in neighborhood-level trends, particularly the
+substantial decline in East Harlem, also highlight the importance of
+considering local conditions when evaluating these measures.</p>
+<p>These findings may inform future decisions regarding the
+continuation, modification, or potential expansion of RMZs. However,
+further analyses incorporating rodent inspection outcomes, socioeconomic
+characteristics, and environmental factors would be necessary to more
+accurately assess their effectiveness.</p>
+<p>Despite these limitations, the analysis provides insight into changes
+in reported rodent activity following RMZ implementation in
+Manhattan.</p>
+</div>
+</div>
+<div id="temporal-patterns-in-rodent-complaints" class="section level2">
+<h2>Temporal Patterns in Rodent Complaints</h2>
+<div id="research-questions-4" class="section level3">
+<h3>Research Questions</h3>
+<p>This analysis examines how the frequency of rodent complaints changed
+over time and whether there were noticeable differences across months
+and seasons.</p>
+<p>We initially asked the following questions:</p>
+<ul>
+<li><p>How have the number of rodent complaints in Manhattan changed
+from 2014 through 2024?</p></li>
+<li><p>Are rodent complaints more frequent during certain months of the
+year?</p></li>
+<li><p>Which season has the highest number of reported rodent
+complaints? As we explored the data, we became interested in whether
+monthly patterns were consistent across individual years or whether
+certain years experienced unusually high complaint volumes. This led us
+to expand our analysis to compare monthly and seasonal complaint
+patterns across years.</p></li>
+</ul>
+</div>
+<div id="data-source-and-preparation" class="section level3">
+<h3>Data Source and Preparation</h3>
+<p>The data for this analysis came from New York City’s 311 Service
+Requests dataset, available through NYC Open Data. Because the original
+dataset contained millions of service requests across New York City’s
+five boroughs and numerous complaint categories, we narrowed the scope
+before downloading the data. Specifically, we filtered the dataset to
+include only requests with a problem category of “Rodent” and a borough
+of “MANHATTAN.” This allowed us to focus on the geographic area and type
+of complaint relevant to the research questions while reducing the
+amount of data that needed to be processed.</p>
+<p>The data were obtained from two CSV files covering different periods:
+2010–2019 and 2020–present. We imported the files into R, selected the
+variables relevant to the analysis, and combined them into a single
+dataset. The selected variables included the unique request identifier,
+created date, closed date, problem category, problem detail, and
+borough.</p>
+<p>We then prepared the dataset for analysis by cleaning the column
+names and checking the date variables. The created_date variable was
+converted into a date-time format so that I could extract the year and
+month of each complaint. We also created additional variables for the
+numeric month, month name, and season. Seasons were categorized as
+winter (December–February), spring (March–May), summer (June–August),
+and fall (September–November).</p>
+<p>For the analysis, we restricted the study period to 2014–2024. The
+final dataset contained 33,748 rodent complaints.</p>
+</div>
+<div id="exploratory-analysis-4" class="section level3">
+<h3>Exploratory Analysis</h3>
+<p>We began by examining annual complaint totals to understand how
+reported rodent complaints changed over the study period. We summarized
+the number of complaints by year and created a line graph to visualize
+the overall trend. This approach allowed me to identify years with
+particularly high or low complaint volumes and determine whether
+complaints generally increased or decreased over time.</p>
+<p>Next, we examined monthly complaint totals across the entire study
+period. We grouped the data by month to identify whether certain months
+consistently had more complaints than others. We also created a monthly
+comparison by year to investigate whether the monthly patterns observed
+across the full study period were consistent from year to year.</p>
+<p>To further explore seasonal variation, we grouped complaints into
+winter, spring, summer, and fall. We compared the total number of
+complaints across these four seasons using a bar graph. We also examined
+seasonal complaint totals by year to determine whether seasonal
+differences were consistent throughout the study period.</p>
+<p>Finally, we created a year-by-month heatmap. This visualization
+allowed me to examine monthly complaint volumes across individual years
+simultaneously. Unlike the overall monthly summaries, the heatmap made
+it easier to identify whether unusually high or low complaint counts
+were concentrated in particular years or months.</p>
+<p>These visualizations expanded my original analysis from examining
+general annual and seasonal trends to investigating how those patterns
+varied across individual years.</p>
+</div>
+<div id="additional-analysis" class="section level3">
+<h3>Additional Analysis</h3>
+<p>The additional analyses focused on comparing complaint totals across
+different time periods. In particular, we examined the distribution of
+complaints by month and season and compared these patterns across
+individual years.</p>
+<p>To account for the fact that winter spans two calendar years, I
+assigned December complaints to the following year’s winter. For
+example, winter 2015 included complaints from December 2014, January
+2015, and February 2015. This allowed winter to be treated as a single
+season when comparing seasonal complaint totals by year.</p>
+<p>The analysis was primarily descriptive and exploratory. We used
+grouped summaries, complaint counts, and graphical comparisons rather
+than formal hypothesis testing or regression modeling. This approach was
+better for identifying temporal patterns and generating questions for
+potential future analyses.</p>
+</div>
+<div id="discussion" class="section level3">
+<h3>Discussion</h3>
+<p>A total of 33,748 rodent complaints were recorded in Manhattan
+between 2014 and 2024. Annual complaint counts varied throughout the
+study period. Complaints increased from 2,242 in 2014 to 2,944 in 2017,
+followed by a decline through 2020, when 2,502 complaints were recorded.
+Complaints then increased substantially in 2021, reaching 3,952, and
+peaked in 2022 at 4,199. Following this peak, complaints declined to
+3,647 in 2023 and 3,124 in 2024.</p>
+<p>The monthly analysis showed that August had the highest number of
+complaints (3,532), followed by July (3,408) and September (3,282).
+December had the fewest complaints (2,021). These findings suggest that
+rodent-related complaints were more frequently reported during the
+warmer months.</p>
+<p>The seasonal analysis supported this pattern. Summer accounted for
+the largest proportion of complaints, with 9,970 reports (29.5%),
+followed by fall with 8,877 (26.3%), spring with 8,421 (25.0%), and
+winter with 6,480 (19.2%). The higher number of complaints during summer
+was consistent with the monthly findings, particularly the higher
+complaint volumes observed during July and August.</p>
+<p>The year-by-month heatmap provided additional insight into how these
+patterns varied across the study period. It allowed comparisons of
+individual months across years and helped identify periods with
+relatively high complaint volumes. The seasonal-by-year analysis also
+provided an opportunity to examine whether seasonal patterns were
+consistent or varied between years.</p>
+<p>Overall, the findings suggest that rodent complaints in Manhattan
+followed noticeable temporal patterns, with higher reporting during
+warmer months and substantial year-to-year variation. However, 311
+complaints should not be interpreted as a direct measure of rodent
+population size. Complaint counts may also be influenced by residents’
+willingness to report issues, public awareness, access to 311 services,
+and changes in reporting behavior over time.</p>
+<p>Future analyses could investigate whether these temporal patterns
+differ across Manhattan neighborhoods, whether complaint locations are
+concentrated in particular areas, and whether changes in complaint
+volume are associated with other environmental or socioeconomic
+factors.</p>
+</div>
+</div>
+<div id="overall-discussion-and-conclusion" class="section level2">
+<h2>Overall Discussion and Conclusion</h2>
+<p>Our findings demonstrate that rodent activity across Manhattan varies
+considerably across geographic areas, socioeconomic conditions, and time
+periods. Geographic analyses identified neighborhood-level hotspots,
+while socioeconomic analyses revealed associations between higher rodent
+activity rates, lower household income, and higher poverty rates.
+Temporal analyses indicated that rodent complaints were more frequent
+during warmer months and varied substantially across years.</p>
+<p>Comparisons between public complaints and inspection-confirmed rat
+activity revealed that complaint counts alone do not consistently
+reflect inspection outcomes, highlighting the importance of combining
+multiple surveillance indicators. Additionally, declines in reported
+rodent activity following the implementation of Rat Mitigation Zones
+suggest that targeted mitigation strategies warrant further
+investigation.</p>
+<p>Although several findings aligned with our initial expectations,
+discrepancies between complaint-based and inspection-based measures
+highlighted the complexity of measuring rodent activity. Reporting
+behavior, inspection coverage, geographic classifications, and potential
+confounding factors limit the interpretation of these results.
+Consequently, the observed associations should not be interpreted as
+causal relationships or direct estimates of rodent populations.</p>
+<p>Overall, this project demonstrates the value of integrating multiple
+data sources to better understand urban rodent activity. Future analyses
+could incorporate environmental characteristics, waste management
+practices, population-adjusted measures, and more comprehensive
+statistical models to support targeted and equitable rodent management
+strategies across Manhattan.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

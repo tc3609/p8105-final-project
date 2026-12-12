@@ -5,19 +5,22 @@ navbar:
   left:
     - text: "Home"
       href: index.html
-    - text: "Analysis"
+    - text: "Data Analysis"
       menu:
-        - text: "Geographic Analysis"
+        - text: "Geographic Distribution"
           href: geographic_analysis.html
-        - text: "Socioeconomic and Population Density Analysis"
+        - text: "Socioeconomic and Population Density"
           href: socioeconomic_analysis.html
         - text: "Complaints and Inspections"
           href: complaints_analysis_sri2121.html
-        - text: "Temporal Patterns"
-          href: temporal_analysis.html
         - text: "Rat Mitigation Zones"
           href: rmz_analysis.html
+        - text: "Temporal Patterns"
+          href: temporal_analysis.html
+
   right:
+    - text: "Project Report"
+      href: project_report.html
     - icon: fa-github
       href: https://github.com/tc3609/p8105-final-project
 
@@ -25,4 +28,5 @@ output:
   html_document:
     theme: flatly
     highlight: tango
+    css: styles.css
     code_folding: hide

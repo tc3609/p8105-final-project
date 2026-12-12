@@ -1,16 +1,28 @@
-
 ---
-title: "Who Runs the World? Rats!"
 output:
   html_document:
-    toc: false
+    theme: flatly
+    highlight: tango
+    css: styles.css
 ---
 
-### P8105 Data Science in Public Health | Fall 2026
+<div class="hero">
 
-Columbia University Mailman School of Public Health
+<p class="subtitle">
+COLUMBIA UNIVERSITY MAILMAN SCHOOL OF PUBLIC HEALTH
+</p>
 
----
+<h1>Who Runs the World? Rats!</h1>
+
+<p>
+<em>P8105 Data Science in Public Health | Fall 2026</em>
+</p>
+
+<p>
+Exploring rodent activity, neighborhood disparities, and the impact of rat mitigation efforts across New York City.
+</p>
+
+</div>
 
 # Project Overview
 
@@ -20,35 +32,73 @@ In this project, we combine NYC 311 rodent complaints, official rodent inspectio
 
 # Research Questions
 
-1. How does rodent activity vary geographically, and how is it associated with neighborhood socioeconomic conditions?
+<div class="question-card">
 
-2. How does rodent activity change over time, and are these patterns associated with seasonality and policy implementation?
+<strong>01. Geographic Distribution</strong>
 
-3. How effective are Rat Mitigation Zones in reducing rodent activity, and is there evidence of displacement into surrounding neighborhoods?
+<p>
+How does rodent activity vary geographically, and how is it associated with neighborhood socioeconomic conditions?
+</p>
+
+</div>
+
+<div class="question-card">
+
+<strong>02. Temporal Trends</strong>
+
+<p>
+How does rodent activity change over time, and are these patterns associated with seasonality and policy implementation?
+</p>
+
+</div>
+
+<div class="question-card">
+
+<strong>03. Rat Mitigation Zones</strong>
+
+<p>
+How effective are Rat Mitigation Zones in reducing rodent activity, and is there evidence of displacement into surrounding neighborhoods?
+</p>
+
+</div>
 
 # Explore Our Analyses
 
-### [Geographic Distribution and Neighborhood-Level Patterns](geographic_analysis.html)
+<div class="analysis-grid">
 
-Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.
+<div class="analysis-card">
+  <h3>Geographic Distribution</h3>
+  <p>Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.</p>
+  <a href="geographic_analysis.html">Explore analysis →</a>
+</div>
 
-### [Socioeconomic and Population Density Analysis](socioeconomic_analysis.html)
+<div class="analysis-card">
+  <h3>Socioeconomic and Population Density</h3>
+  <p>Explore the relationships between population density, poverty, median household income, household crowding, and reported rodent activity across Manhattan census tracts.</p>
+  <a href="socioeconomic_analysis.html">Explore analysis →</a>
+</div>
 
-Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
+<div class="analysis-card">
+  <h3>Complaints and Inspections</h3>
+  <p>Examine patterns in publicly reported rodent complaints and official inspection records to better understand how reported rat sightings correspond with inspection-confirmed rat activity across Manhattan.</p>
+  <a href="complaints_analysis_sri2121.html">Explore analysis →</a>
+</div>
 
-### [Complaints and Inspections](complaints_analysis_sri2121.html)
+<div class="analysis-card">
+  <h3>Rat Mitigation Zones</h3>
+  <p>Examine reported rodent activity within and outside designated Rat Mitigation Zones (RMZs) and assess changes in complaint patterns following their implementation.</p>
+  <a href="rmz_analysis.html">Explore analysis →</a>
+</div>
 
-Examine patterns in publicly reported rodent complaints and official inspection records.
+<div class="analysis-card">
+  <h3>Temporal Patterns</h3>
+  <p>Investigate changes in reported rodent activity over time, examining annual trends, monthly fluctuations, and recurring seasonal patterns in complaint volume.</p>
+  <a href="temporal_analysis.html">Explore analysis →</a>
+</div>
 
-### [Rat Mitigation Zone Analysis](rmz_analysis.html)
+</div>
 
-Evaluate rodent activity in relation to designated Rat Mitigation Zones.
-
-### [Temporal Patterns](temporal_analysis.html)
-
-Investigate changes in rodent activity over time, including seasonal patterns.
-
-# Data Sources
+<h2>Data Sources</h2>
 
 - [NYC 311 Service Requests (2010–2019)](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-2019/76ig-c548/about_data)
 
@@ -67,13 +117,19 @@ Investigate changes in rodent activity over time, including seasonal patterns.
 
 - [U.S. Census Bureau – 2024 Census Gazetteer Files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html)
 
-# Project Team
+</div>
+
+<div class="content-section">
+
+<h2>Project Team</h2>
 
 - Joanna Chuang (tc3609)
 - Sameera Reem Imthiaz (sri2121)
 - Vidhi Patel (vyp2105)
 - Tiffany Lam (tl3576)
 - Risa Dickerman (ryd2106)
+
+</div>
 
 ---
 

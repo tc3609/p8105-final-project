@@ -5,14 +5,13 @@ output:
   html_document:
     toc: true
     toc_float: true
-    toc_depth: 1
-    code_folding: none
+    toc_depth: 3
 ---
 
-# Introduction
+## Introduction
 This section examines the geographic distribution of rodent activity across Manhattan in 2025 using NYC rodent inspection records, 311 rodent complaints, and Neighborhood Tabulation Area (NTA) boundaries. We aim to identify neighborhoods with high and low rodent activity, explore spatial patterns, and compare publicly reported rodent problems with rat activity detected through official inspections.
 
-# Data Preparation
+## Data Preparation
 
 We analyzed 8,631 rodent complaints and 47,603 initial rodent inspections in Manhattan in 2025. Among the initial inspections, 7,726 (16.23%) detected rat activity. Records with missing or invalid geographic coordinates were excluded from spatial analysis, and over 99.9% of the remaining records were successfully assigned to a Neighborhood Tabulation Area (NTA). Of the 38 Manhattan NTAs, 32 standard neighborhoods were included in neighborhood comparisons, with 29 meeting the minimum threshold of 100 initial inspections for inspection-based analyses. Demographic and socioeconomic characteristics were obtained from the 2020–2024 American Community Survey (ACS).
 
@@ -119,7 +118,7 @@ inspection_clean |>
   )
 ```
 
-## Rodent Complaint Data
+### Rodent Complaint Data
 
 ```{r complaints_clean, include=FALSE}
 complaints_clean =
@@ -388,7 +387,7 @@ ggplot() +
   )
 ```
 
-# Geographic Distribution and Hotspots
+## Geographic Distribution and Hotspots
 
 Rodent activity was unevenly distributed across Manhattan in 2025. East Harlem (North) recorded the highest number of complaints (1,539), followed by Upper West Side (Central) and Harlem (North). However, the inspection-based rankings showed a different pattern. Upper East Side-Lenox Hill-Roosevelt Island had the highest confirmed rat activity rate (55.26%), while SoHo-Little Italy-Hudson Square had the lowest rate (6.00%). These differences suggest that complaint counts alone may not fully reflect rodent activity detected through official inspections.
 
@@ -831,7 +830,7 @@ inspection_comparison |>
   )
 ```
 
-## Investigation of East Harlem (North)
+### Investigation of East Harlem (North)
 
 ```{r east_harlem_complaints}
 east_harlem_complaints =
@@ -892,7 +891,7 @@ complaints_nta |>
 
 Further examination of East Harlem (North) revealed that 81.42% of its rodent complaints were related to signs of rodents, while only 13.97% were direct rat sightings. Despite having the highest complaint count in Manhattan, its inspection positivity rate was 13.81%, below the overall Manhattan rate of 16.23%. This suggests that differences in complaint composition may partly explain the discrepancy between reported and confirmed rodent activity.
 
-# Comparison of Reported and Confirmed Rodent Activity
+## Comparison of Reported and Confirmed Rodent Activity
 
 ```{r correlation_data, include=FALSE}
 correlation_df =
@@ -911,7 +910,7 @@ correlation_df |>
   knitr::kable(digits = 4)
 ```
 
-## Relationship Between Rodent Complaints and Rat Activity
+### Relationship Between Rodent Complaints and Rat Activity
 
 ```{r complaint_inspection_scatter, fig.width=9, fig.height=6}
 correlation_df |>
@@ -964,7 +963,7 @@ correlation_df |>
   )
 ```
 
-## Relationship Between Rat Sightings and Confirmed Rat Activity
+### Relationship Between Rat Sightings and Confirmed Rat Activity
 
 ```{r rat_sightings_inspection_scatter, fig.width=9, fig.height=6}
 correlation_df |>
@@ -1006,7 +1005,7 @@ correlation_df |>
   )
 ```
 
-## Correlation Analysis
+### Correlation Analysis
 
 ```{r rodent_correlation_tests}
 correlation_results =
@@ -1070,7 +1069,7 @@ correlation_results |>
 
 Pearson correlation showed weak linear relationships between total rodent complaints and confirmed rat activity (r = 0.0769), as well as between rat sightings and confirmed rat activity (r = 0.1995). However, Spearman correlation revealed stronger positive associations for both total complaints (ρ = 0.5855) and rat sightings (ρ = 0.6432). This suggests that neighborhoods with more reported rodent activity generally have higher inspection positivity rankings, although the relationship is not strongly linear. Rat sightings showed a stronger observed association with confirmed rat activity than overall rodent complaints.
 
-## Sensitivity Analysis
+### Sensitivity Analysis
 
 ```{r correlation_sensitivity}
 correlation_df |>
@@ -1182,7 +1181,7 @@ interactive_map_df =
   )
 ```
 
-## Interactive Neighborhood Hotspot Map
+### Interactive Neighborhood Hotspot Map
 
 ```{r interactive_hotspot_map}
 leaflet(
@@ -1352,7 +1351,7 @@ leaflet(
 
 The interactive map allows users to compare three measures of rodent activity across Manhattan: total rodent complaints, rat sightings, and confirmed rat activity rates. Users can switch between layers, hover over neighborhoods, and click on individual areas to view detailed statistics. Special geographic areas and neighborhoods with fewer than 100 initial inspections are shown in gray in the confirmed rat activity layer to avoid overinterpreting estimates based on small sample sizes.
 
-# Socioeconomic Factors and Rodent Activity
+## Socioeconomic Factors and Rodent Activity
 
 ```{r demographic_data_import, include=FALSE}
 demographic_df =
@@ -1488,7 +1487,7 @@ socioeconomic_rodent_df |>
   knitr::kable(digits = 2)
 ```
 
-## Population-Adjusted Rodent Complaint Rates
+### Population-Adjusted Rodent Complaint Rates
 
 ```{r population_adjusted_rates, include=FALSE}
 socioeconomic_rodent_df =
@@ -1558,7 +1557,7 @@ socioeconomic_rodent_df |>
 
 After accounting for population size, East Harlem (North) still had the highest complaint rate at 24.33 complaints per 1,000 residents, followed by Harlem (South) at 12.16. Upper West Side (Central), which ranked second based on total complaint counts, dropped to eighth after population adjustment. These changes highlight the importance of considering neighborhood population size when comparing reported rodent activity.
 
-## Population Density and Rodent Activity
+### Population Density and Rodent Activity
 
 ```{r population_density, include=FALSE}
 socioeconomic_rodent_df =

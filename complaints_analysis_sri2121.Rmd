@@ -4,11 +4,8 @@ author: "Sameera Reem Imthiaz (sri2121)"
 output:
   html_document:
     toc: true
-    toc_float:
-      collapsed: false
-      smooth_scroll: true
-    toc_depth: 1
-    theme: cosmo
+    toc_float: true
+    toc_depth: 3
 ---
 
 ```{r setup, include=FALSE}
@@ -21,6 +18,8 @@ theme_set(theme_minimal(base_size = 12))
 complaints_final = readRDS("data/complaints_clean.rds")
 inspections_final = readRDS("data/inspections_clean.rds")
 ```
+
+## Introduction
 
 We examine how 311 rat sighting complaints correspond to inspection-confirmed rat activity in Manhattan between 2014 and 2024. Inspection positivity is the percentage of eligible initial inspections that failed for rat activity, including those that also failed for another reason. Eligible inspections include these failures and passed inspections; failures for other reasons alone are excluded.
 
@@ -67,7 +66,7 @@ geographic_discrepancy = geographic_comparison |>
 ```
 
 
-# Map Overview
+## Map Overview
 
 Each circle represents one eligible ZIP code, positioned at the mean coordinates of its eligible inspections with valid locations. Circle area is proportional to the number of rat sighting complaints, and color indicates the same median-based discrepancy category used in the scatterplot. Click a circle for details.
 
@@ -131,7 +130,7 @@ The map reveals spatial variation in the correspondence between public reporting
 
 Circle locations represent average inspection locations, not official ZIP code centroids or boundaries. The map illustrates relative geographic agreement and disagreement, not confirmed underreporting or overreporting. Coordinate filtering affects only the map locations, not the statistical analyses. 
 
-# Annual Trends 
+## Annual Trends 
 
 ```{r annual_data, include=FALSE}
 annual_comparison = complaints_final |>
@@ -181,7 +180,7 @@ annual_indexed_plot
 
 Inspection positivity increased sharply in 2020 and peaked in 2021 at approximately 2.7 times its 2014 level, whereas rat sighting complaints peaked in 2022 at approximately 2.1 times their 2014 level. Both measures subsequently declined but remained above their 2014 levels in 2024. Eligible inspection volume fell from 53,817 in 2019 to 12,466 in 2020, a reduction of approximately 77%, suggesting that changes in inspection coverage and targeting may partly explain the observed divergence.
 
-# Geographic Discrepancies 
+## Geographic Discrepancies 
 
 
 We retain ZIP codes with at least 100 eligible inspections over the study period. The median complaint count and median inspection positivity divide the 42 retained ZIP codes into four categories. Hover over a point to identify its ZIP code and inspection volume.
@@ -220,7 +219,7 @@ ggplotly(discrepancy_plot, tooltip = "text", height = 560) |>
 
 Thirty ZIP codes (71.4%) had matching high or low classifications, while 12 (28.6%) had mismatched classifications. Six ZIP codes exhibited high complaint counts but low inspection positivity, while another six exhibited low complaint counts but high inspection positivity. These discrepancies indicate that complaint frequency does not always correspond to inspection positivity. However, they do not establish underreporting or overreporting because complaint counts are not population-adjusted and inspections are not a random sample of properties.
 
-# Correlation Over Time
+## Correlation Over Time
 
 ```{r zip_year_data, include=FALSE}
 zip_year_comparison = expand_grid(zip_code = eligible_zip_codes, year = 2014:2024) |>
@@ -281,6 +280,6 @@ year_specific_correlation_plot
 
 Geographic correspondence was initially negative in 2014–2015 before becoming strongest during 2016–2018, with Spearman correlation peaking at 0.631 in 2017. The association generally weakened in subsequent years, with both correlations becoming negative in 2023. In 2024, Pearson correlation was near zero, while Spearman correlation indicated a weak positive rank-based association. Sensitivity analyses using minimum thresholds of 25 and 100 inspections, and a balanced panel of 30 ZIP codes, supported the broad temporal pattern, although individual coefficients varied.
 
-# Conclusion
+## Conclusion
 
 Overall, 311 rat sighting complaints provide useful but incomplete information about inspection-confirmed rat activity in Manhattan. Although annual trends showed some correspondence and most ZIP codes exhibited matching classifications, geographic agreement varied substantially over time. Differences in reporting behavior, population size, inspection coverage and targeting may contribute to the observed discrepancies. Therefore, complaint and inspection data should be considered complementary rather than interchangeable indicators of rat activity. These analyses describe aggregate associations rather than matching individual complaints to inspections or estimating actual rat abundance.
