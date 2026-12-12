@@ -353,7 +353,7 @@ prev_geog=
     lat = ~ latitude,
     radius = 0.1,
     fillOpacity = 0.3,
-    color = "red"
+    color = "yellow"
   ) |> 
   addControl(
     "2021 — Before RMZ",
