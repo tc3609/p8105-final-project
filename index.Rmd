@@ -1,5 +1,4 @@
 ---
-title: "Who Runs the World? Rats!"
 output:
   html_document:
     theme: flatly
@@ -67,59 +66,37 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 
 <div class="analysis-grid">
 
-<a class="analysis-card" href="geographic_analysis.html">
-
-<h3>Geographic Distribution</h3>
-
-<p>
-Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.
-</p>
-
-</a>
-
-<a class="analysis-card" href="socioeconomic_analysis.html">
-
-<h3>Socioeconomic and Population Density</h3>
-
-<p>
-Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.
-</p>
-
-</a>
-
-<a class="analysis-card" href="complaints_analysis.sri2121.html">
-
-<h3>Complaints and Inspections</h3>
-
-<p>
-Examine patterns in publicly reported rodent complaints and official inspection records.
-</p>
-
-</a>
-
-<a class="analysis-card" href="rmz_analysis.html">
-
-<h3>Rat Mitigation Zones</h3>
-
-<p>
-Evaluate rodent activity in relation to designated Rat Mitigation Zones.
-</p>
-
-</a>
-
-<a class="analysis-card" href="temporal_analysis.html">
-
-<h3>Temporal Patterns</h3>
-
-<p>
-Investigate changes in rodent activity over time, including seasonal patterns.
-</p>
-
-</a>
-
+<div class="analysis-card">
+  <h3>Geographic Distribution</h3>
+  <p>Explore neighborhood-level rodent hotspots, interactive maps, population-adjusted complaint rates, and the relationship between reported and inspection-confirmed rodent activity.</p>
+  <a href="geographic_analysis.html">Explore analysis →</a>
 </div>
 
-<div class="content-section">
+<div class="analysis-card">
+  <h3>Socioeconomic and Population Density</h3>
+  <p>Explore the relationship between population density, poverty, household income, household crowding, and rodent activity across Manhattan census tracts.</p>
+  <a href="socioeconomic_analysis.html">Explore analysis →</a>
+</div>
+
+<div class="analysis-card">
+  <h3>Complaints and Inspections</h3>
+  <p>Examine patterns in publicly reported rodent complaints and official inspection records.</p>
+  <a href="complaints_analysis.sri2121.html">Explore analysis →</a>
+</div>
+
+<div class="analysis-card">
+  <h3>Rat Mitigation Zones</h3>
+  <p>Evaluate rodent activity in relation to designated Rat Mitigation Zones.</p>
+  <a href="rmz_analysis.html">Explore analysis →</a>
+</div>
+
+<div class="analysis-card">
+  <h3>Temporal Patterns</h3>
+  <p>Investigate changes in rodent activity over time, including seasonal patterns.</p>
+  <a href="temporal_analysis.html">Explore analysis →</a>
+</div>
+
+</div>
 
 <h2>Data Sources</h2>
 
