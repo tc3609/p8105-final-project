@@ -64,6 +64,8 @@ Evaluate rodent activity in relation to designated Rat Mitigation Zones.
 
 - [NYC 2020 Census Tracts](https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about_data)
 
+- [U.S. Census Bureau – 2024 Census Gazetteer Files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html)
+
 # Project Team
 
 - Joanna Chuang (tc3609)
