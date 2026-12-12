@@ -6,6 +6,7 @@ output: html_document
 
 ```{r}
 library(tidyverse)
+library(plotly)
 ```
 
 ```{r}
@@ -55,6 +56,218 @@ rodent_complaints =
     year(created_date) >= 2014,
     year(created_date) <= 2024,
     problem_detail == c("Rat Sighting", "Mouse Sighting")
+  ) |> 
+  mutate(
+    year = year(created_date),
+    month = month(created_date),
+    month_name = month(created_date, label = TRUE),
+    season = case_when(
+      month %in% c(12, 1, 2) ~ "Winter",
+      month %in% c(3, 4, 5) ~ "Spring",
+      month %in% c(6, 7, 8) ~ "Summer",
+      month %in% c(9, 10, 11) ~ "Fall"
+    ),
+    season = factor(
+      season,
+      levels = c("Winter", "Spring", "Summer", "Fall")
+    )
   )
 ```
 
+```{r}
+annual_complaints =
+  rodent_complaints |>
+  group_by(year) |>
+  summarise(
+    total_complaints = n()
+  )
+
+annual_plot =
+  ggplot(annual_complaints,
+       aes(
+         x = year,
+         y = total_complaints,
+         group = 1,
+         text = paste(
+           "Complaints:", total_complaints
+         )
+        )
+  ) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Annual Rodent Complaints in Manhattan (2014–2024)",
+    x = "Year",
+    y = "Number of Complaints"
+  ) +
+  scale_x_continuous(breaks = 2014:2024) +
+  theme_minimal()
+
+ggplotly(annual_plot, tooltip = "text")
+```
+
+```{r}
+monthly_complaints =
+  rodent_complaints |>
+  group_by(month_name) |>
+  summarise(
+    total_complaints = n()
+  )
+
+monthly_plot =
+  ggplot(monthly_complaints,
+       aes(
+         x = month_name,
+         y = total_complaints,
+         group = 1,
+         text = paste(
+           "Complaints:", total_complaints
+         )
+        )
+  ) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Monthly Rodent Complaints in Manhattan (2014–2024)",
+    x = "Month",
+    y = "Number of Complaints"
+  ) +
+  theme_minimal()
+
+ggplotly(monthly_plot, tooltip = "text")
+```
+
+```{r}
+monthly_by_year =
+  rodent_complaints |>
+  group_by(year, month_name) |>
+  summarise(
+    total_complaints = n(),
+    .groups = "drop"
+  )
+
+monthly_by_year_plot = 
+  ggplot(monthly_by_year,
+       aes(
+         x = month_name,
+         y = total_complaints,
+         group = factor(year),
+         color = factor(year),
+         text = paste(
+           "Complants:", total_complaints
+         )
+        )
+  ) +
+  geom_line() +
+  geom_point() +
+  scale_color_viridis_d(option = "D") +
+  labs(
+    title = "Monthly Rodent Complaints by Year",
+    x = "Month",
+    y = "Number of Complaints",
+    color = "Year"
+  ) +
+  theme_minimal()
+
+ggplotly(monthly_by_year_plot, tooltip = "text")
+```
+
+```{r}
+seasonal_complaints =
+  rodent_complaints |>
+  group_by(season) |>
+  summarise(
+    total_complaints = n()
+  )
+
+season_plot =
+  ggplot(seasonal_complaints,
+       aes(
+         x = season,
+         y = total_complaints,
+         fill = season,
+         text = paste(
+           "Complaints:", total_complaints
+         )
+        )
+  ) +
+  geom_col() +
+  scale_fill_viridis_d(option = "D") +
+  labs(
+    title = "Rodent Complaints by Season in Manhattan",
+    x = "Season",
+    y = "Number of Complaints"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplotly(season_plot, tooltip = "text")
+```
+
+```{r}
+seasonal_by_year =
+  rodent_complaints |>
+  mutate(
+    season_year = year + if_else(month == 12, 1L, 0L)
+  ) |>
+  filter(season_year >= 2015, season_year <= 2024) |>
+  group_by(season_year, season) |>
+  summarise(
+    total_complaints = n(),
+    .groups = "drop"
+  )
+
+seasonal_year_plot =
+  ggplot(seasonal_by_year,
+       aes(
+         x = factor(season_year),
+         y = total_complaints,
+         fill = season,
+         text = paste(
+           "Complaints:", total_complaints
+         ))) +
+  geom_col(position = "dodge") +
+  scale_fill_viridis_d(option = "D") +
+  labs(
+    title = "Seasonal Rodent Complaints by Year in Manhattan",
+    x = "Year",
+    y = "Number of Complaints",
+    fill = "Season"
+  ) +
+  theme_minimal()
+
+ggplotly(seasonal_year_plot, tooltip = "text")
+```
+
+```{r}
+monthly_heatmap =
+  rodent_complaints |>
+  group_by(year, month_name) |>
+  summarise(
+    total_complaints = n(),
+    .groups = "drop"
+  )
+
+heatmap =
+  ggplot(monthly_heatmap,
+       aes(
+         x = month_name,
+         y = factor(year),
+         fill = total_complaints,
+         text = paste(
+           "Complaints:", total_complaints
+         ))
+  ) +
+  geom_tile(color = "black", linewidth = 0.4) +
+  scale_y_discrete(limits = rev) +
+  scale_fill_viridis_c(option = "D") +
+  labs(
+    title = "Monthly Rodent Complaints in Manhattan (2014–2024)",
+    x = "Month",
+    y = "Year",
+    fill = "Complaints"
+  ) +
+  theme_classic() 
+
+ggplotly(heatmap, tooltip = "text")
+```
