@@ -468,7 +468,7 @@ fit_rmz_prev_aft|>
   knitr::kable(digits = 3)
 ```
 
-The graphical and regression analyses illustrate a reversal in rodent reporting trends following RMZ implementation. Prior to implementation, monthly rodent reports per community district were increasing by an estimated `r round(fit_rmz_prev[2,2],3)` reports for each additional month. Following implementation, reports decreased by an estimated `r round(fit_rmz_aft[2,2],3)` reports per district for each additional month. Both trends were statistically significant (p < 0.05). This reversal suggests that RMZ implementation coincided with a substantial change in reported rodent activity.
+The graphical and regression analyses illustrate a reversal in rodent reporting trends following RMZ implementation. Prior to implementation, monthly rodent reports per community district were increasing by an estimated `r abs(round(fit_rmz_prev[2,2],3))` reports for each additional month. Following implementation, reports decreased by an estimated `r abs(round(fit_rmz_aft[2,2],3))` reports per district for each additional month. Both trends were statistically significant (p < 0.05). This reversal suggests that RMZ implementation coincided with a substantial change in reported rodent activity.
 
 ## Conclusion
 
