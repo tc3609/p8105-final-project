@@ -19,7 +19,7 @@ This analysis examines changes in reported rodent activity following the impleme
 ```{r load in data, message = FALSE, warning = FALSE, echo = FALSE}
 # Original data initial processing
 rodents_o = 
-  read_csv(file = "./data/rodent_complaints_ryd.csv",
+  read_csv(file = "./data/rodent_complaints_ryd.csv.gz",
   na = c(".", "NA", "")) |> 
   janitor::clean_names() |> 
   filter(!(borough %in% c("BROOKLYN", "BRONX", "STATEN ISLAND", "QUEENS"))) |> 
