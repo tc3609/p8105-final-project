@@ -247,7 +247,7 @@ The regression analysis illustrates a difference in the rate of decline in roden
 
 ### Rodent Activity Before and After RMZ Implementation
 
-```{r rmz before and after histogram}
+```{r rmz before and after histogram, message = FALSE, warning = FALSE}
 #Before Plot
 
 prev_data=
@@ -345,9 +345,6 @@ after_p =
          legend = list(title = list(text = "Neighborhood")),
          title = list( text = "Rodent Sightings per Neighborhood After RMZ", y = 0.96))
 
-```
-
-```{r r rmz before and after geography plot, message = FALSE, warning = FALSE}
 #Prev Geog
 prev_geog=
   prev_data |> 
@@ -386,7 +383,7 @@ aft_geog=
 ```
 
 
-Neighborhood Trends Before Implementation
+Neighborhood Trends Before Implementation.
 ```{r}
 prev_p
 ```
@@ -394,7 +391,7 @@ prev_p
 Most neighborhoods experienced a steep increase in rodent reports from 2020, reaching a relative peak in 2021 and maintaining similar levels going into 2022. An exception to this leveling-off trend was East Harlem, where reported rodent activity continued to increase. By 2023, East Harlem was approaching its previous year's high.
 
 
-Neighborhood Trends After Implementation
+Neighborhood Trends After Implementation.
 ```{r}
 after_p
 ```
@@ -406,8 +403,10 @@ The maps below compare the geographic distribution of rodent reports in 2021 and
 leafsync::sync(prev_geog, aft_geog)
 ```
 
+<h3 style="padding-top: 40px !important; clear: both;">
+Changes in Reporting Trends Following Implementation
+</h3>
 
-### Changes in Reporting Trends Following Implementation
 
 ```{r rmz before and after linear regression}
 #linear regression_ before July 2023
