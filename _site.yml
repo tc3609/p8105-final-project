@@ -31,5 +31,3 @@ output:
     highlight: tango
     css: styles.css
     code_folding: hide
-    
-    

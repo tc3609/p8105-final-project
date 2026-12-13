@@ -308,3 +308,19 @@ img {
   color: #D99A70;
   margin-right: 8px;
 }
+
+/* ------------------------------
+   Navigation Bar
+------------------------------ */
+
+body {
+  padding-top: 70px;
+}
+
+.main-container {
+  padding-top: 20px;
+}
+
+#TOC {
+  margin-top: 20px;
+}

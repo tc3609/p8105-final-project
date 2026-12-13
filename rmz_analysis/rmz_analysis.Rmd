@@ -2,13 +2,16 @@
 title: "Rat Mitigation Zones and Rodent Activity"
 author: "Risa Dickerman"
 output:
-  
   html_document:
     theme: flatly
     highlight: tango
     css: ../styles.css
+    includes:
+      before_body: ../navbar.html
+      in_header: ../fontawesome.html
     code_folding: hide
-    toc: false
+    toc: true
+    toc_float: true
 ---
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
