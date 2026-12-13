@@ -81,7 +81,7 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 <div class="analysis-card">
   <h3>Complaints and Inspections</h3>
   <p>Examine patterns in publicly reported rodent complaints and official inspection records to better understand how reported rat sightings correspond with inspection-confirmed rat activity across Manhattan.</p>
-  <a href="complaints_analysis_sri2121.html">Explore analysis →</a>
+  <a href="./complaints_analysis/complaints_analysis_sri2121.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
