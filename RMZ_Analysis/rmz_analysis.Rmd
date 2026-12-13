@@ -2,6 +2,7 @@
 title: "Rat Mitigation Zones and Rodent Activity"
 author: "Risa Dickerman"
 output:
+  
   html_document:
     theme: flatly
     highlight: tango
@@ -9,8 +10,15 @@ output:
     code_folding: hide
     toc: false
 ---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
 
-```{r libraries, message = FALSE}
+```{r libraries}
 library(tidyverse)
 library(plotly)
 library(leaflet)
@@ -20,7 +28,7 @@ library(leaflet)
 
 This analysis examines changes in reported rodent activity following the implementation of Rat Mitigation Zones (RMZs) in Manhattan in July 2023. Using 55,922 rodent complaints submitted through NYC's 311 reporting system, we compare trends within and outside mitigation zones, examine neighborhood-level changes, and evaluate reporting trends before and after implementation.
 
-```{r load in data, message = FALSE, warning = FALSE, echo = FALSE}
+```{r load in data}
 # Original data initial processing
 rodents_o = 
   read_csv(file = "./data/rodent_complaints_ryd.csv.gz",
@@ -97,7 +105,7 @@ rmz = tibble(rmz_dist_names, rmz_district, rmz_zip_codes) |>
 
 ### Rodent Activity Within and Outside RMZs
 
-```{r  rmz_zone_comparison, message = FALSE, warning = FALSE}
+```{r  rmz_zone_comparison}
 #Rodent reports in RMZ
 rmz_comp_in = 
   rodents_one |> 
@@ -247,7 +255,7 @@ The regression analysis illustrates a difference in the rate of decline in roden
 
 ### Rodent Activity Before and After RMZ Implementation
 
-```{r rmz before and after histogram, message = FALSE, warning = FALSE}
+```{r rmz before and after histogram}
 #Before Plot
 
 prev_data=
