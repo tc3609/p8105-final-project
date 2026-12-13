@@ -119,6 +119,27 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 
 </div>
 
+<div class="screencast-section">
+
+<h2>Screencast</h2>
+
+<p>
+Watch our screencast for a walkthrough of our project, including our research questions, data analyses, and key findings.
+</p>
+
+<div class="video-container">
+  <iframe
+    src="https://www.youtube.com/embed/xBVPx1UjYTU?si=o_KD7i1npX79pR2g"
+    title="Who Runs the World? Rats! Screencast"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+</div>
+
 <div class="content-section">
 
 <h2>Project Team</h2>
