@@ -93,7 +93,7 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 <div class="analysis-card">
   <h3>Temporal Patterns</h3>
   <p>Investigate changes in reported rodent activity over time, examining annual trends, monthly fluctuations, and recurring seasonal patterns in complaint volume.</p>
-  <a href="temporal_analysis.html">Explore analysis →</a>
+  <a href="./temporal_analysis/temporal_analysis.html">Explore analysis →</a>
 </div>
 
 </div>
