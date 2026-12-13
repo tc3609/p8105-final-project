@@ -182,17 +182,47 @@ h3 {
   font-size: 15px;
 }
 
+.analysis-card a {
+  color: #D99A70;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.analysis-card a:hover {
+  color: #F5C49F;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 /* ------------------------------
    Tables and Plots
 ------------------------------ */
 
 table {
+  width: 100%;
+  border-collapse: collapse !important;
   background-color: var(--paper);
+  border: 1px solid #A6A297 !important;
+}
+
+th, td {
+  border: 1px solid #A6A297 !important;
+  padding: 10px 14px;
+  text-align: left;
+  border-right: 1px solid #A6A297 !important;
+  border-left: 1px solid #A6A297 !important;
 }
 
 th {
   background-color: var(--charcoal);
   color: var(--cream);
+  font-weight: 700;
+}
+
+tr:nth-child(even) {
+  background-color: var(--cream);
 }
 
 .plotly,
