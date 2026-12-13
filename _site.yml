@@ -1,5 +1,6 @@
 name: "nyc-rodent-activity"
 output_dir: "."
+
 navbar:
   title: "NYC Rodent Activity"
   left:
@@ -8,15 +9,15 @@ navbar:
     - text: "Data Analysis"
       menu:
         - text: "Geographic Distribution"
-          href: geographic_analysis.html
+          href: geographic_analysis/geographic_analysis.html
         - text: "Socioeconomic and Population Density"
-          href: socioeconomic_analysis.html
+          href: socioeconomic_analysis/socioeconomic_analysis.html
         - text: "Complaints and Inspections"
-          href: complaints_analysis_sri2121.html
+          href: complaints_analysis/complaints_analysis_sri2121.html
         - text: "Rat Mitigation Zones"
-          href: rmz_analysis.html
+          href: rmz_analysis/rmz_analysis.html
         - text: "Temporal Patterns"
-          href: temporal_analysis.html
+          href: temporal_analysis/temporal_analysis.html
 
   right:
     - text: "Project Report"
@@ -30,3 +31,5 @@ output:
     highlight: tango
     css: styles.css
     code_folding: hide
+    
+    
