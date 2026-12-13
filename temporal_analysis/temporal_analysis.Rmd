@@ -3,9 +3,11 @@ title: "Temporal Patterns in Rodent Complaints"
 author: "Tiffany Lam"
 output:
   html_document:
-    toc: true
-    toc_float: true
-    toc_depth: 3
+    theme: flatly
+    highlight: tango
+    css: ../styles.css
+    code_folding: hide
+    toc: false
 ---
 
 ## Introduction

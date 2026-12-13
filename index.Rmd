@@ -75,7 +75,7 @@ How effective are Rat Mitigation Zones in reducing rodent activity, and is there
 <div class="analysis-card">
   <h3>Socioeconomic and Population Density</h3>
   <p>Explore the relationships between population density, poverty, median household income, household crowding, and reported rodent activity across Manhattan census tracts.</p>
-  <a href="socioeconomic_analysis.html">Explore analysis →</a>
+  <a href="./socioeconomic_analysis/socioeconomic_analysis.html">Explore analysis →</a>
 </div>
 
 <div class="analysis-card">
