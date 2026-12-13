@@ -277,39 +277,6 @@ img {
 }
 
 /* ------------------------------
-   Navigation Icons
------------------------------- */
-
-/* Home */
-.navbar-nav > li > a[href="index.html"]::before {
-  content: "\f015";
-  font-family: "Font Awesome 5 Free";
-  font-weight: 900;
-}
-
-/* Data Analysis */
-.navbar-nav > li > a.dropdown-toggle::before {
-  content: "\f201";
-  font-family: "Font Awesome 5 Free";
-  font-weight: 900;
-}
-
-/* Project Report */
-.navbar-right a[href="project_report.html"]::before {
-  content: "\f15c";
-  font-family: "Font Awesome 5 Free";
-  font-weight: 900;
-  color: #D99A70;
-  margin-right: 8px;
-}
-
-/* Icon Styling */
-.navbar-nav > li > a::before {
-  color: #D99A70;
-  margin-right: 8px;
-}
-
-/* ------------------------------
    Navigation Bar
 ------------------------------ */
 
