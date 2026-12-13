@@ -324,19 +324,19 @@ div.tocify {
   </a>
   <ul class="dropdown-menu" role="menu">
     <li>
-      <a href="geographic_analysis.html">Geographic Distribution</a>
+      <a href="geographic_analysis/geographic_analysis.html">Geographic Distribution</a>
     </li>
     <li>
-      <a href="socioeconomic_analysis.html">Socioeconomic and Population Density</a>
+      <a href="socioeconomic_analysis/socioeconomic_analysis.html">Socioeconomic and Population Density</a>
     </li>
     <li>
-      <a href="complaints_analysis_sri2121.html">Complaints and Inspections</a>
+      <a href="complaints_analysis/complaints_analysis_sri2121.html">Complaints and Inspections</a>
     </li>
     <li>
-      <a href="rmz_analysis.html">Rat Mitigation Zones</a>
+      <a href="rmz_analysis/rmz_analysis.html">Rat Mitigation Zones</a>
     </li>
     <li>
-      <a href="temporal_analysis.html">Temporal Patterns</a>
+      <a href="temporal_analysis/temporal_analysis.html">Temporal Patterns</a>
     </li>
   </ul>
 </li>
@@ -813,10 +813,12 @@ obtained from NYC Open Data’s 311 Service Requests from 2020 to Present
 dataset. Due to the size of the original dataset, records were filtered
 before downloading by navigating to the Data tab, selecting Actions and
 Query Data, and applying the “is one of” filter to the “Problem
-(formerly Complaint Type)” column to retain rodent complaints. The
-filtered dataset was exported as a CSV file, renamed
-rodent_complaints_ryd.csv, and placed in the project’s data
-directory.</p>
+(formerly Complaint Type)” column to retain records categorized as
+“Rodent.” The filtered dataset was exported as a CSV file and
+subsequently compressed to accommodate GitHub’s file size restrictions.
+The compressed dataset, rodent_complaints_ryd.csv.gz, was placed in the
+project’s data directory and can be imported directly into R using
+read_csv().</p>
 <p>The dataset was further filtered to retain reports within Manhattan.
 Incorrectly filed dates, observations outside the designated study
 period, missing or invalid ZIP codes, and complaints categorized as

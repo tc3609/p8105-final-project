@@ -212,7 +212,7 @@ This part of the analysis focused on the following research questions:
 
 ### Data Collection and Cleaning
 
-Rodent complaint data from January 2020 through November 2026 were obtained from NYC Open Data's 311 Service Requests from 2020 to Present dataset. Due to the size of the original dataset, records were filtered before downloading by navigating to the Data tab, selecting Actions and Query Data, and applying the “is one of” filter to the “Problem (formerly Complaint Type)” column to retain rodent complaints. The filtered dataset was exported as a CSV file, renamed rodent_complaints_ryd.csv, and placed in the project's data directory.
+Rodent complaint data from January 2020 through November 2026 were obtained from NYC Open Data's 311 Service Requests from 2020 to Present dataset. Due to the size of the original dataset, records were filtered before downloading by navigating to the Data tab, selecting Actions and Query Data, and applying the “is one of” filter to the “Problem (formerly Complaint Type)” column to retain records categorized as “Rodent.” The filtered dataset was exported as a CSV file and subsequently compressed to accommodate GitHub's file size restrictions. The compressed dataset, rodent_complaints_ryd.csv.gz, was placed in the project's data directory and can be imported directly into R using read_csv(). 
 
 The dataset was further filtered to retain reports within Manhattan. Incorrectly filed dates, observations outside the designated study period, missing or invalid ZIP codes, and complaints categorized as “Condition Attracting Rodents” were excluded. The resulting dataset contained 55,922 rodent reports.
 
