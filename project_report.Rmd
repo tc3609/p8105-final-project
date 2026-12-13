@@ -2,13 +2,9 @@
 title: "Project Report"
 output:
   html_document:
-    theme: flatly
-    highlight: tango
-    css: ../styles.css
-    code_folding: hide
-    toc: false
-    includes:
-     before_body: navbar.html
+    toc: true
+    toc_float: true
+    toc_depth: 3
 ---
 
 ## Motivation
