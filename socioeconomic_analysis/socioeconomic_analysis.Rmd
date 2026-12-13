@@ -8,7 +8,6 @@ output:
     css: ../styles.css
     includes:
       before_body: ../navbar.html
-      in_header: ../fontawesome.html
     code_folding: hide
     toc: true
     toc_float: true
