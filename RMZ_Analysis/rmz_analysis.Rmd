@@ -294,7 +294,7 @@ prev_p =
   layout(xaxis = list(title = "Year"),
          yaxis = list(title = "Average Monthly Rodent Reports"),
          legend = list(title = list(text = "Neighborhoods")),
-         title = list(text = "Rodent Sightings per Neighborhood Before RMZ", y = 0.96))
+         title = list(text = "Rodent Sightings per Neighborhood Before RMZ", y = 0.98))
   
 
 # After Plot
@@ -343,7 +343,7 @@ after_p =
   layout(xaxis = list(title = "Year"),
          yaxis = list(title = "Average Monthly Rodent Reports"),
          legend = list(title = list(text = "Neighborhood")),
-         title = list( text = "Rodent Sightings per Neighborhood After RMZ", y = 0.96))
+         title = list( text = "Rodent Sightings per Neighborhood After RMZ", y = 0.98))
 
 #Prev Geog
 prev_geog=
