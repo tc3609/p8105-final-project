@@ -49,9 +49,10 @@ After population adjustment, East Harlem (North) remained the highest-ranked nei
 
 We calculated Pearson and Spearman correlations to examine the relationship between reported rodent problems and confirmed rat activity across the 29 eligible neighborhoods.
 
-Complaint Measure	Pearson Correlation	Spearman Correlation	Spearman p-value
-Total Rodent Complaints	0.0769	0.5855	0.0008
-Direct Rat Sightings	0.1995	0.6432	0.0002
+Complaint Measure	      | Pearson Correlation	| Spearman Correlation | Spearman p-value
+----------------------- | ------------------- | -------------------- | -----------------
+Total Rodent Complaints	| 0.0769              |	0.5855	             | 0.0008
+Direct Rat Sightings	  | 0.1995              | 0.6432               | 0.0002
 
 While Pearson correlations indicated weak linear relationships, Spearman correlations revealed stronger positive rank associations. Direct rat sightings showed a stronger observed association with confirmed rat activity than total complaints.
 
@@ -99,11 +100,12 @@ Scatterplots were created to examine the relationships between population densit
 
 Pearson correlation tests were conducted to assess the relationships between the four socioeconomic characteristics and rodent activity rates across Manhattan census tracts.
 
-Socioeconomic Factor	Pearson Correlation (r)	P-value
-Population Density	0.1135	0.0477
-Poverty Rate	0.2975	0.00000015
-Median Household Income	−0.3675	<0.001
-Household Crowding	0.1287	0.0261
+Socioeconomic Factor    |	Pearson Correlation (r) |	P-value
+----------------------- | ----------------------- | ----------
+Population Density	    | 0.1135	                | 0.0477
+Poverty Rate	          | 0.2975	                |	0.00000015
+Median Household Income |	-0.3675		              | <0.001
+Household Crowding	    | 0.1287	                |	0.0261
 
 Median household income had the strongest association with rodent activity (r = −0.3675, p < 0.001), indicating that census tracts with higher median household incomes tended to have lower rodent activity rates. Poverty rate showed a positive association (r = 0.2975, p < 0.001). Population density (r = 0.1135, p = 0.0477) and household crowding (r = 0.1287, p = 0.0261) showed weaker positive associations.
 
@@ -171,10 +173,11 @@ Changes in geographic correspondence over time: The area comparison was repeated
 
 The 50-inspection cutoff was a practical choice, so cutoffs of 25 and 100 were also tried.
 
-Minimum inspections	ZIP-years	ZIP codes	Pearson	Spearman
-25	417	42	0.198	0.251
-50 (main)	397	41	0.224	0.319
-100	362	39	0.317	0.432
+Minimum inspections	| ZIP-years	| ZIP codes	| Pearson	| Spearman
+------------------- | --------- | --------- | ------- | ---------
+25	                | 417       |	42        | 0.198	  | 0.251
+50 (main)		        | 397       |	41	      | 0.224	  | 0.319
+100		              | 362       | 39	      | 0.317	  | 0.432
 
 The year-by-year pattern stayed the same across cutoffs, although the numbers shifted, especially in 2020 and 2024. A balanced set of 30 ZIP codes that met the 50-inspection cutoff in every year (330 ZIP-years) was also examined. It showed the same pattern: positive in 2016–2018, weaker later, and near zero in 2023. So a changing mix of ZIP codes does not explain the pattern by itself, although these 30 areas may be the ones inspected most often. Population-adjusted complaint rates were left out, as they are covered elsewhere in the group project. All correlations here are descriptive; no hypothesis tests or causal models were run.
 
@@ -241,17 +244,19 @@ Separate linear regression models were developed to compare monthly rodent repor
 
 #### Comparison of Monthly Reporting Trends Within and Outside RMZs
 
-RMZ Status	Estimated Slope	Standard Error	P-value
-Within RMZ	−1.137	0.258	0.000063
-Outside RMZ	−0.463	0.076	<0.001
+RMZ Status	| Estimated Slope	| Standard Error | P-value
+----------- | --------------- | -------------- | --------
+Within RMZ  |	-1.137	        | 0.258	         | 0.000063
+Outside RMZ |	-0.463	        | 0.076		       | <0.001
 
 Monthly rodent reports per community district decreased by an estimated 1.137 reports for each additional month within the RMZs, compared with 0.463 reports outside the RMZs. Both trends were statistically significant (p < 0.001), with the estimated rate of decline within RMZs approximately 2.5 times that observed outside these zones.
 
 #### Comparison of Monthly Reporting Trends Before and After RMZ Implementation
 
-Time Period	Estimated Slope	Standard Error	P-value
-Before RMZ	1.201	0.225	<0.001
-After RMZ	−1.813	0.294	<0.001
+Time Period	| Estimated Slope	| Standard Error | P-value
+----------- | --------------- | -------------- | --------
+Before RMZ	| 1.201	          | 0.225	         | <0.001
+After RMZ	  | -1.813	        | 0.294	         | <0.001
 
 Prior to implementation, monthly rodent reports per community district were increasing by an estimated 1.201 reports for each additional month. Following implementation, reports decreased by an estimated 1.813 reports per district for each additional month. Both trends were statistically significant (p < 0.001).
 
